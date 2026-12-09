@@ -1,0 +1,2039 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEBTLINE OS – Final Release</title>
+<style>
+:root{--bg:#080e1b;--panel:#111b2d;--panel2:#17243a;--blue:#3988ff;--text:#edf4ff;--muted:#8fa3c0;--border:rgba(155,185,230,.13);--green:#39d99a;--red:#ff657b;--yellow:#f5bd55}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);user-select:none}
+button{font:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.hidden{display:none!important}
+
+#startScreen{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 70% 20%,#174b86 0%,transparent 40%),radial-gradient(ellipse at 20% 90%,#102d5c 0%,transparent 45%),#070d19}
+.start-card{width:min(470px,92vw);padding:40px;background:#0d192cf2;border:1px solid #314c72;border-radius:20px;box-shadow:0 30px 100px #0009}
+.logo{font-size:42px;font-weight:800;letter-spacing:7px}
+.subtitle{color:#65aaff;letter-spacing:3px;font-size:10px;margin:5px 0 30px}
+.start-card p{color:var(--muted)}
+.difficulty{width:100%;padding:14px 16px;margin:5px 0;text-align:left;color:var(--text);background:#14243b;border:1px solid #304762;border-radius:10px}
+.difficulty.selected,.difficulty:hover{background:#1b3c69;border-color:#438fff}
+#startGame{width:100%;padding:15px;margin-top:20px;color:white;font-weight:700;border:0;border-radius:10px;background:linear-gradient(110deg,#2778f5,#1451bb)}
+
+#desktop{position:fixed;inset:0 0 64px;overflow:hidden;background:
+ radial-gradient(ellipse 42% 65% at 72% 48%,#c9edff 0%,#77b9ee 18%,transparent 66%),
+ radial-gradient(ellipse 37% 54% at 59% 46%,#f0f9ff 0%,#8bc9f3 27%,transparent 70%),
+ radial-gradient(ellipse 55% 78% at 83% 78%,#287fc5 0%,#17599d 44%,transparent 76%),
+ radial-gradient(ellipse 54% 72% at 25% 24%,#2466a5 0%,#123c70 58%,transparent 100%),
+ linear-gradient(135deg,#071d3b,#1764a5 54%,#09264c)}
+#desktop::before{content:"";position:absolute;inset:-15%;z-index:0;pointer-events:none;background:
+ radial-gradient(ellipse 28% 52% at 69% 46%,#e6f8ffb8,transparent 70%),
+ radial-gradient(ellipse 42% 34% at 58% 65%,#68b8ef99,transparent 74%),
+ radial-gradient(ellipse 22% 48% at 82% 58%,#0b4e94a8,transparent 72%);filter:blur(35px);transform:rotate(-18deg)}
+#desktop::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#071a3020,#071a3000 58%,#071a3030)}
+#topbar,#icons,#desktopWatermark{z-index:2}
+#topbar{position:absolute;left:20px;right:20px;top:17px;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
+#survivalPanel,#desktopInfo{padding:15px;background:#0e1b2ed9;border:1px solid var(--border);border-radius:14px;backdrop-filter:blur(20px);pointer-events:auto}
+#survivalPanel{width:245px}
+.panel-heading,.stat-info{display:flex;justify-content:space-between}
+.panel-heading{margin-bottom:13px}
+.panel-heading strong{font-size:11px;letter-spacing:1.5px}
+.panel-heading span,.stat-value{color:var(--muted);font-size:10px}
+.stat-row{margin:11px 0}
+.stat-info{font-size:11px;margin-bottom:6px}
+.stat-name{display:flex;gap:8px;align-items:center}
+.stat-symbol{width:22px;height:22px;display:grid;place-items:center;background:#ffffff0d;border-radius:7px}
+.stat-track{height:5px;background:#29384e;border-radius:10px;overflow:hidden}
+.stat-fill{height:100%;border-radius:10px;transition:width .3s}
+#desktopInfo{text-align:right}
+#desktopInfo .info-title{color:#8da6c9;font-size:9px;letter-spacing:2px}
+#desktopInfo strong{display:block;font-size:18px;margin-top:4px}
+#desktopInfo small{color:var(--muted);font-size:10px}
+
+#icons{position:absolute;top:195px;left:18px;display:grid;grid-template-columns:repeat(2,90px);grid-auto-rows:100px;gap:5px}
+.desktop-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:11px;color:#e7f0ff;cursor:pointer}
+.desktop-icon:hover{background:#ffffff12;border-color:#ffffff20}
+.desktop-icon .emoji{font-size:29px;filter:drop-shadow(0 3px 5px #0007)}
+.desktop-icon span:last-child{font-size:11px;text-shadow:0 2px 5px #000}
+#desktopWatermark{position:absolute;right:27px;bottom:25px;color:#ffffff38;letter-spacing:4px;font-size:11px}
+
+#taskbar{position:fixed;bottom:0;left:0;right:0;height:64px;z-index:9000;display:flex;align-items:center;justify-content:center;background:#09111ee8;border-top:1px solid #ffffff12;backdrop-filter:blur(25px)}
+#taskbarCenter{display:flex;align-items:center;gap:7px;max-width:75%}
+#startButton,.task-app{height:43px;min-width:43px;padding:0 12px;border:1px solid transparent;border-radius:10px;color:#e8f1ff;background:transparent;font-size:19px}
+#startButton:hover,.task-app:hover{background:#ffffff15}
+.task-app{font-size:14px;max-width:145px}
+.task-app.active{background:#ffffff17;border-color:#ffffff20}
+#clock{position:absolute;right:17px;top:9px;height:45px;min-width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;font-size:11px}
+
+#startMenu{position:fixed;z-index:9500;bottom:73px;left:50%;transform:translateX(-50%);width:min(650px,94vw);max-height:min(760px,calc(100vh - 90px));overflow:auto;padding:25px 30px 18px;border:1px solid #ffffff85;border-radius:18px;background:rgba(239,245,253,.91);color:#18283d;box-shadow:0 24px 80px #06172c66;backdrop-filter:blur(32px) saturate(1.45)}
+.start-search{height:42px;display:flex;align-items:center;gap:10px;padding:0 13px;margin-bottom:23px;border:1px solid #a9bfd5;border-bottom:2px solid #438bd4;border-radius:7px;background:#ffffffc9;color:#52677e}
+.start-search span{font-size:23px;line-height:1}
+.start-search input{width:100%;border:0;outline:0;background:transparent;color:#18283d;font:13px "Segoe UI",Arial,sans-serif}
+.start-search input::placeholder{color:#71849a}
+.start-section-head{display:flex;justify-content:space-between;align-items:center;margin:0 3px 12px}
+.start-section-head strong{font-size:13px;font-weight:650;color:#1b2b40}
+.start-section-head>span{padding:5px 10px;border:1px solid #d0dce8;border-radius:5px;background:#ffffffa8;color:#354b63;font-size:10px}
+#menuItems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:20px}
+.menu-item{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 4px;border:1px solid transparent;border-radius:8px;cursor:pointer;color:#20344c}
+.menu-item:hover{background:#dceafaad;border-color:#c3d9ee}
+.menu-item span{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;background:#ffffffb8;font-size:23px;box-shadow:0 2px 6px #27435c12}
+.menu-item b{font-size:11px;font-weight:500}
+.start-recommended{padding-top:15px;border-top:1px solid #cbd8e5}
+.recommended-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.recommended-item{display:flex;align-items:center;gap:11px;padding:9px 10px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;color:#1d3047;cursor:pointer}
+.recommended-item:hover{background:#dceafaad;border-color:#c3d9ee}
+.recommended-item>span{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#ffffffb8;font-size:20px}
+.recommended-item strong{display:block;font-size:11px;font-weight:600}
+.recommended-item small{display:block;margin-top:3px;color:#6b7f95;font-size:9px}
+.menu-footer{display:flex;justify-content:space-between;align-items:center;margin:16px -30px -18px;padding:12px 25px;background:#e4edf7b8;border-top:1px solid #cbd8e5}
+.menu-user{display:flex;align-items:center;gap:9px;color:#23374f;font-size:11px;font-weight:600}
+.menu-avatar{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#c7ddf2;color:#1d4e7e;font-size:14px}
+.menu-footer button{padding:7px 10px;border:1px solid #c4d2e0;border-radius:6px;background:#f7faff;color:#29425e;font-size:11px}
+.menu-footer button:hover{background:white}
+
+.game-window{position:absolute;left:170px;top:75px;width:800px;height:570px;max-width:calc(100vw - 20px);max-height:calc(100% - 15px);min-width:300px;min-height:200px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff24;border-radius:13px;background:#111c2e;box-shadow:0 25px 80px #0009}
+.titlebar{height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 17px;background:#17263b;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;cursor:move}
+.titlebar-title{display:flex;align-items:center;gap:10px}
+.titlebar-title span:first-child{font-size:17px}
+.window-controls{display:flex;gap:5px}
+.win-control{width:29px;height:27px;border:0;border-radius:6px;color:#cbd9ed;background:transparent}
+.win-control:hover{background:#ffffff18}
+.win-control.close:hover{background:#d83c50;color:white}
+.window-menu{height:34px;display:flex;align-items:center;gap:21px;padding:0 18px;color:#91a5c1;background:#111d30;border-bottom:1px solid var(--border);font-size:11px;flex-shrink:0}
+.window-content{flex:1;overflow:auto;padding:22px;background:#0d1728;color:var(--text);user-select:text}
+.window-content h2{margin:0 0 5px;font-size:21px}
+.app-subtitle{margin:0 0 22px;color:var(--muted);font-size:12px}
+.window-status{height:27px;display:flex;align-items:center;padding:0 13px;color:#7288a7;background:#111d30;border-top:1px solid var(--border);font-size:10px;flex-shrink:0}
+
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.app-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:17px;background:linear-gradient(145deg,#17263b,#121e30);border:1px solid var(--border);border-radius:12px}
+.card-label{color:#8da3c1;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.card-value{margin-top:9px;font-size:25px;font-weight:700}
+.card-note{margin-top:7px;color:var(--muted);font-size:11px}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.warning{color:var(--yellow)}
+.section-title{margin:22px 0 11px;font-size:13px;font-weight:650}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:7px 0;border:1px solid var(--border);border-radius:9px;background:#152338}
+.list-row small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;background:#24436a;color:#8fc0ff}
+.action-button,.secondary-button,.danger-button{padding:9px 14px;border:1px solid #4388e9;border-radius:8px;background:#2367c6;color:white;font-size:11px}
+.secondary-button{border-color:#3b506c;background:#1b2b42;color:#d9e7fa}
+.danger-button{border-color:#a63b50;background:#852d42}
+.big-banner{padding:22px;margin-bottom:16px;border:1px solid #2862a2;border-radius:13px;background:linear-gradient(110deg,#163d6d,#172e4d)}
+.big-banner h3{margin:0 0 7px;font-size:16px}
+.big-banner p{margin:0;color:#b5c9e5;font-size:11px}
+.empty-state{padding:30px 12px;text-align:center;border:1px dashed #344965;border-radius:12px;color:var(--muted);font-size:12px}
+.mail-item,.job-card{padding:15px;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:#152338}
+.mail-item strong,.job-card h3{font-size:12px}
+.mail-item p,.job-card p{color:#b2c2d8;font-size:11px;line-height:1.5}
+.mail-item small{color:#7189a8;font-size:10px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shop-card{overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#152338}
+.shop-card img{width:100%;height:100px;object-fit:cover}
+.shop-card-body{padding:12px}
+.shop-card h3{margin:0 0 5px;font-size:13px}
+.shop-card p{color:var(--muted);font-size:10px}
+.shop-card-bottom{display:flex;align-items:center;justify-content:space-between}
+.inventory-item,.sleep-option{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;margin:6px 0;background:#152338;border:1px solid var(--border);border-radius:9px}
+.inventory-item small,.sleep-option small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.job-meta{display:flex;gap:12px;flex-wrap:wrap;color:#a8bdd9;font-size:10px;margin:10px 0}
+.transaction,.holding-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--border);font-size:11px}
+.transaction small,.holding-row small{display:block;color:var(--muted);margin-top:4px}
+
+.win-food .window-content{background:#fff8f1;color:#242424}
+.win-food .window-content h2,.win-food .section-title,.win-food .shop-card h3{color:#252525}
+.win-food .app-subtitle,.win-food .shop-card p{color:#777}
+.win-food .card,.win-food .shop-card,.win-food .inventory-item,.win-food .list-row{background:white;border-color:#f0dfd0;color:#252525}
+.win-food .big-banner{background:linear-gradient(110deg,#ff6d22,#f04b19);border-color:#e85b1b}
+.win-food .action-button{background:#f05a22;border-color:#df4c18}
+.win-work .window-content{background:#f3f6fb;color:#1c293b}
+.win-work .window-content h2,.win-work .section-title{color:#1c293b}
+.win-work .app-subtitle,.win-work .job-card p{color:#68778b}
+.win-work .job-card,.win-work .card{background:white;border-color:#dfe6ef;color:#1c293b}
+.win-sleep .window-content{background:linear-gradient(145deg,#11142e,#24234b)}
+.win-tradex .window-content{background:#081321}
+
+/* TRADEX */
+.market-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.market-search,.trade-input,.select-input{padding:9px 11px;background:#14243a;border:1px solid #344965;border-radius:8px;color:white}
+.trade-input{width:58px;padding:6px}
+.stock-row{display:grid;grid-template-columns:1.4fr .8fr .8fr auto;align-items:center;gap:8px;padding:12px 8px;border-bottom:1px solid #ffffff12;font-size:11px}
+.stock-row small{display:block;color:#8094ae;margin-top:4px}
+.stock-actions{display:flex;gap:5px;align-items:center}
+.stock-actions button{padding:6px 8px;font-size:10px}
+.chart-wrap{padding:12px;border:1px solid #ffffff15;border-radius:11px;background:linear-gradient(180deg,#10253a,#0b1728)}
+#stockChart{width:100%;height:210px;display:block}
+.chart-controls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chart-controls button{padding:6px 10px;border:1px solid #344965;background:#172940;color:#dbe9fb;border-radius:7px;font-size:10px}
+.chart-controls button.active{background:#245ba0;border-color:#4388e9}
+.news-item{padding:15px;margin:9px 0;border:1px solid var(--border);border-radius:10px;background:#152338}
+.news-item h3{margin:8px 0;font-size:14px}
+.news-item p{font-size:11px;line-height:1.5;color:#b2c2d8}
+.news-meta{display:flex;justify-content:space-between;gap:8px;color:#8195ad;font-size:10px}
+.forecast{padding:9px 11px;margin-top:8px;border-radius:8px;background:#0d2035;color:#bcd3ef;font-size:10px;line-height:1.5}
+.forecast.up{border-left:3px solid var(--green)}
+.forecast.down{border-left:3px solid var(--red)}
+.forecast.neutral{border-left:3px solid var(--yellow)}
+.editor-section{padding:16px;margin:12px 0;border:1px solid var(--border);border-radius:11px;background:#16253a}
+.editor-section h3{font-size:14px;margin:0 0 8px;color:#8fc0ff}
+.editor-section p,.editor-section li{font-size:11px;line-height:1.65;color:#c0cee1}
+.editor-section ul{padding-left:19px}
+.editor-notes{width:100%;min-height:100px;resize:vertical;padding:12px;background:#091423;color:#eaf2ff;border:1px solid #344965;border-radius:9px}
+
+/* FLAPPY BIRD */
+.win-flappy .window-content{background:#101d2c;padding:18px}
+.flappy-shell{max-width:540px;margin:0 auto}
+.flappy-hud{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.flappy-stat{flex:1;padding:11px;border:1px solid var(--border);border-radius:9px;background:#172940}
+.flappy-stat small{display:block;color:var(--muted);font-size:10px}
+.flappy-stat strong{display:block;margin-top:5px;font-size:20px}
+.flappy-canvas-wrap{overflow:hidden;border:2px solid #45617c;border-radius:12px;background:#8bd5ef;box-shadow:0 12px 35px #0005}
+#flappyCanvas{display:block;width:100%;height:auto;aspect-ratio:3/2;cursor:pointer;touch-action:manipulation}
+.flappy-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.flappy-hint{margin-top:12px;color:#91a5c1;font-size:11px;text-align:center;line-height:1.6}
+
+
+/* DEBTLINE v3: trading desk, editorial news, tutorial and customization */
+.trade-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0;padding:5px;border:1px solid #263d58;border-radius:10px;background:#0d1b2c}
+.trade-tab{padding:9px 13px;border:1px solid transparent;border-radius:7px;background:transparent;color:#9fb4ce;font-size:11px}
+.trade-tab.active{background:#1b3d63;color:#fff;border-color:#396da6}
+.trade-panel{padding:12px;border:1px solid #ffffff16;border-radius:10px;background:#0d1b2c;margin:10px 0}
+.stock-row{grid-template-columns:28px 1.5fr .8fr .8fr auto}
+.fav-star{border:0;background:transparent;color:#f5c45e;font-size:17px;padding:3px 6px}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini-chart{min-width:0;padding:10px;border:1px solid #29415d;border-radius:10px;background:#0b1929}
+.mini-chart-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;font-size:11px}
+.mini-chart canvas{width:100%;height:160px;display:block}
+.chart-pick{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:7px;background:#14253a;font-size:11px}
+.chart-pick input{accent-color:#438fff}
+.news-broadcast{overflow:hidden;border:1px solid #304966;border-radius:13px;background:#0c1a2b;margin:12px 0}
+.news-masthead{padding:16px 18px;background:linear-gradient(110deg,#142f4c,#0d1b2d);border-bottom:1px solid #304966}
+.news-masthead strong{font-size:20px;letter-spacing:2px;color:#e9f3ff}
+.news-masthead small{display:block;margin-top:5px;color:#8da9c9;font-size:9px;letter-spacing:2px}
+.news-live{display:inline-block;margin-bottom:8px;padding:4px 7px;border-radius:4px;background:#a72c3d;color:#fff;font-size:9px;font-weight:800;letter-spacing:1px}
+.news-article{padding:18px;border-bottom:1px solid #ffffff14}
+.news-article:last-child{border-bottom:0}
+.news-article h3{font-size:18px;line-height:1.3;margin:8px 0}
+.news-article .news-lead{font-size:12px;line-height:1.65;color:#d0dced}
+.news-article .news-body{font-size:11px;line-height:1.75;color:#9eb1c9}
+.news-article .news-meta{font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.news-clue{margin-top:11px;padding:9px 11px;border-left:2px solid #526b88;background:#ffffff06;color:#849bb7;font-size:10px;line-height:1.5}
+.news-clue summary{cursor:pointer;color:#9db3ce}
+.gmail-action{display:inline-flex;align-items:center;gap:7px;margin:9px 7px 0 0;padding:8px 11px;border:1px solid #c6d5e7;border-radius:7px;background:#eaf2ff;color:#17466b;font-size:11px;font-weight:650}
+.gmail-toolbar input{width:min(280px,48%);padding:8px 11px;border:1px solid #d5deea;border-radius:20px;background:#fff;color:#26384d;font-size:11px}
+.gmail-row.archived{display:none}
+.gmail-row{grid-template-columns:22px minmax(0,1fr) 90px}
+.gmail-sidebar button{display:block;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit}
+.gmail-sidebar button:hover{background:#e8eef8}
+.wallet-hero{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:20px;border:1px solid #2c4c6d;border-radius:13px;background:linear-gradient(120deg,#153b60,#102239)}
+.wallet-hero small{display:block;color:#9eb8d4;font-size:10px;letter-spacing:1px}
+.wallet-hero strong{display:block;margin-top:6px;font-size:28px}
+.finance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.finance-tile{padding:14px;border:1px solid var(--border);border-radius:10px;background:#152338}
+.finance-tile small{display:block;color:#91a7c3;font-size:10px}
+.finance-tile strong{display:block;margin-top:7px;font-size:18px}
+.finance-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 3px;border-bottom:1px solid #ffffff12;font-size:11px}
+.debt-summary{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:12px 0}
+.debt-main-card{padding:19px;border:1px solid #8a4053;border-radius:12px;background:linear-gradient(130deg,#4a2436,#211d32)}
+.debt-main-card small{color:#e0b5c1;font-size:10px;letter-spacing:1px}
+.debt-main-card strong{display:block;margin-top:8px;font-size:27px}
+.tutorial-card{padding:20px;border:1px solid #31577c;border-radius:13px;background:linear-gradient(135deg,#142f4c,#111d30)}
+.tutorial-step{display:flex;align-items:center;gap:9px;color:#8dbfff;font-size:10px;letter-spacing:1px}
+.tutorial-step b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#24568a;color:white;font-size:12px}
+.tutorial-card h3{font-size:20px;margin:14px 0 8px}
+.tutorial-card p{color:#b4c6dc;font-size:12px;line-height:1.7}
+.tutorial-check{padding:12px;margin:14px 0;border:1px dashed #52749b;border-radius:9px;background:#0d2035;color:#d3e4f8;font-size:11px}
+.design-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.design-control{padding:13px;border:1px solid var(--border);border-radius:10px;background:#152338}
+.design-control label{display:block;margin-bottom:8px;color:#a9bdd7;font-size:11px}
+.design-control input[type=color]{width:100%;height:35px;border:0;background:transparent}
+.design-control input[type=range]{width:100%;accent-color:#438fff}
+@media(max-width:700px){.chart-grid,.debt-summary,.design-controls{grid-template-columns:1fr}.finance-grid{grid-template-columns:1fr 1fr}.stock-row{grid-template-columns:24px 1fr auto}.stock-row>strong:nth-of-type(2){display:none}}
+
+#notification{position:fixed;right:20px;bottom:80px;z-index:9800;max-width:360px;padding:15px 18px;border:1px solid #ffffff25;border-radius:12px;background:#16273ef5;box-shadow:0 12px 40px #0008;font-size:12px;display:none}
+#busyOverlay,#summaryOverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#030814cc;backdrop-filter:blur(8px)}
+#busyOverlay{z-index:20000}
+#busyOverlay.show,#summaryOverlay.show{display:flex}
+#summaryOverlay{z-index:19000}
+.busy-card,.summary-card{width:min(500px,92vw);padding:28px;text-align:center;border:1px solid #ffffff25;border-radius:17px;background:#111f34;box-shadow:0 25px 90px #000a}
+.busy-card h2{letter-spacing:2px}
+.busy-card p,.summary-card>p{font-size:11px;color:var(--muted)}
+.busy-orb{width:85px;height:85px;margin:0 auto 20px;border:5px solid #345477;border-top-color:#70b4ff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;text-align:left}
+.summary-stat{padding:12px;border:1px solid var(--border);border-radius:9px;background:#172940}
+.summary-stat small{display:block;color:var(--muted);font-size:10px}
+.summary-stat strong{display:block;margin-top:6px}
+.summary-card button{width:100%;margin-top:18px}
+
+
+/* DEBTLINE UPDATE: food photos, Gmail, debt, notifications, themes and games */
+.food-photo{height:125px;position:relative;overflow:hidden;background:#fff0e6}
+.food-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.food-photo span{display:none;position:absolute;inset:0;place-items:center;font-size:38px;background:#fff0e6}
+.market-countdown-line{display:flex;align-items:center;gap:7px;margin:12px 0;padding:10px 12px;border:1px solid #2d4b68;border-radius:9px;background:#10243a;color:#a9c5e3;font-size:11px}
+.market-countdown-line strong{color:#7dc0ff;font-size:15px;font-variant-numeric:tabular-nums}
+.debt-banner{background:linear-gradient(110deg,#5b2435,#342039);border-color:#9c4357}
+.debt-progress{height:12px;overflow:hidden;border-radius:20px;background:#2a3a50}
+.debt-progress>div{height:100%;border-radius:20px;background:linear-gradient(90deg,#27bf87,#78e7b6);transition:width .25s}
+.debt-pay-box{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:16px;border:1px solid var(--border);border-radius:11px;background:#152338}
+.debt-pay-box label{display:block;margin-bottom:7px;color:#a9bdd7;font-size:11px}
+.debt-input{width:180px;padding:10px}
+#notification{transition:opacity .2s,transform .2s;border-left:4px solid #70b4ff}
+#notification[data-type="mail"]{border-left-color:#e8a24a}
+#notification[data-type="news"]{border-left-color:#49b6a2}
+#notification[data-type="market"]{border-left-color:#6e9cff}
+.win-mail .window-content{padding:0;background:#f6f8fc;color:#202124}
+.win-mail .window-menu{background:#f6f8fc;color:#5f6368;border-bottom:1px solid #e1e5eb}
+.win-mail .window-status{background:#f6f8fc;color:#697586;border-top:1px solid #e1e5eb}
+.gmail-top{height:62px;display:flex;align-items:center;gap:28px;padding:0 20px;background:#f6f8fc;border-bottom:1px solid #e4e8ef}
+.gmail-brand{display:flex;align-items:center;gap:9px;min-width:145px;color:#5f6368;font-size:20px}
+.gmail-mark{width:27px;height:22px;display:grid;place-items:center;border:3px solid #df5147;border-radius:5px;color:#df5147;font-size:13px;font-weight:800}
+.gmail-search{width:min(520px,65%);padding:12px 17px;border-radius:24px;background:#eaf1fb;color:#657386;font-size:12px}
+.gmail-profile{margin-left:auto;width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#2867c7;color:white;font-weight:700}
+.gmail-layout{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:400px;background:#fff}
+.gmail-sidebar{padding:16px 10px;background:#f6f8fc}
+.gmail-compose{width:145px;padding:13px 15px;border:0;border-radius:15px;background:#c2e7ff;color:#17466b;text-align:left;font-size:12px;font-weight:650;margin-bottom:18px}
+.gmail-side-active,.gmail-side-item{padding:10px 13px;border-radius:0 18px 18px 0;color:#3c4043;font-size:11px}
+.gmail-side-active{background:#d3e3fd;font-weight:700}
+.gmail-side-active b{float:right}
+.gmail-side-item{color:#5f6368}
+.gmail-main{min-width:0;padding:10px 15px 20px}
+.gmail-toolbar{display:flex;justify-content:space-between;align-items:center;padding:11px 5px;color:#30343b;font-size:12px}
+.gmail-toolbar span{color:#7a8492;font-size:10px}
+.gmail-tabs{display:flex;gap:28px;padding:12px 8px;border-bottom:1px solid #e7eaf0;color:#697586;font-size:11px}
+.gmail-tabs b{color:#1769c2;border-bottom:3px solid #1769c2;padding-bottom:11px;margin-bottom:-14px}
+.gmail-row{min-height:48px;display:grid;grid-template-columns:22px minmax(90px,150px) minmax(120px,1fr) 90px auto;align-items:center;gap:10px;padding:8px 7px;border-bottom:1px solid #edf0f4;color:#30343b;font-size:11px}
+.gmail-row:hover{box-shadow:0 1px 4px #0002;position:relative}
+.gmail-row.unread{background:#fff;font-weight:650}
+.gmail-row.read{background:#f5f7fa;color:#667085}
+.gmail-star{color:#aab2bd}
+.gmail-sender,.gmail-message{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gmail-message span{font-weight:400;color:#7a8492}
+.gmail-date{font-size:10px;color:#707986;white-space:nowrap}
+.gmail-read-button{padding:5px 8px;border:1px solid #d5dbe4;border-radius:5px;background:white;color:#526174;font-size:9px}
+.gmail-row{width:100%;text-align:left;cursor:pointer;font-family:inherit}
+.gmail-detail{padding:18px 10px;color:#30343b}
+.gmail-detail h2{margin:24px 0 8px;font-size:20px}
+.gmail-detail-meta{color:#697586;font-size:11px}
+.gmail-detail-body{margin-top:24px;padding:20px 5px;color:#30343b;font-size:13px;line-height:1.7;white-space:normal}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.theme-choice{padding:12px;border:1px solid var(--border);border-radius:11px;background:#152338;color:var(--text);text-align:left}
+.theme-choice.selected{border:2px solid #58a1ff;padding:11px}
+.theme-choice strong,.theme-choice small{display:block;margin-top:8px}
+.theme-choice strong{font-size:12px}.theme-choice small{color:var(--muted);font-size:10px}
+.theme-preview{height:72px;display:block;border-radius:7px;border:1px solid #ffffff24}
+.theme-preview-win11{background:radial-gradient(ellipse at 70% 45%,#e6f8ff,#63a8df 45%,#123b70 85%)}
+.theme-preview-light{background:linear-gradient(135deg,#dcecff,#f8fbff 55%,#a7c7e9)}
+.theme-preview-dark{background:linear-gradient(135deg,#080d16,#1d293b 55%,#05070c)}
+.theme-preview-blue{background:linear-gradient(135deg,#061a39,#1456a1 55%,#031027)}
+body[data-theme="light"] #desktop{background:linear-gradient(135deg,#d8eaff,#f6faff 55%,#9fc4e8)}
+body[data-theme="light"] #desktop::before{opacity:.15}
+body[data-theme="light"] #taskbar{background:#edf4fbeF;color:#21364e;border-top:1px solid #cbd9e8}
+body[data-theme="light"] #startButton,body[data-theme="light"] .task-app{color:#21364e}
+body[data-theme="light"] #survivalPanel,body[data-theme="light"] #desktopInfo{background:#f7fbffe8;color:#21364e;border-color:#c5d5e7}
+body[data-theme="light"] #desktopInfo small,body[data-theme="light"] .panel-heading span,body[data-theme="light"] .stat-value{color:#60748a}
+body[data-theme="dark"] #desktop{background:radial-gradient(ellipse at 70% 45%,#26364d,#111a2b 52%,#060a12)}
+body[data-theme="dark"] #desktop::before{opacity:.08}
+body[data-theme="dark"] #taskbar{background:#05080eee}
+body[data-theme="blue"] #desktop{background:radial-gradient(ellipse at 75% 35%,#2367bd,#0a2b59 48%,#03132d)}
+body[data-theme="blue"] #taskbar{background:#061a35ed}
+.snake-shell{max-width:540px;margin:0 auto}
+.snake-canvas-wrap{background:#071426}
+@media(max-width:700px){.gmail-layout{grid-template-columns:1fr}.gmail-sidebar{display:none}.gmail-top{gap:12px;padding:0 12px}.gmail-brand{min-width:90px}.gmail-row{grid-template-columns:18px minmax(65px,95px) minmax(80px,1fr) auto}.gmail-date{display:none}.gmail-read-button{display:none}.gmail-tabs{gap:12px;font-size:9px}.debt-input{width:100%}.theme-grid{grid-template-columns:1fr}}
+
+@media(max-width:700px){
+#topbar{left:10px;right:10px;top:10px}
+#survivalPanel{width:205px;padding:11px}
+#desktopInfo{padding:10px}
+#icons{top:195px;left:5px;grid-template-columns:repeat(2,75px);grid-auto-rows:85px}
+.desktop-icon .emoji{font-size:25px}
+#taskbarCenter{max-width:75%;gap:2px}
+.task-app{max-width:65px;padding:0 5px}
+.game-window{left:5px!important;top:5px!important;width:calc(100vw - 10px)!important;height:calc(100% - 10px)!important}
+.app-grid.three{grid-template-columns:1fr}
+.window-content{padding:14px}
+#menuItems{grid-template-columns:repeat(3,1fr)}
+#startMenu{padding:19px 18px 15px}
+.menu-footer{margin:14px -18px -15px;padding:11px 18px}
+.recommended-list{grid-template-columns:1fr 1fr}
+.stock-row{grid-template-columns:1fr .8fr .8fr}
+.stock-actions{grid-column:1/-1}
+}
+@media(max-width:430px){
+#desktopInfo{display:none}
+#survivalPanel{width:190px}
+.app-grid,.shop-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="startScreen">
+ <div class="start-card">
+  <div class="logo">DEBTLINE</div>
+  <div class="subtitle">FINANCIAL SURVIVAL SIMULATOR</div>
+  <p>Wähle deinen Schwierigkeitsgrad.</p>
+  <button class="difficulty selected" data-level="easy">🟢 LEICHT</button>
+  <button class="difficulty" data-level="normal">🔵 NORMAL</button>
+  <button class="difficulty" data-level="hard">🟠 HARD</button>
+  <button class="difficulty" data-level="nightmare">🔴 NIGHTMARE</button>
+  <button id="startGame">SYSTEM STARTEN →</button>
+  <p style="font-size:10px;color:#7895bb;margin-top:22px">DEBTOS · FINAL RELEASE</p>
+ </div>
+</div>
+
+<div id="desktop" class="hidden">
+ <div id="topbar">
+  <div id="survivalPanel">
+   <div class="panel-heading"><strong>SURVIVAL STATUS</strong><span>LIVE</span></div>
+   <div class="stat-row">
+    <div class="stat-info"><div class="stat-name"><span class="stat-symbol">🍔</span>Hunger</div><span class="stat-value" id="hungerValue">100%</span></div>
+    <div class="stat-track"><div class="stat-fill" id="hungerBar" style="width:100%;background:#f5bd55"></div></div>
+   </div>
+   <div class="stat-row">
+    <div class="stat-info"><div class="stat-name"><span class="stat-symbol">💧</span>Durst</div><span class="stat-value" id="thirstValue">100%</span></div>
+    <div class="stat-track"><div class="stat-fill" id="thirstBar" style="width:100%;background:#42baff"></div></div>
+   </div>
+   <div class="stat-row">
+    <div class="stat-info"><div class="stat-name"><span class="stat-symbol">⚡</span>Energie</div><span class="stat-value" id="energyValue">100%</span></div>
+    <div class="stat-track"><div class="stat-fill" id="energyBar" style="width:100%;background:#43d99b"></div></div>
+   </div>
+  </div>
+  <div id="desktopInfo">
+   <div class="info-title">DEBTLINE FINANCIAL SYSTEM</div>
+   <strong id="desktopMoney">0,00 €</strong>
+   <small id="desktopDay">TAG 1 · 08:00 UHR</small>
+  </div>
+ </div>
+
+ <div id="icons">
+  <div class="desktop-icon" data-app="wallet"><span class="emoji">💳</span><span>Wallet</span></div>
+  <div class="desktop-icon" data-app="tradex"><span class="emoji">📈</span><span>TradeX</span></div>
+  <div class="desktop-icon" data-app="news"><span class="emoji">📰</span><span>DailyWire</span></div>
+  <div class="desktop-icon" data-app="food"><span class="emoji">🛒</span><span>GigaRando</span></div>
+  <div class="desktop-icon" data-app="work"><span class="emoji">💼</span><span>WorkHub</span></div>
+  <div class="desktop-icon" data-app="sleep"><span class="emoji">🌙</span><span>Sleep</span></div>
+  <div class="desktop-icon" data-app="mail"><span class="emoji">✉️</span><span>Mailbox</span></div>
+  <div class="desktop-icon" data-app="flappy"><span class="emoji">🐤</span><span>Flappy Bird</span></div>
+  <div class="desktop-icon" data-app="snake"><span class="emoji">🐍</span><span>Neon Snake</span></div>
+  <div class="desktop-icon" data-app="debt"><span class="emoji">💶</span><span>DEBT</span></div>
+  <div class="desktop-icon" data-app="settings"><span class="emoji">⚙️</span><span>Einstellungen</span></div>
+  <div class="desktop-icon" data-app="editor"><span class="emoji">📝</span><span>Editor</span></div>
+ </div>
+ <div id="desktopWatermark">DEBTLINE FINANCIAL OS</div>
+</div>
+
+<div id="taskbar" class="hidden">
+ <div id="taskbarCenter">
+  <button id="startButton">⊞</button>
+  <div id="taskApps"></div>
+ </div>
+ <div id="clock"><span id="clockTime">08:00</span><span id="clockDate">Tag 1</span></div>
+</div>
+
+<div id="startMenu" class="hidden">
+ <div class="start-search">
+  <span>⌕</span>
+  <input id="startSearch" type="text" placeholder="Apps, Einstellungen und Dokumente suchen" autocomplete="off">
+ </div>
+ <div class="start-section-head"><strong>Angeheftet</strong><span>Alle Apps</span></div>
+ <div id="menuItems"></div>
+ <div class="start-recommended">
+  <div class="start-section-head"><strong>Empfohlen</strong><span>Zuletzt verwendet</span></div>
+  <div class="recommended-list" id="recommendedItems">
+   <button class="recommended-item" data-launch-app="wallet"><span>💳</span><div><strong>Wallet</strong><small>Finanzübersicht</small></div></button>
+   <button class="recommended-item" data-launch-app="tradex"><span>📈</span><div><strong>TradeX</strong><small>Aktienmarkt</small></div></button>
+   <button class="recommended-item" data-launch-app="news"><span>📰</span><div><strong>DailyWire</strong><small>Wirtschaftsnachrichten</small></div></button>
+   <button class="recommended-item" data-launch-app="work"><span>💼</span><div><strong>WorkHub</strong><small>Aufträge</small></div></button>
+  </div>
+ </div>
+ <div class="menu-footer">
+  <div class="menu-user"><span class="menu-avatar">J</span><span>DEBTOS USER</span></div>
+  <button onclick="location.reload()">⏻ Abmelden</button>
+ </div>
+</div>
+
+<div id="notification"></div>
+<div id="busyOverlay">
+ <div class="busy-card">
+  <div class="busy-orb"></div>
+  <h2 id="busyTitle">ARBEITE</h2>
+  <p id="busyDescription">Dein Auftrag wird bearbeitet ...</p>
+ </div>
+</div>
+<div id="summaryOverlay">
+ <div class="summary-card">
+  <h2 id="summaryTitle">Tagesbericht</h2>
+  <p id="summarySubtitle">Dein Tag bei DEBTLINE</p>
+  <div class="summary-grid" id="summaryGrid"></div>
+  <button class="action-button" id="closeSummary">Weiter</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const APPS={
+ wallet:{name:"Wallet",icon:"💳",description:"Finanzübersicht"},
+ tradex:{name:"TradeX",icon:"📈",description:"Aktienhandel"},
+ news:{name:"DailyWire",icon:"📰",description:"Wirtschaftsnachrichten"},
+ food:{name:"GigaRando",icon:"🛒",description:"Versorgung"},
+ work:{name:"WorkHub",icon:"💼",description:"Aufträge"},
+ sleep:{name:"Sleep",icon:"🌙",description:"Erholung"},
+ mail:{name:"Mailbox",icon:"✉️",description:"E-Mails"},
+ flappy:{name:"Flappy Bird",icon:"🐤",description:"Arcade-Minispiel"},
+ snake:{name:"Neon Snake",icon:"🐍",description:"Arcade-Minispiel"},
+ debt:{name:"DEBT",icon:"💶",description:"Schuldenverwaltung"},
+ settings:{name:"Einstellungen",icon:"⚙️",description:"Windows-Design"},
+ charts:{name:"Diagramme",icon:"📊",description:"Mehrfach-Kursdiagramme"},
+ tutorial:{name:"Tutorial Coach",icon:"🎓",description:"Geführte Einführung"},
+ editor:{name:"Editor",icon:"📝",description:"Handbuch"}
+};
+
+const DIFFICULTIES={
+ easy:{money:2000,debt:1000},
+ normal:{money:1000,debt:2500},
+ hard:{money:500,debt:4000},
+ nightmare:{money:200,debt:6000}
+};
+
+const FOOD_IMAGES={
+ water:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700&auto=format&fit=crop&q=80",
+ soda:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=700&auto=format&fit=crop&q=80",
+ apple:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=700&auto=format&fit=crop&q=80",
+ sandwich:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700&auto=format&fit=crop&q=80",
+ pizza:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700&auto=format&fit=crop&q=80",
+ burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&auto=format&fit=crop&q=80",
+ salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&auto=format&fit=crop&q=80",
+ pasta:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700&auto=format&fit=crop&q=80",
+ fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700&auto=format&fit=crop&q=80",
+ wrap:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=700&auto=format&fit=crop&q=80",
+ soup:"https://images.unsplash.com/photo-1547592180-85f173990554?w=700&auto=format&fit=crop&q=80",
+ energy:"https://images.unsplash.com/photo-1622543925917-763c34d1a86e?w=700&auto=format&fit=crop&q=80",
+ coffee:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&auto=format&fit=crop&q=80"
+};
+
+const FOOD=[
+ {id:"water",name:"Mineralwasser",description:"Ein Liter Wasser.",price:2.2,hunger:0,thirst:35,energy:0,emoji:"💧"},
+ {id:"soda",name:"Orangenlimonade",description:"Erfrischende Limonade.",price:2.8,hunger:0,thirst:25,energy:3,emoji:"🥤"},
+ {id:"apple",name:"Apfel",description:"Kleiner Snack.",price:1.5,hunger:12,thirst:3,energy:2,emoji:"🍎"},
+ {id:"sandwich",name:"Sandwich",description:"Frisch belegtes Sandwich.",price:4.9,hunger:35,thirst:0,energy:4,emoji:"🥪"},
+ {id:"pizza",name:"Pizza Margherita",description:"Eine ganze Pizza.",price:9.9,hunger:65,thirst:0,energy:5,emoji:"🍕"},
+ {id:"burger",name:"Cheeseburger",description:"Burger mit Käse und Salat.",price:8.5,hunger:55,thirst:0,energy:5,emoji:"🍔"},
+ {id:"salad",name:"Salat-Bowl",description:"Frische Mahlzeit.",price:7.5,hunger:40,thirst:5,energy:8,emoji:"🥗"},
+ {id:"pasta",name:"Pasta",description:"Nudeln mit Sauce.",price:7.9,hunger:60,thirst:0,energy:7,emoji:"🍝"},
+ {id:"fries",name:"Pommes frites",description:"Knuspriger Snack.",price:3.9,hunger:25,thirst:0,energy:2,emoji:"🍟"},
+ {id:"wrap",name:"Chicken-Wrap",description:"Hähnchen und Gemüse.",price:6.9,hunger:45,thirst:2,energy:6,emoji:"🌯"},
+ {id:"soup",name:"Tomatensuppe",description:"Warme Suppe.",price:5.5,hunger:35,thirst:8,energy:4,emoji:"🍲"},
+ {id:"energy",name:"DEBTLINE Energy",description:"+30 Energie, temporärer Boost.",price:4.5,hunger:0,thirst:18,energy:30,boost:120,emoji:"⚡"},
+ {id:"coffee",name:"Coffee to go",description:"Kaffee für einen Energieschub.",price:3.2,hunger:0,thirst:12,energy:12,boost:60,emoji:"☕"}
+];
+
+const STOCKS=[
+  ["AAPL","Apple",190,"Technologie"],["MSFT","Microsoft",420,"Technologie"],["NVDA","NVIDIA",135,"Technologie"],["AMD","AMD",155,"Technologie"],["TSLA","Tesla",250,"Automobil"],["AMZN","Amazon",205,"Handel"],["GOOGL","Alphabet",175,"Technologie"],["META","Meta",590,"Technologie"],["NFLX","Netflix",920,"Medien"],["DIS","Disney",110,"Medien"],["BMW","BMW",82,"Automobil"],["VOW3","Volkswagen",95,"Automobil"],["MBG","Mercedes-Benz",58,"Automobil"],["SIE","Siemens",225,"Industrie"],["AIR","Airbus",165,"Industrie"],["DBK","Deutsche Bank",18,"Banken"],["JPM","JPMorgan",245,"Banken"],["KO","Coca-Cola",62,"Konsum"],["PEP","PepsiCo",145,"Konsum"],["NKE","Nike",75,"Konsum"],
+  ["SAP","SAP",245,"Technologie"],["ORCL","Oracle",175,"Technologie"],["CRM","Salesforce",285,"Technologie"],["INTC","Intel",24,"Technologie"],["QCOM","Qualcomm",165,"Technologie"],["AVGO","Broadcom",185,"Technologie"],["TXN","Texas Instruments",195,"Technologie"],["MU","Micron",105,"Technologie"],["ARM","Arm Holdings",145,"Technologie"],["IBM","IBM",265,"Technologie"],["ACN","Accenture",350,"Technologie"],["CSCO","Cisco",62,"Technologie"],["ADBE","Adobe",430,"Technologie"],["PYPL","PayPal",78,"Banken"],["SHOP","Shopify",115,"Handel"],["UBER","Uber",82,"Handel"],["ABNB","Airbnb",135,"Handel"],["BABA","Alibaba",105,"Handel"],["TSM","TSMC",185,"Technologie"],["SONY","Sony",22,"Medien"],["V","Visa",345,"Banken"],["MA","Mastercard",525,"Banken"],["BAC","Bank of America",43,"Banken"],["GS","Goldman Sachs",610,"Banken"],["C","Citigroup",82,"Banken"],["WFC","Wells Fargo",78,"Banken"],["ALV","Allianz",355,"Banken"],["MUV2","Munich Re",535,"Banken"],["DTE","Deutsche Telekom",32,"Technologie"],["VZ","Verizon",42,"Technologie"],["T","AT&T",27,"Technologie"],["ENR","Siemens Energy",58,"Industrie"],["BAS","BASF",45,"Industrie"],["BAYN","Bayer",28,"Gesundheit"],["LIN","Linde",445,"Industrie"],["SRT3","Sartorius",225,"Gesundheit"],["ADS","Adidas",215,"Konsum"],["IFX","Infineon",38,"Technologie"],["RHM","Rheinmetall",1450,"Industrie"],["DHL","DHL Group",38,"Industrie"],["HEN3","Henkel",82,"Konsum"],["MC","LVMH",620,"Konsum"],["OR","L'Oréal",365,"Konsum"],["WMT","Walmart",95,"Handel"],["COST","Costco",920,"Handel"],["MCD","McDonald's",295,"Konsum"],["SBUX","Starbucks",98,"Konsum"],["CAT","Caterpillar",365,"Industrie"],["GE","GE Aerospace",185,"Industrie"],["SHL","Siemens Healthineers",52,"Gesundheit"]
+].map(([symbol,name,price,sector])=>({symbol,name,price,sector}));
+
+const EVENT_TEMPLATES=[
+ {sector:"Technologie",title:"Neue KI-Plattform sorgt für Aufsehen",body:"Mehrere Technologieunternehmen melden starke Nachfrage nach neuen KI-Anwendungen. Analysten beobachten besonders die großen Software- und Chipanbieter.",effect:.045,duration:5,confidence:"mittel",type:"positive"},
+ {sector:"Technologie",title:"Chip-Lieferketten unter Druck",body:"Berichte über Verzögerungen in der Halbleiterproduktion sorgen für Unsicherheit bei Technologie- und Chipwerten.",effect:-.055,duration:5,confidence:"mittel",type:"negative"},
+ {sector:"Automobil",title:"Automobilbranche erhält neue Impulse",body:"Ein Förderprogramm und neue Modelle sorgen für positive Erwartungen in der Automobilindustrie.",effect:.045,duration:4,confidence:"mittel",type:"positive"},
+ {sector:"Automobil",title:"Schwache Nachfrage belastet Autobauer",body:"Neue Branchenzahlen deuten auf eine geringere Nachfrage hin. Investoren reagieren vorsichtig.",effect:-.05,duration:4,confidence:"mittel",type:"negative"},
+ {sector:"Industrie",title:"Großauftrag für europäische Industrie",body:"Ein großer Infrastrukturauftrag stärkt die Erwartungen an Industrie- und Anlagenbauunternehmen.",effect:.055,duration:5,confidence:"hoch",type:"positive"},
+ {sector:"Industrie",title:"Rohstoffkosten steigen deutlich",body:"Höhere Materialkosten könnten die Margen großer Industriekonzerne belasten.",effect:-.04,duration:4,confidence:"mittel",type:"negative"},
+ {sector:"Banken",title:"Banken profitieren von Marktstimmung",body:"Neue Konjunkturdaten stärken die Hoffnung auf stabile Kreditmärkte. Bankaktien geraten in den Fokus.",effect:.035,duration:4,confidence:"niedrig",type:"positive"},
+ {sector:"Banken",title:"Finanzsektor unter Druck",body:"Anleger sorgen sich um steigende Kreditausfälle und eine schwächere Konjunktur.",effect:-.05,duration:4,confidence:"mittel",type:"negative"},
+ {sector:"Konsum",title:"Konsumlaune verbessert sich",body:"Einzelhandelsdaten fallen besser aus als erwartet. Konsumgüterunternehmen könnten davon profitieren.",effect:.04,duration:4,confidence:"mittel",type:"positive"},
+ {sector:"Konsum",title:"Verbraucher sparen stärker",body:"Neue Umfragen zeigen eine zurückhaltende Kaufbereitschaft. Händler und Konsumgüterhersteller stehen unter Druck.",effect:-.045,duration:4,confidence:"mittel",type:"negative"},
+ {sector:"Medien",title:"Streaming-Abonnements steigen",body:"Ein Branchenbericht meldet steigende Nutzerzahlen bei Streamingdiensten. Medienwerte erhalten Rückenwind.",effect:.05,duration:4,confidence:"mittel",type:"positive"},
+ {sector:"Medien",title:"Werbemarkt schwächelt",body:"Unternehmen reduzieren ihre Werbeausgaben. Das könnte Medien- und Plattformkonzerne treffen.",effect:-.04,duration:4,confidence:"mittel",type:"negative"},
+ {sector:"Gesundheit",title:"Neue Medizintechnik erhält Zulassung",body:"Ein wichtiger Fortschritt bei Diagnostik und Medizintechnik sorgt für positive Erwartungen in der Gesundheitsbranche.",effect:.05,duration:5,confidence:"mittel",type:"positive"},
+ {sector:"Gesundheit",title:"Kostendruck belastet Gesundheitskonzerne",body:"Steigende Entwicklungs- und Produktionskosten sorgen für Zurückhaltung bei Unternehmen der Gesundheitsbranche.",effect:-.045,duration:4,confidence:"mittel",type:"negative"},
+ {sector:"ALL",title:"Börsen reagieren auf positive Konjunkturdaten",body:"Die wirtschaftlichen Aussichten hellen sich auf. An den Märkten steigt die Risikobereitschaft.",effect:.018,duration:3,confidence:"niedrig",type:"positive"},
+ {sector:"ALL",title:"Globale Unsicherheit nimmt zu",body:"Neue geopolitische Spannungen sorgen für vorsichtige Anleger. Viele Aktien geraten unter Verkaufsdruck.",effect:-.025,duration:3,confidence:"mittel",type:"negative"}
+];
+
+const JOB_TEMPLATES=[
+ {name:"Dateneingabe",description:"Übertrage Informationen in eine digitale Datenbank.",hours:2,pay:25,energy:10},
+ {name:"Korrekturlesen",description:"Prüfe einen Text auf Fehler und Unstimmigkeiten.",hours:3,pay:45,energy:14},
+ {name:"Online-Recherche",description:"Recherchiere Informationen für einen Auftraggeber.",hours:4,pay:70,energy:19},
+ {name:"Excel-Auswertung",description:"Erstelle eine strukturierte Tabellen-Auswertung.",hours:5,pay:100,energy:25},
+ {name:"Größerer Büroauftrag",description:"Bearbeite ein umfangreicheres digitales Projekt.",hours:8,pay:180,energy:40},
+ {name:"Kundenservice",description:"Beantworte Kundenanfragen und dokumentiere die Ergebnisse.",hours:3,pay:55,energy:15},
+ {name:"Produktdaten pflegen",description:"Aktualisiere Produktinformationen in einem Shopsystem.",hours:4,pay:78,energy:20},
+ {name:"Präsentation erstellen",description:"Erstelle eine kurze Präsentation für einen Geschäftskunden.",hours:5,pay:115,energy:27}
+];
+
+const GAME={
+ started:false,difficulty:"easy",money:0,debt:1000,debtPayment:0,debtDueDay:7,debtPaid:0,gameOver:false,
+ day:1,minutes:480,speed:2,busy:false,paused:false,
+ hunger:100,thirst:100,energy:100,inventory:{},transactions:[],
+ totalEarned:0,totalSpent:0,hoursWorked:0,lastPaymentDay:0,
+ windows:{},activeWindow:null,nextZ:10,holdings:{},market:{},
+ boostMinutes:0,boostValue:0,
+ daily:{earned:0,spent:0,worked:0,slept:0,food:0},
+ daySummaries:[],editorNotes:"",news:[],emails:[],jobs:[],
+ eventHistory:[],selectedStock:"AAPL",chartPeriod:24,favorites:[],tradeView:"all",chartSymbols:["AAPL","MSFT"],tutorialStep:0,tutorialVisited:[],mailFilter:"inbox",mailSearch:""
+};
+
+let selectedDifficulty="easy";
+let notificationTimeout=null;
+let notificationQueue=[];
+let notificationActive=false;
+let busyTimer=null;
+let marketSeconds=90;
+let eventClock=0;
+let pendingSummaries=[];
+
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(n);
+const clamp=(v,min=0,max=100)=>Math.max(min,Math.min(max,v));
+const timeString=()=>String(Math.floor(GAME.minutes/60)).padStart(2,"0")+":"+String(GAME.minutes%60).padStart(2,"0");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function notify(msg,type="info"){
+ notificationQueue.push({msg,type});
+ if(notificationActive)return;
+ showNextNotification();
+}
+function showNextNotification(){
+ const item=notificationQueue.shift();
+ if(!item){notificationActive=false;return;}
+ notificationActive=true;
+ const box=$("notification");
+ box.textContent=(item.type==="mail"?"✉  ":item.type==="news"?"📰  ":item.type==="market"?"📈  ":"●  ")+item.msg;
+ box.dataset.type=item.type;
+ box.style.display="block";
+ clearTimeout(notificationTimeout);
+ notificationTimeout=setTimeout(()=>{
+  box.style.display="none";
+  notificationActive=false;
+  showNextNotification();
+ },2800);
+}
+function updateMarketTimerDisplay(){
+ const el=$("marketCountdown");
+ if(el)el.textContent=String(Math.floor(marketSeconds/60)).padStart(2,"0")+":"+String(marketSeconds%60).padStart(2,"0");
+}
+
+function addTransaction(label,amount,type){
+ GAME.transactions.unshift({label,amount,type,day:GAME.day,time:timeString()});
+ GAME.transactions=GAME.transactions.slice(0,100);
+}
+
+function refreshAll(){
+ updateClock();
+ updateDesktopInfo();
+ updateSurvival();
+ Object.keys(GAME.windows).forEach(refreshApp);
+ saveGame();
+}
+
+function changeMoney(amount,label,type){
+ if(amount<0&&GAME.money+amount<0){
+  notify("Nicht genügend Guthaben!");
+  return false;
+ }
+ GAME.money+=amount;
+ if(amount>0){
+  GAME.totalEarned+=amount;
+  GAME.daily.earned+=amount;
+ }else{
+  GAME.totalSpent+=Math.abs(amount);
+  GAME.daily.spent+=Math.abs(amount);
+ }
+ addTransaction(label,amount,type);
+ updateDesktopInfo();
+ saveGame();
+ return true;
+}
+
+function updateClock(){
+ $("clockTime").textContent=timeString();
+ $("clockDate").textContent="Tag "+GAME.day;
+ $("desktopDay").textContent="TAG "+GAME.day+" · "+timeString()+" UHR";
+}
+
+function updateDesktopInfo(){
+ $("desktopMoney").textContent=money(GAME.money);
+}
+
+function updateSurvival(){
+ ["hunger","thirst","energy"].forEach(k=>{
+  $(k+"Value").textContent=Math.round(GAME[k])+"%";
+  $(k+"Bar").style.width=clamp(GAME[k])+"%";
+ });
+}
+
+function initializeMarket(){
+ STOCKS.forEach(s=>{
+  if(!GAME.market[s.symbol]){
+   GAME.market[s.symbol]={price:s.price,history:[s.price],effects:[]};
+  }
+ });
+}
+
+function addEmail(subject,body,sender="DEBTLINE SYSTEM",category="SYSTEM"){
+ GAME.emails.unshift({id:Date.now()+Math.random(),subject,body,sender,category,day:GAME.day,time:timeString(),read:false,starred:false,archived:false,reward:0,claimed:false});
+ GAME.emails=GAME.emails.slice(0,100);
+ if(GAME.started)notify("Neue E-Mail: "+subject,"mail");
+}
+
+function addNews(title,body,sector="Markt",effect=0,confidence="niedrig",type="neutral",source="DailyWire"){
+ GAME.news.unshift({id:Date.now()+Math.random(),title,body,sector,effect,confidence,type,source,day:GAME.day,time:timeString()});
+ GAME.news=GAME.news.slice(0,100);
+ if(GAME.started)notify("Neue Nachricht: "+title,"news");
+}
+
+function startGame(){
+ const d=DIFFICULTIES[selectedDifficulty];
+ Object.assign(GAME,{
+  started:true,difficulty:selectedDifficulty,money:d.money,debt:d.debt,
+  debtPayment:0,debtDueDay:7,debtPaid:0,gameOver:false,day:1,minutes:480,hunger:100,thirst:100,energy:100,
+  inventory:{},transactions:[],totalEarned:0,totalSpent:0,hoursWorked:0,
+  lastPaymentDay:0,holdings:{},market:{},boostMinutes:0,boostValue:0,
+  daily:{earned:0,spent:0,worked:0,slept:0,food:0},daySummaries:[],
+  editorNotes:"",news:[],emails:[],jobs:[],eventHistory:[],favorites:[],tradeView:"all",chartSymbols:["AAPL","MSFT"],tutorialStep:0,tutorialVisited:[]
+ });
+ initializeMarket();
+ marketSeconds=90;
+ generateJobs();
+ addEmail("Willkommen bei DEBTLINE","Dein Konto wurde eingerichtet. Im WorkHub findest du Aufträge. DailyWire informiert dich über Marktbewegungen und Ereignisse.","DEBTLINE SYSTEM");
+ addEmail("Deine Schuldenübersicht","Du startest mit "+money(d.debt)+" Schulden. Der vollständige Betrag muss bis zum Ende von Tag 7 bezahlt sein. Öffne DEBT, um Teilzahlungen zu leisten.","DEBTLINE BANK","FINANZEN");
+ addEmail("Willkommensbonus · Kontoaktivierung","Dein digitales Konto ist eingerichtet. Als kleine Starthilfe kannst du diese einmalige Gutschrift von 35,00 € abholen. Öffne diese Nachricht und klicke auf Gutschrift buchen.","DEBTLINE SERVICE","KONTO");
+ GAME.emails[0].reward=35;
+ addNews("Die Märkte öffnen","Die simulierten Finanzmärkte starten in einen neuen Handelstag. Beobachte Kurse und Nachrichten.","Markt",0,"niedrig","neutral");
+ addTransaction("DEBTLINE Konto eröffnet",GAME.money,"income");
+ $("startScreen").classList.add("hidden");
+ $("desktop").classList.remove("hidden");
+ $("taskbar").classList.remove("hidden");
+ createMenu();
+ refreshAll();
+ notify("Willkommen bei DEBTLINE. Viel Erfolg!");
+ openApp("wallet");
+}
+
+document.querySelectorAll(".difficulty").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".difficulty").forEach(x=>x.classList.remove("selected"));
+ b.classList.add("selected");
+ selectedDifficulty=b.dataset.level;
+});
+$("startGame").onclick=startGame;
+
+function advanceTime(minutes,options={}){
+ if(!GAME.started||minutes<=0)return;
+ let left=minutes;
+ while(left>0){
+  const step=Math.min(left,1440-GAME.minutes);
+  GAME.minutes+=step;
+  left-=step;
+  GAME.hunger=clamp(GAME.hunger-step*.035);
+  GAME.thirst=clamp(GAME.thirst-step*.055);
+  GAME.energy=clamp(GAME.energy-step*.012);
+  if(GAME.boostMinutes>0){
+   const before=GAME.boostMinutes;
+   GAME.boostMinutes=Math.max(0,GAME.boostMinutes-step);
+   if(before>0&&GAME.boostMinutes===0){
+    GAME.energy=clamp(GAME.energy-GAME.boostValue);
+    GAME.boostValue=0;
+    if(!options.silent)notify("Der Energie-Boost ist ausgelaufen.");
+   }
+  }
+  if(GAME.minutes>=1440){
+   GAME.minutes=0;
+   GAME.day++;
+   handleNewDay();
+  }
+ }
+ updateClock();
+ updateDesktopInfo();
+ updateSurvival();
+ if(!GAME.busy)processPendingSummaries();
+ saveGame();
+}
+
+function handleNewDay(){
+ const d=GAME.daily;
+ pendingSummaries.push({
+  day:GAME.day-1,earned:d.earned,spent:d.spent,worked:d.worked,
+  hunger:Math.round(GAME.hunger),thirst:Math.round(GAME.thirst),
+  energy:Math.round(GAME.energy),balance:GAME.money,debt:GAME.debt
+ });
+ GAME.daily={earned:0,spent:0,worked:0,slept:0,food:0};
+ generateJobs();
+ addNews("Ein neuer Handelstag beginnt","Die Märkte starten in Tag "+GAME.day+". Prüfe die aktuellen Kurse und die neuesten Unternehmensmeldungen.","Markt",0,"niedrig","neutral");
+ addEmail("Tagesstart – Tag "+GAME.day,"Ein neuer Tag hat begonnen. Neue Aufträge sind im WorkHub verfügbar. Prüfe deine Versorgung und deine Finanzen.","DEBTLINE DAILY","SYSTEM");
+  if(GAME.day>GAME.debtDueDay&&GAME.debt>0){
+   endGame();
+   return;
+  }
+  if(GAME.debt<=0&&GAME.day===GAME.debtDueDay+1){
+   addEmail("Schulden vollständig beglichen","Du hast deine Schulden rechtzeitig vollständig bezahlt. Die Frist von Tag 7 wurde eingehalten.","DEBTLINE BANK","FINANZEN");
+  }
+  if(!GAME.busy)processPendingSummaries();
+}
+
+function endGame(){
+ if(GAME.gameOver)return;
+ GAME.gameOver=true;
+ GAME.paused=true;
+ saveGame();
+ $("summaryTitle").textContent="GAME OVER · ZAHLUNGSFRIST VERPASST";
+ $("summarySubtitle").textContent="Am Ende von Tag "+GAME.debtDueDay+" waren noch "+money(GAME.debt)+" offen.";
+ $("summaryGrid").innerHTML=`<div class="summary-stat"><small>Ursprüngliche Schulden</small><strong>${money(GAME.debtPaid+GAME.debt)}</strong></div><div class="summary-stat"><small>Bereits bezahlt</small><strong class="positive">${money(GAME.debtPaid)}</strong></div><div class="summary-stat"><small>Restschuld</small><strong class="negative">${money(GAME.debt)}</strong></div><div class="summary-stat"><small>Kontostand</small><strong>${money(GAME.money)}</strong></div>`;
+ $("closeSummary").textContent="Neues Spiel starten";
+ $("summaryOverlay").classList.add("show");
+ notify("Game Over: Die Schulden wurden nicht rechtzeitig bezahlt.");
+}
+function payDebt(amount){
+ amount=Number(amount);
+ if(!Number.isFinite(amount)||amount<=0)return notify("Bitte einen gültigen Betrag eingeben.");
+ amount=Math.min(Math.round(amount*100)/100,GAME.debt);
+ if(amount<=0)return notify("Du hast keine offenen Schulden mehr.");
+ if(amount>GAME.money)return notify("Dafür reicht dein Guthaben nicht aus.");
+ if(!changeMoney(-amount,"Schuldentilgung","expense"))return;
+ GAME.debt=Math.max(0,Math.round((GAME.debt-amount)*100)/100);
+ GAME.debtPaid=Math.round((GAME.debtPaid+amount)*100)/100;
+ addEmail("Schuldenzahlung verbucht",money(amount)+" wurden auf deine Schulden angerechnet. Verbleibende Restschuld: "+money(GAME.debt)+".","DEBTLINE BANK","FINANZEN");
+ if(GAME.debt===0){
+  addEmail("Schulden vollständig beglichen","Ausgezeichnet! Du hast deine gesamten Schulden vor Ablauf der Frist bezahlt.","DEBTLINE BANK","FINANZEN");
+  notify("Schulden vollständig bezahlt!");
+ }else notify(money(amount)+" Schulden bezahlt. Rest: "+money(GAME.debt));
+ refreshAll();
+}
+function applyTheme(theme){
+ const valid=["win11","light","dark","blue"];
+ if(!valid.includes(theme))return;
+ document.body.dataset.theme=theme;
+ try{localStorage.setItem("debtline_theme",theme);}catch(e){}
+ if(GAME.windows.settings)refreshApp("settings");
+ notify("Windows-Design geändert.");
+}
+
+function processPendingSummaries(){
+ if(GAME.busy||$("summaryOverlay").classList.contains("show"))return;
+ if(pendingSummaries.length)showDailySummary(pendingSummaries.shift());
+}
+
+function showDailySummary(s){
+ GAME.daySummaries.unshift(s);
+ GAME.daySummaries=GAME.daySummaries.slice(0,30);
+ $("summaryTitle").textContent="Tagesbericht · Tag "+s.day;
+ $("summarySubtitle").textContent="Dein letzter Tag bei DEBTLINE";
+ $("summaryGrid").innerHTML=`
+ <div class="summary-stat"><small>Einnahmen</small><strong class="positive">${money(s.earned)}</strong></div>
+ <div class="summary-stat"><small>Ausgaben</small><strong class="negative">${money(s.spent)}</strong></div>
+ <div class="summary-stat"><small>Gearbeitet</small><strong>${s.worked} Stunden</strong></div>
+ <div class="summary-stat"><small>Kontostand</small><strong>${money(s.balance)}</strong></div>
+ <div class="summary-stat"><small>Hunger</small><strong>${s.hunger}%</strong></div>
+ <div class="summary-stat"><small>Durst</small><strong>${s.thirst}%</strong></div>
+ <div class="summary-stat"><small>Energie</small><strong>${s.energy}%</strong></div>
+ <div class="summary-stat"><small>Restschulden</small><strong>${money(s.debt)}</strong></div>`;
+ $("summaryOverlay").classList.add("show");
+ saveGame();
+}
+
+$("closeSummary").onclick=()=>{
+ if(GAME.gameOver){
+  localStorage.removeItem("debtline_save");
+  location.reload();
+  return;
+ }
+ $("summaryOverlay").classList.remove("show");
+ refreshAll();
+ processPendingSummaries();
+};
+
+setInterval(()=>{
+ if(GAME.started&&!GAME.gameOver&&!GAME.paused&&!GAME.busy&&!document.hidden){
+  advanceTime(GAME.speed,{silent:true});
+ }
+},1000);
+
+function runBusy(title,description,callback){
+ if(GAME.busy)return;
+ GAME.busy=true;
+ GAME.paused=true;
+ $("busyTitle").textContent=title;
+ $("busyDescription").textContent=description;
+ $("busyOverlay").classList.add("show");
+ busyTimer=setTimeout(()=>{
+  try{
+   callback();
+  }catch(e){
+   console.error(e);
+   notify("Bei der Aktion ist ein Fehler aufgetreten.");
+  }finally{
+   GAME.busy=false;
+   GAME.paused=false;
+   $("busyOverlay").classList.remove("show");
+   refreshAll();
+   processPendingSummaries();
+  }
+ },450);
+}
+
+/* MARKT, EREIGNISSE UND PROGNOSEN */
+function getPortfolioValue(){
+ return Object.entries(GAME.holdings).reduce((sum,[sym,h])=>sum+(GAME.market[sym]?.price||0)*h.quantity,0);
+}
+
+function sectorEffect(sector){
+ return sector==="ALL"?"ALL":sector;
+}
+
+function updateMarket(){
+ STOCKS.forEach(stock=>{
+  const m=GAME.market[stock.symbol];
+  if(!m)return;
+  let impact=0;
+  m.effects=m.effects.filter(e=>{
+   if(e.remaining<=0)return false;
+   impact+=e.effect/e.remaining*.32;
+   e.remaining--;
+   return e.remaining>0;
+  });
+  // Reguläre Schwankung: pro Marktupdate bis ungefähr +/- 2 Prozent.
+  // Marktereignisse wirken zusätzlich über "impact".
+  const random=(Math.random()-.5)*.04;
+  m.price=Math.max(.5,m.price*(1+random+impact));
+  m.history.push(m.price);
+  if(m.history.length>180)m.history.shift();
+ });
+}
+
+function applyEvent(event){
+ const affected=STOCKS.filter(s=>event.sector==="ALL"||s.sector===event.sector);
+ affected.forEach(s=>{
+  const m=GAME.market[s.symbol];
+  if(m)m.effects.push({effect:event.effect,remaining:event.duration});
+ });
+ addNews(event.title,event.body,event.sector,event.effect,event.confidence,event.type);
+ const held=Object.entries(GAME.holdings).filter(([sym,h])=>h.quantity>0&&STOCKS.find(st=>st.symbol===sym)?.sector===event.sector);
+ if(held.length){
+  const names=held.map(([sym])=>STOCKS.find(st=>st.symbol===sym)?.name||sym).join(", ");
+  addEmail("Depot-Hinweis · "+event.sector,"Eine neue Branchenentwicklung betrifft auch dein Depot. Du hältst Anteile an: "+names+". Prüfe bei Gelegenheit deine Positionen und die Kursentwicklung in TradeX. Dies ist eine persönliche Depotbenachrichtigung, keine Kopie des DailyWire-Berichts.","DEBTLINE DEPOT","DEPOT");
+ }
+ GAME.eventHistory.unshift({title:event.title,sector:event.sector,day:GAME.day,effect:event.effect});
+ GAME.eventHistory=GAME.eventHistory.slice(0,50);
+ notify("Neues Marktereignis: "+event.title+" ("+event.sector+")");
+ refreshAll();
+}
+
+function maybeGenerateEvent(){
+ eventClock++;
+ if(eventClock<90)return;
+ eventClock=0;
+ if(Math.random()<.58){
+  const template=EVENT_TEMPLATES[Math.floor(Math.random()*EVENT_TEMPLATES.length)];
+  applyEvent({...template});
+ }
+}
+
+function updateMarketAndNotify(reason){
+ const before=getPortfolioValue();
+ updateMarket();
+ const after=getPortfolioValue(),diff=after-before;
+ notify(reason+": Portfolio "+(diff>=0?"+":"")+money(diff)+".","market");
+ refreshAll();
+}
+
+setInterval(()=>{
+ if(!GAME.started||GAME.busy||GAME.paused||document.hidden)return;
+ marketSeconds--;
+ if(marketSeconds<=0){
+  marketSeconds=90;
+  updateMarketAndNotify("Reguläres Marktupdate");
+ }
+  maybeGenerateEvent();
+  updateMarketTimerDisplay();
+ },1000);
+
+function buyStock(symbol,qty){
+ const stock=STOCKS.find(s=>s.symbol===symbol),m=GAME.market[symbol];
+ qty=Math.floor(Number(qty));
+ if(!stock||!m||qty<1||qty>999)return notify("Ungültige Kaufmenge.");
+ const cost=m.price*qty;
+ if(!changeMoney(-cost,qty+" × "+symbol+" gekauft","expense"))return;
+ const h=GAME.holdings[symbol]||{quantity:0,average:0};
+ const total=h.quantity+qty;
+ h.average=(h.average*h.quantity+m.price*qty)/total;
+ h.quantity=total;
+ GAME.holdings[symbol]=h;
+ notify(qty+" Aktien von "+stock.name+" gekauft.");
+ refreshAll();
+}
+
+function sellStock(symbol,qty){
+ const h=GAME.holdings[symbol],m=GAME.market[symbol];
+ qty=Math.floor(Number(qty));
+ if(!h||!m||qty<1||qty>h.quantity)return notify("Ungültige Verkaufsmenge.");
+ const revenue=m.price*qty;
+ h.quantity-=qty;
+ if(h.quantity<=0)delete GAME.holdings[symbol];
+ changeMoney(revenue,qty+" × "+symbol+" verkauft","income");
+ notify("Aktien verkauft: "+money(revenue));
+ refreshAll();
+}
+
+function forecastFor(news){
+ if(news.effect>.001){
+  return{class:"up",text:"Mögliche Richtung: eher positiv. "+(news.sector==="ALL"?"Breiter Markteffekt möglich.":"Betroffene Branche könnte Rückenwind erhalten.")};
+ }
+ if(news.effect<-.001){
+  return{class:"down",text:"Mögliche Richtung: eher negativ. In der betroffenen Branche könnte Verkaufsdruck entstehen."};
+ }
+ return{class:"neutral",text:"Keine klare Richtung ableitbar. Beobachte weitere Meldungen und Kursbewegungen."};
+}
+
+function drawOneStockChart(canvas,sym,period=GAME.chartPeriod){
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ const ratio=window.devicePixelRatio||1;
+ const W=Math.max(220,canvas.clientWidth||320),H=canvas.clientHeight||170;
+ canvas.width=W*ratio;canvas.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);
+ ctx.clearRect(0,0,W,H);
+ const m=GAME.market[sym];if(!m)return;
+ let vals=m.history.slice(-period);if(vals.length<2)vals=[m.price,m.price];
+ const min=Math.min(...vals)*.985,max=Math.max(...vals)*1.015,range=max-min||1;
+ ctx.strokeStyle="#263b54";ctx.lineWidth=1;
+ for(let i=0;i<5;i++){const y=12+i*(H-28)/4;ctx.beginPath();ctx.moveTo(42,y);ctx.lineTo(W-8,y);ctx.stroke();}
+ ctx.fillStyle="#8195ad";ctx.font="10px Segoe UI";ctx.fillText(money(max),3,13);ctx.fillText(money(min),3,H-5);
+ const pts=vals.map((v,i)=>({x:44+i*(W-54)/(vals.length-1),y:12+(max-v)/range*(H-28)}));
+ const up=vals[vals.length-1]>=vals[0];ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=up?"#39d99a":"#ff657b";ctx.lineWidth=2.2;ctx.stroke();
+ const grad=ctx.createLinearGradient(0,12,0,H);grad.addColorStop(0,up?"#39d99a35":"#ff657b35");grad.addColorStop(1,"#08132100");ctx.lineTo(pts.at(-1).x,H-15);ctx.lineTo(pts[0].x,H-15);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+ ctx.fillStyle="#dbe9fb";ctx.fillText(sym+" · "+money(m.price),48,H-2);
+}
+function drawStockChart(){drawOneStockChart($("stockChart"),GAME.selectedStock, GAME.chartPeriod);}
+function drawMultiCharts(){document.querySelectorAll("canvas[data-chart-symbol]").forEach(c=>drawOneStockChart(c,c.dataset.chartSymbol,GAME.chartPeriod));}
+
+function generateJobs(){
+ const shuffled=[...JOB_TEMPLATES].sort(()=>Math.random()-.5);
+ GAME.jobs=shuffled.slice(0,5).map((j,i)=>({...j,id:"job_"+GAME.day+"_"+i,deadline:GAME.day+2,claimed:false,bonus:i===0?10:0}));
+}
+
+function takeJob(id){
+ const j=GAME.jobs.find(x=>x.id===id);
+ if(!j||j.claimed)return;
+ if(GAME.energy<j.energy){
+  notify("Du bist zu erschöpft für diesen Auftrag.");
+  return;
+ }
+ if(GAME.hunger<10||GAME.thirst<10){
+  notify("Versorge dich zuerst.");
+  return;
+ }
+ runBusy("ARBEITE","Du bearbeitest: "+j.name,()=>{
+  GAME.energy=clamp(GAME.energy-j.energy);
+  GAME.hoursWorked+=j.hours;
+  GAME.daily.worked+=j.hours;
+  advanceTime(j.hours*60,{silent:true});
+  j.claimed=true;
+  const pay=j.pay+j.bonus;
+  changeMoney(pay,j.name+" abgeschlossen","income");
+  addEmail("Auftrag abgeschlossen: "+j.name,"Gute Arbeit! Dein Auftrag wurde angenommen und abgeschlossen. Die Vergütung von "+money(pay)+" wurde deinem Konto gutgeschrieben.","WorkHub","AUFTRAG");
+  notify("Auftrag abgeschlossen: "+money(pay)+" verdient.");
+ });
+}
+
+function buyFood(id){
+ const f=FOOD.find(x=>x.id===id);
+ if(!f)return;
+ if(!changeMoney(-f.price,f.name+" gekauft","expense"))return;
+ GAME.inventory[id]=(GAME.inventory[id]||0)+1;
+ notify(f.name+" wurde deinem Vorrat hinzugefügt.");
+ refreshAll();
+}
+
+function consumeFood(id){
+ const f=FOOD.find(x=>x.id===id);
+ if(!f||!GAME.inventory[id])return notify("Nicht im Vorrat vorhanden.");
+ GAME.inventory[id]--;
+ if(!GAME.inventory[id])delete GAME.inventory[id];
+ GAME.hunger=clamp(GAME.hunger+f.hunger);
+ GAME.thirst=clamp(GAME.thirst+f.thirst);
+ if(f.boost){
+  const applied=Math.min(f.energy,100-GAME.energy);
+  GAME.energy=clamp(GAME.energy+applied);
+  GAME.boostValue+=applied;
+  GAME.boostMinutes=Math.max(GAME.boostMinutes,f.boost);
+ }else{
+  GAME.energy=clamp(GAME.energy+f.energy);
+ }
+ GAME.daily.food++;
+ addTransaction(f.name+" konsumiert",0,"neutral");
+ refreshAll();
+ notify(f.name+" konsumiert.");
+}
+
+function sleepFor(hours){
+ runBusy("SCHLAFE","Du erholst dich für "+hours+" Stunden ...",()=>{
+  GAME.daily.slept+=hours;
+  advanceTime(hours*60,{silent:true});
+  GAME.energy=clamp(GAME.energy+hours*11);
+  marketSeconds=90;
+  updateMarketAndNotify("Marktupdate nach dem Aufwachen");
+  const sleepNews=[
+   ["Über Nacht: Neue Nachfrage bei Technologieunternehmen","Während du geschlafen hast, wurden neue Aufträge aus der Softwarebranche gemeldet. Anleger beobachten die Entwicklung.","Technologie",.025,"positive"],
+   ["Über Nacht: Unternehmen melden Kostendruck","Mehrere Unternehmen prüfen ihre Ausgaben. Die Marktstimmung bleibt vorerst vorsichtig.","ALL",-.012,"negative"],
+   ["Über Nacht: Gesundheitsbranche im Fokus","Neue Meldungen zu Diagnostik und Medizintechnik sorgen für Gesprächsstoff an den Märkten.","Gesundheit",.02,"positive"],
+   ["Über Nacht: Ruhiger Handel in Europa","Die Nachrichtenlage blieb weitgehend stabil. Marktteilnehmer warten auf neue Konjunkturdaten.","ALL",0,"neutral"]
+  ][Math.floor(Math.random()*4)];
+  addNews(sleepNews[0],sleepNews[1],sleepNews[2],sleepNews[3],"niedrig",sleepNews[4],"DailyWire Nachtbriefing");
+  addEmail("Du bist aufgewacht","Du hast "+hours+" Stunden geschlafen. Deine Energie wurde regeneriert. Außerdem liegt ein neues Nachtbriefing in DailyWire bereit.","Sleep Manager","SYSTEM");
+  notify("Du hast "+hours+" Stunden geschlafen.");
+ });
+}
+
+/* FLAPPY BIRD – ARCADE MINIGAME */
+const FLAPPY={
+ canvas:null,
+ ctx:null,
+ state:"ready",
+ bird:{x:105,y:150,velocity:0,radius:12},
+ pipes:[],
+ score:0,
+ highscore:Number(localStorage.getItem("debtline_flappy_highscore")||0),
+ lastTime:0,
+ animationRunning:false
+};
+
+function flappyReset(){
+ FLAPPY.state="running";
+ FLAPPY.bird={x:105,y:150,velocity:0,radius:12};
+ FLAPPY.pipes=[];
+ FLAPPY.score=0;
+ FLAPPY.lastTime=0;
+ flappyAddPipe(480);
+ flappyDraw();
+ flappyUpdateHUD();
+}
+
+function flappyAddPipe(x){
+ const gap=112;
+ const minTop=35;
+ const maxTop=155;
+ const top=minTop+Math.random()*(maxTop-minTop);
+ FLAPPY.pipes.push({x,top,gap,passed:false});
+}
+
+function flappyJump(){
+ if(FLAPPY.state==="ready"||FLAPPY.state==="over"){
+  flappyReset();
+ }
+ if(FLAPPY.state==="running"){
+  FLAPPY.bird.velocity=-390;
+ }
+}
+
+function flappyEnd(){
+ if(FLAPPY.state!=="running")return;
+ FLAPPY.state="over";
+ if(FLAPPY.score>FLAPPY.highscore){
+  FLAPPY.highscore=FLAPPY.score;
+  localStorage.setItem("debtline_flappy_highscore",String(FLAPPY.highscore));
+  notify("Neuer Flappy-Bird-Rekord: "+FLAPPY.highscore+" Punkte!");
+ }
+ flappyUpdateHUD();
+ flappyDraw();
+}
+
+function flappyUpdateHUD(){
+ const score=$("flappyScore");
+ const high=$("flappyHighscore");
+ if(score)score.textContent=FLAPPY.score;
+ if(high)high.textContent=FLAPPY.highscore;
+}
+
+function flappyDraw(){
+ const canvas=FLAPPY.canvas;
+ const ctx=FLAPPY.ctx;
+ if(!canvas||!ctx)return;
+
+ const W=480,H=320;
+ ctx.clearRect(0,0,W,H);
+
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,"#78c9ec");
+ sky.addColorStop(1,"#d1f1f7");
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,0,W,H);
+
+ ctx.fillStyle="#ffffffaa";
+ [[55,65,22],[78,60,17],[95,66,19],[285,105,20],[308,99,17],[327,106,20]].forEach(c=>{
+  ctx.beginPath();
+  ctx.arc(c[0],c[1],c[2],0,Math.PI*2);
+  ctx.fill();
+ });
+
+ ctx.fillStyle="#a5d98b";
+ ctx.beginPath();
+ ctx.moveTo(0,260);
+ ctx.quadraticCurveTo(100,205,205,260);
+ ctx.quadraticCurveTo(340,200,480,255);
+ ctx.lineTo(480,320);
+ ctx.lineTo(0,320);
+ ctx.fill();
+
+ FLAPPY.pipes.forEach(p=>{
+  const bottomY=p.top+p.gap;
+  ctx.fillStyle="#239d50";
+  ctx.fillRect(p.x,0,48,p.top);
+  ctx.fillRect(p.x,bottomY,48,H-bottomY-27);
+  ctx.fillStyle="#42c86c";
+  ctx.fillRect(p.x+5,0,8,p.top);
+  ctx.fillRect(p.x+5,bottomY,8,H-bottomY-27);
+  ctx.fillStyle="#16763b";
+  ctx.fillRect(p.x-5,p.top-13,58,13);
+  ctx.fillRect(p.x-5,bottomY,58,13);
+  ctx.strokeStyle="#145e36";
+  ctx.lineWidth=2;
+  ctx.strokeRect(p.x,0,48,p.top);
+  ctx.strokeRect(p.x,bottomY,48,H-bottomY-27);
+ });
+
+ ctx.fillStyle="#e8c66b";
+ ctx.fillRect(0,H-27,W,27);
+ ctx.fillStyle="#78b94b";
+ ctx.fillRect(0,H-27,W,7);
+
+ const b=FLAPPY.bird;
+ ctx.save();
+ ctx.translate(b.x,b.y);
+ ctx.rotate(Math.max(-.45,Math.min(.7,b.velocity/650)));
+ ctx.fillStyle="#ffd83d";
+ ctx.beginPath();
+ ctx.arc(0,0,b.radius,0,Math.PI*2);
+ ctx.fill();
+ ctx.strokeStyle="#d49b1d";
+ ctx.lineWidth=2;
+ ctx.stroke();
+ ctx.fillStyle="#ffffff";
+ ctx.beginPath();
+ ctx.arc(5,-5,5,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#17243a";
+ ctx.beginPath();
+ ctx.arc(7,-5,2,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#f47a32";
+ ctx.beginPath();
+ ctx.moveTo(9,1);
+ ctx.lineTo(20,5);
+ ctx.lineTo(9,8);
+ ctx.closePath();
+ ctx.fill();
+ ctx.restore();
+
+ ctx.textAlign="center";
+ ctx.font="bold 27px Segoe UI";
+ ctx.lineWidth=4;
+ ctx.strokeStyle="#19334d";
+ ctx.strokeText(FLAPPY.score,W/2,40);
+ ctx.fillStyle="white";
+ ctx.fillText(FLAPPY.score,W/2,40);
+
+ if(FLAPPY.state==="ready"||FLAPPY.state==="over"){
+  ctx.fillStyle="#071526b8";
+  ctx.fillRect(45,105,390,105);
+  ctx.fillStyle="white";
+  ctx.textAlign="center";
+  ctx.font="bold 23px Segoe UI";
+  ctx.fillText(FLAPPY.state==="ready"?"FLAPPY BIRD":"GAME OVER",W/2,145);
+  ctx.font="13px Segoe UI";
+  ctx.fillText(
+   FLAPPY.state==="ready"?"Klicken oder Leertaste drücken":"Klicken für einen neuen Versuch",
+   W/2,174
+  );
+ }
+}
+
+function flappyUpdate(timestamp){
+ const canvas=FLAPPY.canvas;
+ if(!canvas||!canvas.isConnected){
+  FLAPPY.animationRunning=false;
+  return;
+ }
+
+ const win=GAME.windows.flappy;
+ if(!win||win.style.display==="none"){
+  FLAPPY.animationRunning=false;
+  return;
+ }
+
+ const dt=FLAPPY.lastTime?Math.min((timestamp-FLAPPY.lastTime)/1000,.035):0;
+ FLAPPY.lastTime=timestamp;
+
+ if(FLAPPY.state==="running"){
+  const b=FLAPPY.bird;
+  b.velocity+=1250*dt;
+  b.y+=b.velocity*dt;
+
+  FLAPPY.pipes.forEach(p=>{
+   p.x-=165*dt;
+
+   if(!p.passed&&p.x+48<b.x){
+    p.passed=true;
+    FLAPPY.score++;
+    flappyUpdateHUD();
+   }
+
+   const overlapsX=b.x+b.radius>p.x&&b.x-b.radius<p.x+48;
+   const hitsPipe=b.y-b.radius<p.top||b.y+b.radius>p.top+p.gap;
+
+   if(overlapsX&&hitsPipe)flappyEnd();
+  });
+
+  FLAPPY.pipes=FLAPPY.pipes.filter(p=>p.x>-60);
+
+  const last=FLAPPY.pipes[FLAPPY.pipes.length-1];
+  if(!last||last.x<270)flappyAddPipe(480);
+
+  if(b.y-b.radius<0||b.y+b.radius>293)flappyEnd();
+ }
+
+ flappyDraw();
+ requestAnimationFrame(flappyUpdate);
+}
+
+function flappyStartLoop(){
+ if(FLAPPY.animationRunning)return;
+ FLAPPY.animationRunning=true;
+ FLAPPY.lastTime=0;
+ requestAnimationFrame(flappyUpdate);
+}
+
+function initFlappy(){
+ const canvas=$("flappyCanvas");
+ if(!canvas)return;
+
+ FLAPPY.canvas=canvas;
+ FLAPPY.ctx=canvas.getContext("2d");
+
+ canvas.onpointerdown=e=>{
+  e.preventDefault();
+  flappyJump();
+ };
+
+ const start=$("flappyStart");
+ if(start){
+  start.onclick=()=>{
+   flappyReset();
+   flappyStartLoop();
+  };
+ }
+
+ flappyUpdateHUD();
+ flappyDraw();
+ flappyStartLoop();
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.code!=="Space"||GAME.activeWindow!=="flappy")return;
+ const win=GAME.windows.flappy;
+ if(!win||win.style.display==="none")return;
+ e.preventDefault();
+ flappyJump();
+ flappyStartLoop();
+});
+
+/* NEON SNAKE – ZWEITES DESKTOP-MINIGAME */
+const SNAKE={canvas:null,ctx:null,body:[],direction:{x:1,y:0},next:{x:1,y:0},food:{x:8,y:8},score:0,highscore:Number(localStorage.getItem("debtline_snake_highscore")||0),timer:null,running:false,over:false};
+function snakeSpawnFood(){
+ let p;do{p={x:Math.floor(Math.random()*24),y:Math.floor(Math.random()*16)}}while(SNAKE.body.some(s=>s.x===p.x&&s.y===p.y));SNAKE.food=p;
+}
+function snakeDraw(){
+ const c=SNAKE.canvas,ctx=SNAKE.ctx;if(!c||!ctx)return;const W=480,H=320,cell=20;
+ ctx.fillStyle="#071426";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#142b42";ctx.lineWidth=1;for(let x=0;x<=W;x+=cell){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<=H;y+=cell){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.fillStyle="#ff657b";ctx.beginPath();ctx.arc(SNAKE.food.x*cell+10,SNAKE.food.y*cell+10,7,0,Math.PI*2);ctx.fill();
+ SNAKE.body.forEach((p,i)=>{ctx.fillStyle=i===0?"#78f0bd":"#28b987";ctx.fillRect(p.x*cell+2,p.y*cell+2,16,16)});
+ if(!SNAKE.running){ctx.fillStyle="#06101dcc";ctx.fillRect(45,105,390,105);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 23px Segoe UI";ctx.fillText(SNAKE.over?"GAME OVER":"NEON SNAKE",240,145);ctx.font="13px Segoe UI";ctx.fillText(SNAKE.over?"Klicke auf Neustart":"Starte und sammle die roten Punkte",240,174)}
+}
+function snakeUpdateHUD(){const a=$("snakeScore"),b=$("snakeHighscore");if(a)a.textContent=SNAKE.score;if(b)b.textContent=SNAKE.highscore;}
+function snakeStop(){if(SNAKE.timer){clearInterval(SNAKE.timer);SNAKE.timer=null}SNAKE.running=false;}
+function snakeEnd(){snakeStop();SNAKE.over=true;if(SNAKE.score>SNAKE.highscore){SNAKE.highscore=SNAKE.score;localStorage.setItem("debtline_snake_highscore",String(SNAKE.highscore));notify("Neuer Neon-Snake-Rekord: "+SNAKE.highscore+"!")}snakeUpdateHUD();snakeDraw();}
+function snakeTick(){
+ if(!SNAKE.running)return;SNAKE.direction={...SNAKE.next};const head={x:SNAKE.body[0].x+SNAKE.direction.x,y:SNAKE.body[0].y+SNAKE.direction.y};
+ if(head.x<0||head.x>=24||head.y<0||head.y>=16||SNAKE.body.some((p,i)=>i>0&&p.x===head.x&&p.y===head.y)){snakeEnd();return}
+ SNAKE.body.unshift(head);
+ if(head.x===SNAKE.food.x&&head.y===SNAKE.food.y){SNAKE.score++;snakeSpawnFood();snakeUpdateHUD()}else SNAKE.body.pop();
+ snakeDraw();
+}
+function snakeStart(){snakeStop();SNAKE.body=[{x:7,y:8},{x:6,y:8},{x:5,y:8}];SNAKE.direction={x:1,y:0};SNAKE.next={x:1,y:0};SNAKE.score=0;SNAKE.over=false;snakeSpawnFood();SNAKE.running=true;snakeUpdateHUD();snakeDraw();SNAKE.timer=setInterval(snakeTick,115);}
+function initSnake(){const c=$("snakeCanvas");if(!c)return;SNAKE.canvas=c;SNAKE.ctx=c.getContext("2d");c.onpointerdown=()=>{if(!SNAKE.running)snakeStart()};const b=$("snakeStart");if(b)b.onclick=snakeStart;snakeUpdateHUD();snakeDraw();}
+document.addEventListener("keydown",e=>{
+ if(GAME.activeWindow!=="snake"||!SNAKE.running)return;const map={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}};const v=map[e.key];if(!v)return;e.preventDefault();if(v.x!==-SNAKE.direction.x||v.y!==-SNAKE.direction.y)SNAKE.next=v;
+});
+
+/* FENSTER UND APPS */
+function openApp(id){
+ if(!APPS[id]||GAME.busy)return;
+ if(GAME.tutorialVisited&&!GAME.tutorialVisited.includes(id)){GAME.tutorialVisited.push(id);}
+ let win=GAME.windows[id];
+
+ if(win){
+  win.style.display="flex";
+  focusWindow(id);
+  refreshApp(id);
+  if(id==="flappy")initFlappy();
+  if(id==="snake")initSnake();
+  return;
+ }
+
+ const app=APPS[id];
+ win=document.createElement("div");
+ win.className="game-window win-"+id;
+ win.dataset.app=id;
+
+ const offset=Object.keys(GAME.windows).length*22;
+ win.style.left=(140+offset)+"px";
+ win.style.top=(55+offset)+"px";
+ win.style.zIndex=++GAME.nextZ;
+
+ win.innerHTML=`
+ <div class="titlebar">
+  <div class="titlebar-title"><span>${app.icon}</span><span>${app.name}</span></div>
+  <div class="window-controls">
+   <button class="win-control minimize">−</button>
+   <button class="win-control maximize">□</button>
+   <button class="win-control close">✕</button>
+  </div>
+ </div>
+ <div class="window-menu"><span>Datei</span><span>Bearbeiten</span><span>Ansicht</span><span>Hilfe</span></div>
+ <div class="window-content">${getAppContent(id)}</div>
+ <div class="window-status">DEBTLINE SYSTEM · ${app.description}</div>`;
+
+ $("desktop").appendChild(win);
+ GAME.windows[id]=win;
+
+ win.addEventListener("mousedown",()=>focusWindow(id));
+ win.querySelector(".close").onclick=()=>closeApp(id);
+ win.querySelector(".minimize").onclick=()=>minimizeApp(id);
+
+ win.querySelector(".maximize").onclick=()=>{
+  if(win.dataset.max==="1"){
+   win.style.left=win.dataset.l;
+   win.style.top=win.dataset.t;
+   win.style.width=win.dataset.w;
+   win.style.height=win.dataset.h;
+   win.dataset.max="0";
+  }else{
+   win.dataset.l=win.style.left;
+   win.dataset.t=win.style.top;
+   win.dataset.w=win.style.width;
+   win.dataset.h=win.style.height;
+   Object.assign(win.style,{left:"0",top:"0",width:"100%",height:"100%"});
+   win.dataset.max="1";
+  }
+ };
+
+ const content=win.querySelector(".window-content");
+
+ content.addEventListener("click",e=>{
+  if(GAME.busy)return;
+  const b=e.target.closest("[data-action]");
+  if(!b)return;
+  const a=b.dataset.action,idv=b.dataset.id;
+
+  if(a==="buy")buyFood(idv);
+  if(a==="eat")consumeFood(idv);
+  if(a==="job")takeJob(idv);
+  if(a==="sleep")sleepFor(Number(idv));
+  if(a==="buy-stock")buyStock(idv,content.querySelector('[data-quantity="'+idv+'"]').value);
+  if(a==="sell-stock")sellStock(idv,content.querySelector('[data-quantity="'+idv+'"]').value);
+
+  if(a==="read-email"){
+   const mail=GAME.emails.find(x=>String(x.id)===idv);
+   if(mail)mail.read=true;
+   refreshApp("mail");
+  }
+  if(a==="open-email"){
+   const mail=GAME.emails.find(x=>String(x.id)===idv);
+   if(mail){mail.read=true;GAME.selectedEmail=mail.id;}
+   refreshApp("mail");
+  }
+  if(a==="back-inbox"){
+   GAME.selectedEmail=null;
+   refreshApp("mail");
+  }
+  if(a==="pay-debt")payDebt(content.querySelector("#debtAmount")?.value);
+  if(a==="theme")applyTheme(idv);
+  if(a==="toggle-fav")toggleFavorite(idv);
+  if(a==="trade-view"){GAME.tradeView=idv;refreshApp("tradex");}
+  if(a==="open-charts")openApp("charts");
+  if(a==="claim-mail")claimMailReward(idv);
+  if(a==="mail-filter"){GAME.mailFilter=idv;GAME.selectedEmail=null;refreshApp("mail");}
+  if(a==="toggle-star"){const em=GAME.emails.find(x=>String(x.id)===idv);if(em)em.starred=!em.starred;refreshApp("mail");}
+  if(a==="archive-mail"){const em=GAME.emails.find(x=>String(x.id)===idv);if(em)em.archived=true;GAME.selectedEmail=null;refreshApp("mail");}
+  if(a==="tutorial-next"){const step=GAME.tutorialStep||0;const requirements=step===3?GAME.favorites.length>0:step===4?(GAME.chartSymbols||[]).length>=2:true;if(step===7){closeApp("tutorial");}else if((GAME.tutorialVisited||[]).includes(["wallet","wallet","debt","tradex","charts","news","mail","settings"][step])&&requirements){GAME.tutorialStep=Math.min(7,step+1);refreshApp("tutorial");saveGame();}}
+  if(a==="tutorial-back"){GAME.tutorialStep=Math.max(0,(GAME.tutorialStep||0)-1);refreshApp("tutorial");}
+  if(a==="tutorial-open"){openApp(idv);refreshApp("tutorial");}
+  if(a==="design-apply")applyCustomDesign();
+ });
+
+ content.addEventListener("input",e=>{
+  if(e.target.id==="stockSearch"){
+   const q=e.target.value.toLowerCase();
+   content.querySelectorAll(".stock-row").forEach(r=>{
+    r.style.display=r.dataset.search.includes(q)?"grid":"none";
+   });
+  }
+  if(e.target.id==="editorNotes"){
+   GAME.editorNotes=e.target.value;
+   saveGame();
+  }
+ });
+
+ content.addEventListener("change",e=>{
+  if(e.target.id==="stockSelect"){
+   GAME.selectedStock=e.target.value;
+   refreshApp("tradex");
+  }
+  if(e.target.dataset.period){
+   GAME.chartPeriod=Number(e.target.dataset.period);
+   refreshApp("tradex");
+  }
+  if(e.target.matches("[data-fav-chart]")){
+   const sym=e.target.value;
+   if(e.target.checked){if(!GAME.chartSymbols.includes(sym)&&GAME.chartSymbols.length<3)GAME.chartSymbols.push(sym);}
+   else GAME.chartSymbols=GAME.chartSymbols.filter(x=>x!==sym);
+   refreshApp("charts");saveGame();if(GAME.windows.tutorial)refreshApp("tutorial");
+  }
+  if(e.target.id==="mailSearch"){
+   const q=e.target.value.toLowerCase();
+   content.querySelectorAll(".gmail-row").forEach(r=>r.style.display=r.dataset.search.includes(q)?"grid":"none");
+  }
+  if(e.target.id==="designAccent"||e.target.id==="designWallpaper"||e.target.id==="designScale"){
+   try{localStorage.setItem("debtline_accent",$("designAccent").value);localStorage.setItem("debtline_wallpaper",$("designWallpaper").value);localStorage.setItem("debtline_scale",$("designScale").value);}catch(err){}
+  }
+ });
+
+ makeDraggable(win);
+ createTaskButton(id);
+ focusWindow(id);
+
+ if(id==="tradex")drawStockChart();
+ if(id==="charts")drawMultiCharts();
+ if(id==="flappy")initFlappy();
+ if(id==="snake")initSnake();
+}
+
+function refreshApp(id){
+ const w=GAME.windows[id];
+ if(!w)return;
+
+ // Das Flappy-Spielfeld nicht bei jedem Spiel-Update neu erstellen.
+ if(id==="flappy"){
+  flappyUpdateHUD();
+  return;
+ }
+ if(id==="snake"){
+  snakeUpdateHUD();
+  return;
+ }
+
+ const c=w.querySelector(".window-content");
+ if(c){
+  const search=c.querySelector("#stockSearch")?.value||"";
+  c.innerHTML=getAppContent(id);
+  if(id==="tradex"){
+   const input=c.querySelector("#stockSearch");
+   if(input)input.value=search;
+   drawStockChart();
+  }
+  if(id==="charts")drawMultiCharts();
+ }
+}
+
+function focusWindow(id){
+ const w=GAME.windows[id];
+ if(!w)return;
+ w.style.zIndex=++GAME.nextZ;
+ GAME.activeWindow=id;
+ document.querySelectorAll(".task-app").forEach(b=>b.classList.toggle("active",b.dataset.app===id));
+}
+
+function closeApp(id){
+ const w=GAME.windows[id];
+ if(!w)return;
+ if(id==="snake")snakeStop();
+ w.remove();
+ delete GAME.windows[id];
+ document.querySelector('.task-app[data-app="'+id+'"]')?.remove();
+ GAME.activeWindow=null;
+}
+
+function minimizeApp(id){
+ const w=GAME.windows[id];
+ if(!w)return;
+ if(id==="snake")snakeStop();
+ w.style.display="none";
+ document.querySelector('.task-app[data-app="'+id+'"]')?.classList.remove("active");
+}
+
+function createTaskButton(id){
+ const b=document.createElement("button");
+ b.className="task-app";
+ b.dataset.app=id;
+ b.textContent=APPS[id].icon;
+ b.title=APPS[id].name;
+ b.onclick=()=>{
+  if(GAME.busy)return;
+  const w=GAME.windows[id];
+  if(w.style.display==="none"){
+   w.style.display="flex";
+   focusWindow(id);
+   if(id==="flappy")initFlappy();
+   if(id==="snake")initSnake();
+  }else if(GAME.activeWindow===id){
+   minimizeApp(id);
+  }else{
+   focusWindow(id);
+  }
+ };
+ $("taskApps").appendChild(b);
+}
+
+function makeDraggable(w){
+ const bar=w.querySelector(".titlebar");
+ let drag=false,sx=0,sy=0,ox=0,oy=0;
+
+ bar.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button")||w.dataset.max==="1"||GAME.busy)return;
+  drag=true;
+  sx=e.clientX;
+  sy=e.clientY;
+  ox=w.offsetLeft;
+  oy=w.offsetTop;
+  bar.setPointerCapture(e.pointerId);
+ });
+
+ bar.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  w.style.left=Math.max(0,Math.min(ox+e.clientX-sx,innerWidth-80))+"px";
+  w.style.top=Math.max(0,Math.min(oy+e.clientY-sy,innerHeight-80))+"px";
+ });
+
+ bar.addEventListener("pointerup",()=>drag=false);
+ bar.addEventListener("pointercancel",()=>drag=false);
+}
+
+function launchMenuApp(id){
+ if(!APPS[id])return;
+ openApp(id);
+ $("startMenu").classList.add("hidden");
+}
+
+function createMenu(){
+ const items=$("menuItems");
+ items.innerHTML="";
+ Object.keys(APPS).forEach(id=>{
+  const a=APPS[id],el=document.createElement("button");
+  el.type="button";
+  el.className="menu-item";
+  el.dataset.app=id;
+  el.innerHTML=`<span>${a.icon}</span><b>${a.name}</b>`;
+  el.onclick=()=>launchMenuApp(id);
+  items.appendChild(el);
+ });
+
+ const search=$("startSearch");
+ if(search&&!search.dataset.bound){
+  search.dataset.bound="1";
+  search.addEventListener("input",()=>{
+   const q=search.value.trim().toLocaleLowerCase("de");
+   items.querySelectorAll(".menu-item").forEach(el=>{
+    const app=APPS[el.dataset.app];
+    el.style.display=(!q||app.name.toLocaleLowerCase("de").includes(q)||app.description.toLocaleLowerCase("de").includes(q))?"flex":"none";
+   });
+  });
+  search.addEventListener("keydown",e=>{
+   if(e.key==="Enter"){
+    const first=[...items.querySelectorAll(".menu-item")].find(el=>el.style.display!=="none");
+    if(first)launchMenuApp(first.dataset.app);
+   }
+  });
+ }
+}
+
+$("recommendedItems")?.addEventListener("click",e=>{
+ const button=e.target.closest("[data-launch-app]");
+ if(button)launchMenuApp(button.dataset.launchApp);
+});
+
+$("startButton").onclick=()=>{
+ if(GAME.busy)return;
+ const menu=$("startMenu");
+ menu.classList.toggle("hidden");
+ if(!menu.classList.contains("hidden")){
+  const search=$("startSearch");
+  if(search){search.value="";search.dispatchEvent(new Event("input"));search.focus();}
+ }
+};
+
+document.querySelectorAll(".desktop-icon").forEach(el=>{
+ el.ondblclick=()=>openApp(el.dataset.app);
+ el.onclick=()=>{
+  document.querySelectorAll(".desktop-icon").forEach(x=>x.style.background="");
+  el.style.background="#ffffff17";
+ };
+});
+
+/* INHALTE DER APPS */
+function toggleFavorite(symbol){
+ const i=GAME.favorites.indexOf(symbol);if(i>=0)GAME.favorites.splice(i,1);else GAME.favorites.push(symbol);
+ saveGame();refreshApp("tradex");if(GAME.windows.tutorial)refreshApp("tutorial");
+}
+function claimMailReward(id){
+ const e=GAME.emails.find(x=>String(x.id)===String(id));if(!e||!e.reward||e.claimed)return;
+ e.claimed=true;GAME.money+=e.reward;GAME.totalEarned+=e.reward;GAME.daily.earned+=e.reward;
+ GAME.transactions.unshift({label:"E-Mail-Gutschrift",amount:e.reward,type:"income",day:GAME.day,time:timeString()});
+ addEmail("Gutschrift bestätigt",money(e.reward)+" wurden deinem Wallet gutgeschrieben.","DEBTLINE BANK","KONTO");
+ refreshApp("mail");refreshAll();saveGame();
+}
+function applyCustomDesign(){
+ const accent=$("designAccent")?.value||"#3988ff",wall=$("designWallpaper")?.value||"#123c70",scale=Number($("designScale")?.value||100);
+ document.documentElement.style.setProperty("--blue",accent);
+ const desktop=$("desktop");if(desktop)desktop.style.background=`radial-gradient(ellipse at 70% 40%,${wall} 0%,transparent 62%),linear-gradient(135deg,#071d3b,${wall})`;
+ document.documentElement.style.setProperty("--ui-scale",scale/100);document.body.style.zoom=(scale/100);
+ try{localStorage.setItem("debtline_accent",accent);localStorage.setItem("debtline_wallpaper",wall);localStorage.setItem("debtline_scale",String(scale));}catch(e){}
+ notify("Dein Desktop-Design wurde übernommen.");
+}
+
+function getAppContent(id){
+
+ if(id==="flappy"){
+  return `
+   <div class="flappy-shell">
+    <h2>🐤 Flappy Bird</h2>
+    <p class="app-subtitle">Ein kleiner Arcade-Klassiker direkt auf deinem DEBTLINE-Desktop.</p>
+
+    <div class="flappy-hud">
+     <div class="flappy-stat">
+      <small>PUNKTE</small>
+      <strong id="flappyScore">0</strong>
+     </div>
+     <div class="flappy-stat">
+      <small>BESTER REKORD</small>
+      <strong id="flappyHighscore">${FLAPPY.highscore}</strong>
+     </div>
+    </div>
+
+    <div class="flappy-canvas-wrap">
+     <canvas id="flappyCanvas" width="480" height="320"></canvas>
+    </div>
+
+    <div class="flappy-controls">
+     <button class="action-button" id="flappyStart">▶ Spiel starten / Neustart</button>
+    </div>
+
+    <p class="flappy-hint">
+     STEUERUNG: Leertaste oder Mausklick<br>
+     Fliege durch die Lücken zwischen den Rohren. Jeder Durchflug bringt einen Punkt.
+    </p>
+   </div>
+  `;
+ }
+
+ if(id==="wallet"){
+  const tx=GAME.transactions.slice(0,10).map(t=>`<div class="finance-row"><span>${esc(t.label)}<small style="display:block;color:#8499b4;margin-top:4px">Tag ${t.day} · ${t.time}</small></span><strong class="${t.type==="income"?"positive":t.type==="expense"?"negative":""}">${t.amount>0?"+":""}${money(t.amount)}</strong></div>`).join("")||'<div class="empty-state">Noch keine Transaktionen.</div>';
+  const net=GAME.money+getPortfolioValue()-GAME.debt;
+  return `<h2>Wallet</h2><p class="app-subtitle">Dein Konto auf einen Blick – Guthaben, Vermögen und Ausgaben.</p>
+   <div class="wallet-hero"><div><small>VERFÜGBARES GUTHABEN</small><strong>${money(GAME.money)}</strong></div><div><small>FINANZIELLER NETTOWERT</small><strong>${money(net)}</strong></div></div>
+   <div class="finance-grid"><div class="finance-tile"><small>Aktienportfolio</small><strong>${money(getPortfolioValue())}</strong></div><div class="finance-tile"><small>Offene Schulden</small><strong class="negative">${money(GAME.debt)}</strong></div><div class="finance-tile"><small>Einnahmen gesamt</small><strong class="positive">${money(GAME.totalEarned)}</strong></div><div class="finance-tile"><small>Ausgaben gesamt</small><strong class="negative">${money(GAME.totalSpent)}</strong></div></div>
+   <div class="section-title">Kontoaktivität</div><div class="card" style="padding:5px 13px">${tx}</div>
+   <div class="section-title">Schnellzugriff</div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="action-button" onclick="openApp('tradex')">📈 TradeX öffnen</button><button class="secondary-button" onclick="openApp('debt')">💶 Schulden verwalten</button></div>`;
+ }
+
+ if(id==="food"){
+  const products=FOOD.map(f=>`
+   <div class="shop-card">
+    <div class="food-photo"><img src="${FOOD_IMAGES[f.id]}" alt="${esc(f.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span>${f.emoji}</span></div>
+    <div class="shop-card-body">
+     <h3>${f.emoji} ${f.name}</h3>
+     <p>${f.description}</p>
+     <div class="shop-card-bottom"><strong>${money(f.price)}</strong><button class="action-button" data-action="buy" data-id="${f.id}">Kaufen</button></div>
+    </div>
+   </div>
+  `).join("");
+
+  const inv=FOOD.filter(f=>GAME.inventory[f.id]>0).map(f=>`
+   <div class="inventory-item">
+    <span><strong>${f.emoji} ${f.name}</strong><small>Vorrat: ${GAME.inventory[f.id]}</small></span>
+    <button class="action-button" data-action="eat" data-id="${f.id}">Konsumieren</button>
+   </div>
+  `).join("");
+
+  return `
+   <h2>GigaRando</h2>
+   <p class="app-subtitle">Lebensmittel und Getränke für deinen Alltag.</p>
+   <div class="big-banner"><h3>🛵 GIGARANDO DELIVERY</h3><p>Versorge dich rechtzeitig – Hunger und Durst sinken mit der Zeit.</p></div>
+   <div class="app-grid three">
+    <div class="card"><div class="card-label">Guthaben</div><div class="card-value">${money(GAME.money)}</div></div>
+    <div class="card"><div class="card-label">Hunger</div><div class="card-value">${Math.round(GAME.hunger)}%</div></div>
+    <div class="card"><div class="card-label">Durst</div><div class="card-value">${Math.round(GAME.thirst)}%</div></div>
+   </div>
+   <div class="section-title">🔥 Angebote des Tages</div>
+   <div class="list-row"><span><strong>⚡ DEBTLINE Energy</strong><small>+30 Energie · temporärer Boost</small></span><span class="pill">4,50 €</span></div>
+   <div class="section-title">Speisekarte</div>
+   <div class="shop-grid">${products}</div>
+   <div class="section-title">📦 Dein Vorrat</div>
+   ${inv||'<div class="empty-state">Dein Vorrat ist leer.</div>'}
+  `;
+ }
+
+ if(id==="work"){
+  const jobs=GAME.jobs.map(j=>`
+   <div class="job-card">
+    <div style="display:flex;justify-content:space-between;gap:10px">
+     <div><h3>${esc(j.name)}</h3><span class="pill">${j.hours} Stunden</span></div>
+     <strong class="positive">${money(j.pay+j.bonus)}</strong>
+    </div>
+    <p>${esc(j.description)}</p>
+    <div class="job-meta"><span>⏱ ${j.hours} h</span><span>⚡ ${j.energy}% Energie</span><span>📅 Frist: Tag ${j.deadline}</span></div>
+    ${j.claimed?'<span class="pill">ABGESCHLOSSEN</span>':`<button class="action-button" data-action="job" data-id="${j.id}">Auftrag annehmen</button>`}
+   </div>
+  `).join("");
+
+  return `
+   <h2>WorkHub</h2>
+   <p class="app-subtitle">Aufträge, Arbeitszeit und Vergütung.</p>
+   <div class="big-banner"><h3>YOUR NEXT OPPORTUNITY</h3><p>Neue Angebote erscheinen zu Beginn jedes Spieltages. Erledige Aufträge, um Geld zu verdienen.</p></div>
+   <div class="app-grid three">
+    <div class="card"><div class="card-label">Verdient</div><div class="card-value positive">${money(GAME.totalEarned)}</div></div>
+    <div class="card"><div class="card-label">Arbeitszeit</div><div class="card-value">${GAME.hoursWorked} h</div></div>
+    <div class="card"><div class="card-label">Energie</div><div class="card-value">${Math.round(GAME.energy)}%</div></div>
+   </div>
+   <div class="section-title">Offene Aufträge · Tag ${GAME.day}</div>
+   ${jobs}
+  `;
+ }
+
+ if(id==="sleep"){
+  return `
+   <h2>Sleep Manager</h2>
+   <p class="app-subtitle">Erholung und Tagesplanung.</p>
+   <div class="big-banner"><h3>🌙 REST & RECOVERY</h3><p>Während des Schlafens vergeht Zeit. Hunger, Durst und Energie sinken zunächst weiter.</p></div>
+   <div class="app-grid">
+    <div class="card"><div class="card-label">Uhrzeit</div><div class="card-value">${timeString()}</div><div class="card-note">Tag ${GAME.day}</div></div>
+    <div class="card"><div class="card-label">Energie</div><div class="card-value positive">${Math.round(GAME.energy)}%</div></div>
+   </div>
+   <div class="section-title">Wie lange möchtest du schlafen?</div>
+   ${[4,6,8,10].map(h=>`
+    <div class="sleep-option">
+     <span><strong>${h} Stunden</strong><small>${h===4?"Kurze Erholung":h===6?"Mittlere Erholung":h===8?"Gute Erholung":"Lange Erholung"}</small></span>
+     <button class="action-button" data-action="sleep" data-id="${h}">Schlafen</button>
+    </div>
+   `).join("")}
+   <p class="card-note">Energie wird nach dem Schlaf regeneriert. Während des Schlafs pausieren reguläre Marktupdates; beim Aufwachen erfolgt ein Update.</p>
+  `;
+ }
+
+ if(id==="tradex"){
+  const view=GAME.tradeView||"all";
+  const list=STOCKS.filter(s=>view==="favorites"?GAME.favorites.includes(s.symbol):true);
+  const rows=list.map(s=>{const d=GAME.market[s.symbol];const change=(d.history.length>1?(d.price/d.history[0]-1)*100:0);return `<div class="stock-row" data-search="${(s.name+" "+s.symbol+" "+s.sector).toLowerCase()}"><button class="fav-star" data-action="toggle-fav" data-id="${s.symbol}" title="Favorit">${GAME.favorites.includes(s.symbol)?"★":"☆"}</button><span><strong>${s.name}</strong><small>${s.symbol} · ${s.sector}</small></span><strong>${money(d.price)}</strong><strong class="${change>=0?"positive":"negative"}">${change>=0?"+":""}${change.toFixed(2)}%</strong><span class="stock-actions"><input class="trade-input" type="number" min="1" max="999" value="1" data-quantity="${s.symbol}"><button class="action-button" data-action="buy-stock" data-id="${s.symbol}">Kaufen</button>${GAME.holdings[s.symbol]?`<button class="danger-button" data-action="sell-stock" data-id="${s.symbol}">Verkaufen</button>`:""}</span></div>`;}).join("");
+  const holdings=Object.entries(GAME.holdings).map(([sym,h])=>{const st=STOCKS.find(x=>x.symbol===sym);const value=GAME.market[sym].price*h.quantity;const profit=value-h.average*h.quantity;return `<div class="holding-row"><span><strong>${st.name}</strong><small>${h.quantity} Aktien · Ø ${money(h.average)}</small></span><span style="text-align:right"><strong>${money(value)}</strong><small class="${profit>=0?"positive":"negative"}">${profit>=0?"+":""}${money(profit)}</small></span></div>`;}).join("");
+  const m=GAME.market[GAME.selectedStock]||GAME.market.AAPL;
+  return `<h2>TradeX</h2><p class="app-subtitle">Dein Börsenarbeitsplatz. Beobachte Kurse, verwalte Favoriten und vergleiche Unternehmen.</p>
+   <div class="app-grid three"><div class="card"><div class="card-label">Kontostand</div><div class="card-value">${money(GAME.money)}</div></div><div class="card"><div class="card-label">Portfolio</div><div class="card-value">${money(getPortfolioValue())}</div></div><div class="card"><div class="card-label">Favoriten</div><div class="card-value">${GAME.favorites.length}</div></div></div>
+   <div class="trade-tabs"><button class="trade-tab ${view==="all"?"active":""}" data-action="trade-view" data-id="all">Alle Aktien</button><button class="trade-tab ${view==="favorites"?"active":""}" data-action="trade-view" data-id="favorites">★ Favoriten (${GAME.favorites.length})</button><button class="trade-tab" data-action="open-charts">▥ Diagrammfenster öffnen</button></div>
+   <div class="trade-panel"><div class="section-title">Kursdiagramm · Einzelansicht</div><div class="market-header"><select id="stockSelect" class="select-input">${STOCKS.map(st=>`<option value="${st.symbol}" ${st.symbol===GAME.selectedStock?"selected":""}>${st.symbol} · ${st.name}</option>`).join("")}</select><strong>${money(m.price)}</strong></div><div class="chart-controls"><button data-period="24" class="${GAME.chartPeriod===24?"active":""}">Kurz</button><button data-period="60" class="${GAME.chartPeriod===60?"active":""}">Mittel</button><button data-period="180" class="${GAME.chartPeriod===180?"active":""}">Lang</button></div><canvas id="stockChart" style="width:100%;height:210px;display:block"></canvas></div>
+   <p class="market-countdown-line">Nächstes Marktupdate in <strong id="marketCountdown">${String(Math.floor(marketSeconds/60)).padStart(2,"0")}:${String(marketSeconds%60).padStart(2,"0")}</strong></p>
+   <div class="section-title">${view==="favorites"?"Deine Favoriten":"Alle Unternehmen"}</div><div class="market-header"><strong>${list.length} Aktien</strong><input id="stockSearch" class="market-search" placeholder="Unternehmen oder Kürzel suchen ..."></div>${rows||'<div class="empty-state">Noch keine Favoriten. Markiere Aktien mit dem ☆-Symbol.</div>'}
+   <div class="section-title">Dein Portfolio</div>${holdings||'<div class="empty-state">Du besitzt noch keine Aktien.</div>'}<p class="card-note">TradeX ist eine reine Spielsimulation. Es werden keine echten Wertpapiere gehandelt.</p>`;
+ }
+
+ if(id==="news"){
+  const items=GAME.news.map((n,i)=>`<article class="news-article"><div class="news-meta"><span>${esc(n.sector.toUpperCase())} · TAG ${n.day} · ${n.time}</span><span>${i===0?"TOPMELDUNG":"HINTERGRUND"}</span></div><div class="news-live">${i===0?"LIVE-REPORT":"WIRTSCHAFT"}</div><h3>${esc(n.title)}</h3><p class="news-lead">${esc(n.body.split(/[.!?]/)[0])}.</p><p class="news-body">${esc(n.body)} Die Redaktion verfolgt die Entwicklung weiter. Branchenbeobachter verweisen auf mehrere Faktoren, die sich erst in den kommenden Tagen vollständig einordnen lassen. Eine abschließende Bewertung ist derzeit noch nicht möglich.</p><details class="news-clue"><summary>Aus dem Börsen- und Unternehmensumfeld</summary><p>${n.sector==="Technologie"?(n.effect>0?"Zulieferer berichten von gut gefüllten Auftragsbüchern und teils kürzeren Lieferzeiten.":"Zulieferer melden längere Lieferzeiten und vorsichtigere Bestellabrufe."):n.sector==="Gesundheit"?(n.effect>0?"Mehrere Kliniken ziehen Bestellungen für Diagnostikgeräte offenbar vor.":"Einige Kliniken verschieben Beschaffungen und prüfen laufende Investitionen."):n.sector==="Automobil"?(n.effect>0?"Bei Händlern gehen die Lagerbestände bestimmter Modelle zurück.":"Händler berichten von wachsenden Lagerbeständen und längeren Standzeiten."):n.sector==="Banken"?(n.effect>0?"Kreditinstitute melden eine stabilere Nachfrage und weniger Rückfragen zu Krediten.":"Mehrere Institute prüfen Kreditrisiken strenger und bilden zusätzliche Rückstellungen."):n.effect>0?"Einzelne Unternehmen erweitern ihre Schicht- und Produktionsplanung.":n.effect<0?"Einzelne Unternehmen verschieben Investitionen und passen ihre Produktionsplanung an.":"Unternehmen warten neue Daten ab, bevor sie größere Entscheidungen treffen."} Die Redaktion hat diese Randnotiz aus Branchenkreisen erhalten. Erst weitere Meldungen zeigen, ob sie an Bedeutung gewinnt.</p></details><div class="news-meta" style="margin-top:12px"><span>BERICHT: ${esc(n.source||"DailyWire Redaktion")}</span><span>REAKTION: NOCH OFFEN</span></div></article>`).join("");
+  return `<h2>DailyWire</h2><p class="app-subtitle">Nachrichtenredaktion · Wirtschaft, Unternehmen und Märkte.</p><div class="news-broadcast"><div class="news-masthead"><strong>DAILYWIRE</strong><small>WIRTSCHAFT · HINTERGRUND · LIVE-REPORTS</small></div><div class="news-article"><span class="news-live">ABEND-AUSGABE</span><h3>Die wichtigsten Entwicklungen im Überblick</h3><p class="news-lead">Unsere Redaktion ordnet Unternehmensmeldungen, Branchenbewegungen und wirtschaftliche Veränderungen ein.</p><p class="news-body">Nicht jede auffällige Meldung ist sofort ein Signal. Achte auf Zusammenhänge zwischen verschiedenen Berichten, wiederkehrende Hinweise und die tatsächliche Kursentwicklung.</p></div>${items||'<div class="empty-state">Die Redaktion bereitet die erste Ausgabe vor.</div>'}</div><p class="card-note">DailyWire gibt keine direkten Kauf- oder Verkaufstipps. Hinweise können in Details und wiederkehrenden Ereignissen stecken. Beobachte mehrere Meldungen und prüfe Entwicklungen selbst.</p>`;
+ }
+
+ if(id==="mail"){
+  const unread=GAME.emails.filter(e=>!e.read&&!e.archived).length;
+  const selected=GAME.emails.find(e=>String(e.id)===String(GAME.selectedEmail));
+  const filter=GAME.mailFilter||"inbox";
+  const visibleEmails=GAME.emails.filter(e=>filter==="archive"?e.archived:filter==="starred"?e.starred&&!e.archived:!e.archived&&(filter==="finance"?["FINANZEN","KONTO","DEPOT"].includes(e.category):filter==="jobs"?e.category==="AUFTRAG":true));
+  const items=visibleEmails.map(e=>`<div class="gmail-row ${e.read?"read":"unread"}" data-search="${(e.subject+" "+e.sender+" "+e.body).toLowerCase()}"><button class="gmail-star" data-action="toggle-star" data-id="${e.id}">${e.starred?"★":"☆"}</button><button style="border:0;background:transparent;text-align:left;min-width:0" data-action="open-email" data-id="${e.id}"><span class="gmail-sender">${esc(e.sender)}</span><span class="gmail-message"><strong>${esc(e.subject)}</strong><span> — ${esc(e.body.replace(/\s+/g," ").slice(0,85))}…</span></span></button><span class="gmail-date">Tag ${e.day} · ${e.time}</span></div>`).join("");
+  const detail=selected?`<div class="gmail-detail"><button class="secondary-button" data-action="back-inbox">← Posteingang</button><h2>${esc(selected.subject)}</h2><p class="gmail-detail-meta">${esc(selected.sender)} · Tag ${selected.day}, ${selected.time}</p><div class="gmail-detail-body">${esc(selected.body).replace(/\n/g,"<br>")}</div>${selected.reward&&!selected.claimed?`<button class="gmail-action" data-action="claim-mail" data-id="${selected.id}">＋ Gutschrift von ${money(selected.reward)} buchen</button>`:selected.reward&&selected.claimed?'<p style="color:#23834f;font-size:11px">✓ Gutschrift wurde bereits gebucht.</p>':''}<button class="gmail-action" data-action="archive-mail" data-id="${selected.id}">Archivieren</button></div>`:null;
+  return `<div class="gmail-top"><div class="gmail-brand"><span class="gmail-mark">M</span><strong>Gmail</strong></div><input id="mailSearch" class="gmail-search" placeholder="E-Mails durchsuchen ..."><span class="gmail-profile">J</span></div><div class="gmail-layout"><aside class="gmail-sidebar"><button class="gmail-side-active" data-action="mail-filter" data-id="inbox">▣　Posteingang <b>${unread}</b></button><button class="gmail-side-item" data-action="mail-filter" data-id="starred">★　Markiert: ${GAME.emails.filter(e=>e.starred&&!e.archived).length}</button><button class="gmail-side-item" data-action="mail-filter" data-id="archive">▤　Archiv</button><div class="gmail-side-item" style="margin-top:18px">KONTO & FINANZEN</div><button class="gmail-side-item" data-action="mail-filter" data-id="finance">Bank & Konto</button><button class="gmail-side-item" data-action="mail-filter" data-id="jobs">Aufträge & Angebote</button></aside><main class="gmail-main">${detail||`<div class="gmail-toolbar"><strong>${filter==="archive"?"Archiv":filter==="starred"?"Markierte Nachrichten":filter==="finance"?"Bank & Konto":filter==="jobs"?"Aufträge & Angebote":"Posteingang"}</strong><span>${visibleEmails.length} Nachrichten · ${unread} ungelesen</span></div><div class="gmail-tabs"><b>▣　Alle Nachrichten</b><span>Finanzen</span><span>Aufträge</span></div>${items||'<div class="empty-state">Keine E-Mails vorhanden.</div>'}`}</main></div>`;
+ }
+
+ if(id==="snake"){
+  return `<div class="snake-shell"><h2>🐍 Neon Snake</h2><p class="app-subtitle">Sammle die roten Energiepunkte und wachse. Berühre weder die Wand noch dich selbst.</p><div class="flappy-hud"><div class="flappy-stat"><small>PUNKTE</small><strong id="snakeScore">0</strong></div><div class="flappy-stat"><small>BESTER REKORD</small><strong id="snakeHighscore">${SNAKE.highscore}</strong></div></div><div class="flappy-canvas-wrap snake-canvas-wrap"><canvas id="snakeCanvas" width="480" height="320"></canvas></div><div class="flappy-controls"><button class="action-button" id="snakeStart">▶ Spiel starten / Neustart</button></div><p class="flappy-hint">STEUERUNG: Pfeiltasten oder WASD. Auf Touch-Geräten kannst du auf das Spielfeld tippen, um neu zu starten.</p></div>`;
+ }
+
+ if(id==="debt"){
+  const total=GAME.debtPaid+GAME.debt,progress=total>0?Math.round(GAME.debtPaid/total*100):100,daysLeft=Math.max(0,GAME.debtDueDay-GAME.day);
+  const payments=GAME.transactions.filter(t=>t.label==="Schuldentilgung");
+  return `<h2>DEBT · Schuldenkonto</h2><p class="app-subtitle">Ein klarer Überblick über deine Verpflichtung, Frist und bisherigen Zahlungen.</p>
+   <div class="debt-summary"><div class="debt-main-card"><small>NOCH OFFEN</small><strong>${money(GAME.debt)}</strong><p style="color:#e0b5c1;font-size:11px;margin:8px 0 0">${GAME.debt<=0?"Konto ausgeglichen":"Zahlung bis Ende Tag "+GAME.debtDueDay}</p></div><div class="finance-tile"><small>VERFÜGBARES WALLET</small><strong>${money(GAME.money)}</strong><small style="display:block;margin-top:14px">FRIST IN</small><strong>${daysLeft} Tagen</strong></div></div>
+   <div class="section-title">Tilgungsstand</div><div class="debt-progress"><div style="width:${progress}%"></div></div><div class="finance-row"><span>Ursprüngliche Schuld</span><strong>${money(total)}</strong></div><div class="finance-row"><span>Bereits getilgt</span><strong class="positive">${money(GAME.debtPaid||0)}</strong></div><div class="finance-row"><span>Restbetrag</span><strong class="negative">${money(GAME.debt)}</strong></div>
+   <div class="section-title">Zahlung vornehmen</div><div class="debt-pay-box"><div style="flex:1;min-width:170px"><label for="debtAmount">Betrag in Euro</label><input id="debtAmount" class="trade-input debt-input" style="width:100%" type="number" min="0.01" step="0.01" max="${Math.min(GAME.money,GAME.debt)}" placeholder="Betrag eingeben"></div><button class="action-button" data-action="pay-debt" ${GAME.debt<=0?"disabled":""}>Einzahlung bestätigen</button></div><p class="card-note">Du kannst in mehreren Teilbeträgen zahlen. Der Betrag wird direkt vom Wallet abgezogen. Bis zum Ende von Tag ${GAME.debtDueDay} muss die Restschuld 0,00 € betragen.</p>
+   <div class="section-title">Zahlungshistorie</div>${payments.length?payments.map(t=>`<div class="finance-row"><span>Teilzahlung · Tag ${t.day}<small style="display:block;color:#8499b4;margin-top:4px">${t.time}</small></span><strong class="positive">−${money(Math.abs(t.amount))}</strong></div>`).join(""):'<div class="empty-state">Hier erscheinen deine bestätigten Zahlungen.</div>'}`;
+ }
+
+ if(id==="settings"){
+  const active=document.body.dataset.theme||localStorage.getItem("debtline_theme")||"win11";
+  return `
+   <h2>Windows-Einstellungen</h2>
+   <p class="app-subtitle">Passe das Aussehen deines DEBTLINE-Desktops an.</p>
+   <div class="section-title">Personalisierung · Design</div>
+   <div class="theme-grid">
+    <button class="theme-choice ${active==="win11"?"selected":""}" data-action="theme" data-id="win11"><span class="theme-preview theme-preview-win11"></span><strong>Windows 11 Bloom</strong><small>Blauer Standard-Desktop</small></button>
+    <button class="theme-choice ${active==="light"?"selected":""}" data-action="theme" data-id="light"><span class="theme-preview theme-preview-light"></span><strong>Hell</strong><small>Helles Windows-Design</small></button>
+    <button class="theme-choice ${active==="dark"?"selected":""}" data-action="theme" data-id="dark"><span class="theme-preview theme-preview-dark"></span><strong>Dark Mode</strong><small>Dunkler Desktop</small></button>
+    <button class="theme-choice ${active==="blue"?"selected":""}" data-action="theme" data-id="blue"><span class="theme-preview theme-preview-blue"></span><strong>Midnight Blue</strong><small>Blaues Nacht-Design</small></button>
+   </div>
+   <div class="section-title">Weitere Personalisierung</div>
+   <div class="design-controls">
+    <div class="design-control"><label for="designAccent">Akzentfarbe</label><input id="designAccent" type="color" value="${localStorage.getItem("debtline_accent")||"#3988ff"}"></div>
+    <div class="design-control"><label for="designWallpaper">Desktop-Farbton</label><input id="designWallpaper" type="color" value="${localStorage.getItem("debtline_wallpaper")||"#123c70"}"></div>
+    <div class="design-control"><label for="designScale">Oberflächen-Skalierung</label><input id="designScale" type="range" min="85" max="115" step="5" value="${localStorage.getItem("debtline_scale")||100}"><small>${localStorage.getItem("debtline_scale")||100}%</small></div>
+   </div><button class="action-button" data-action="design-apply" style="margin-top:12px">Design übernehmen</button>
+   <p class="card-note">Farben und Skalierung werden lokal gespeichert. Das ausgewählte Windows-Layout bleibt ebenfalls erhalten.</p>
+  `;
+ }
+
+ if(id==="charts"){
+  const selected=GAME.chartSymbols||["AAPL","MSFT"];
+  const charts=selected.map(sym=>{const st=STOCKS.find(x=>x.symbol===sym);return `<div class="mini-chart"><div class="mini-chart-head"><strong>${st?.name||sym} · ${sym}</strong><span>${money(GAME.market[sym]?.price||0)}</span></div><canvas data-chart-symbol="${sym}"></canvas></div>`;}).join("");
+  return `<h2>Diagrammfenster</h2><p class="app-subtitle">Vergleiche bis zu drei Aktien gleichzeitig. Wähle die Unternehmen unten aus.</p><div class="trade-panel"><div class="section-title">Aktien auswählen · maximal 3</div><div class="design-controls">${STOCKS.map(st=>`<label class="chart-pick"><input type="checkbox" data-fav-chart value="${st.symbol}" ${selected.includes(st.symbol)?"checked":""} ${!selected.includes(st.symbol)&&selected.length>=3?"disabled":""}> ${st.symbol} · ${st.name}</label>`).join("")}</div></div><div class="chart-grid">${charts}</div><p class="card-note">Alle Diagramme nutzen denselben Zeitraum und werden nach jedem Marktupdate aktualisiert.</p>`;
+ }
+
+ if(id==="tutorial"){
+  const steps=[
+   ["Willkommen bei DEBTLINE","Ich bin dein Tutorial Coach. Wir gehen die wichtigsten Programme gemeinsam durch. Du kannst jedes Fenster öffnen und anschließend hier fortfahren.","Starte mit dem Wallet: Dort siehst du dein verfügbares Geld und deine Kontobewegungen.","wallet"],
+   ["Wallet verstehen","Das Wallet zeigt Guthaben, Aktienwert, Einnahmen und Ausgaben. Jede Zahlung und jeder Verdienst wird in der Kontoaktivität protokolliert.","Öffne das Wallet und schau dir deinen Kontostand an.","wallet"],
+   ["Schulden im Griff behalten","DEBT zeigt die Restschuld, die Zahlungsfrist und jede einzelne Tilgung. Du kannst einen Betrag eingeben und auch in mehreren Raten zahlen.","Öffne DEBT und finde heraus, wie viele Tage bis zur Frist bleiben.","debt"],
+   ["TradeX und Favoriten","In TradeX kannst du Unternehmen suchen, Aktien kaufen und verkaufen. Mit dem Stern markierst du Aktien. Die Favoriten-Ansicht zeigt nur diese Titel.","Öffne TradeX und markiere mindestens eine Aktie mit ☆.","tradex"],
+   ["Diagramme vergleichen","Im Diagrammfenster kannst du zwei oder drei Aktien gleichzeitig betrachten. So erkennst du Unterschiede im Kursverlauf.","Öffne das Diagrammfenster aus TradeX und wähle bis zu drei Aktien.","charts"],
+   ["DailyWire lesen","DailyWire ist eine Nachrichtensendung mit Berichten und Hintergrundinformationen. Achte auf Details und wiederkehrende Ereignisse, statt nach direkten Tipps zu suchen.","Öffne DailyWire und lies einen Bericht vollständig.","news"],
+   ["Gmail ist dein Postfach","Hier landen Bankbestätigungen, Kontoinformationen und Auftragsangebote. Manche Nachrichten enthalten eine direkt ausführbare Aktion, zum Beispiel eine Gutschrift.","Öffne Gmail und sieh dir die Willkommensnachricht an. Falls vorhanden, kannst du die Gutschrift buchen.","mail"],
+   ["Du bist bereit!","Du kennst jetzt die wichtigsten Bereiche. Denk daran: Achte auf deine Bedürfnisse, behalte die Frist im Blick und triff Entscheidungen anhand mehrerer Informationen.","Du kannst den Coach jederzeit erneut über das Startmenü öffnen.","settings"]
+  ];
+  const i=Math.min(7,Math.max(0,GAME.tutorialStep||0)),st=steps[i];
+  const canContinue=i===7||(GAME.tutorialVisited||[]).includes(st[3])&&(i!==3||GAME.favorites.length>0)&&(i!==4||(GAME.chartSymbols||[]).length>=2);
+  return `<h2>🎓 Tutorial Coach</h2><p class="app-subtitle">Deine geführte Einführung in DEBTLINE OS.</p><div class="tutorial-card"><div class="tutorial-step"><b>${i+1}</b> SCHRITT ${i+1} VON ${steps.length}</div><h3>${st[0]}</h3><p>${st[1]}</p><div class="tutorial-check"><strong>DEINE AUFGABE</strong><p>${st[2]}</p><button class="action-button" data-action="tutorial-open" data-id="${st[3]}">Passende App öffnen</button></div><div style="display:flex;justify-content:space-between;gap:8px"><button class="secondary-button" data-action="tutorial-back" ${i===0?"disabled":""}>← Zurück</button><button class="action-button" data-action="tutorial-next" ${canContinue?"":"disabled"}>${i===7?"Tutorial beenden":"Weiter →"}</button></div></div><p class="card-note">Du kannst zwischen den Schritten jederzeit die Apps testen. Dein Fortschritt wird gespeichert.</p>`;
+ }
+
+ if(id==="editor"){
+  return `
+   <h2>DEBTLINE Handbuch</h2>
+   <p class="app-subtitle">Erklärungen zu den Programmen und Spielmechaniken.</p>
+
+   <div class="editor-section"><h3>1. Spielziel</h3><p>Verwalte dein Geld, bezahle deine Schulden, arbeite, versorge dich und nutze die Börse. Jede Entscheidung kostet Zeit oder Geld.</p></div>
+   <div class="editor-section"><h3>2. TradeX – Börse</h3><p>Markiere Favoriten, kaufe und verkaufe Aktien und vergleiche bis zu drei Kursdiagramme gleichzeitig.</p></div>
+   <div class="editor-section"><h3>3. DailyWire – Nachrichtenredaktion</h3><p>Berichte und Hintergrundmeldungen enthalten Hinweise, die sich erst im Zusammenhang erschließen. Es gibt keine direkten Kauf- oder Verkaufstipps.</p></div>
+   <div class="editor-section"><h3>4. Gmail</h3><p>Dein Postfach enthält Kontoaktionen, Bestätigungen und Auftragsnachrichten. Manche E-Mails enthalten direkt ausführbare Gutschriften.</p></div>
+   <div class="editor-section"><h3>5. WorkHub</h3><p>Aufträge kosten Zeit und Energie, bringen dafür Geld. Neue Aufträge werden zu Beginn jedes Tages generiert. Achte auf deine Bedürfnisse, bevor du lange Aufträge annimmst.</p></div>
+   <div class="editor-section"><h3>6. GigaRando und Sleep</h3><p>Kaufe Nahrung und Getränke, konsumiere sie aus deinem Vorrat und schlafe regelmäßig. Hunger und Durst sinken im Laufe der Zeit. Schlaf regeneriert Energie.</p></div>
+   <div class="editor-section"><h3>7. DEBT</h3><p>Hier siehst du deine Restschuld, bereits geleistete Zahlungen und die Frist. Alle Schulden müssen bis zum Ende von Tag 7 vollständig bezahlt sein.</p></div>
+   <div class="editor-section"><h3>8. Arcade-Spiele</h3><p>Flappy Bird und Neon Snake sind kleine Minispiele. Beide speichern deinen persönlichen Rekord.</p></div>
+   <div class="editor-section"><h3>9. Windows-Einstellungen</h3><p>Im Startmenü kannst du unter Einstellungen zwischen mehreren Desktop-Designs wechseln.</p></div>
+   <div class="editor-section"><h3>10. Eigene Notizen</h3><textarea id="editorNotes" class="editor-notes" placeholder="Deine Strategie und Notizen ...">${esc(GAME.editorNotes)}</textarea><p class="card-note">Automatisches Speichern aktiviert.</p></div>
+   <div class="editor-section"><h3>11. Hinweis</h3><p>DEBTLINE ist eine fiktive Wirtschaftssimulation. Alle Aktienkurse, Unternehmensergebnisse und Ereignisse im Spiel sind simuliert.</p></div>
+  `;
+ }
+
+ return "";
+}
+
+/* SPEICHERN UND LADEN */
+function saveGame(){
+ if(!GAME.started)return;
+ const keys=[
+  "difficulty","money","debt","debtPayment","debtDueDay","debtPaid","gameOver","day","minutes","hunger","thirst","energy",
+  "inventory","transactions","totalEarned","totalSpent","hoursWorked","lastPaymentDay",
+  "holdings","market","boostMinutes","boostValue","daily","daySummaries","editorNotes",
+  "news","emails","jobs","eventHistory","selectedStock","chartPeriod","favorites","chartSymbols","tutorialStep","tutorialVisited"
+ ];
+ const data={};
+ keys.forEach(k=>data[k]=GAME[k]);
+ try{
+  localStorage.setItem("debtline_save",JSON.stringify(data));
+ }catch(e){
+  console.warn("Speichern fehlgeschlagen",e);
+ }
+}
+
+function loadGame(){
+ try{
+  const data=JSON.parse(localStorage.getItem("debtline_save"));
+  if(!data||typeof data.money!=="number")return false;
+
+  Object.assign(GAME,data);
+  GAME.started=true;
+  GAME.windows={};
+  GAME.activeWindow=null;
+  GAME.nextZ=10;
+  GAME.busy=false;
+  GAME.paused=false;
+  GAME.daily=GAME.daily||{earned:0,spent:0,worked:0,slept:0,food:0};
+  GAME.news=GAME.news||[];
+  GAME.emails=GAME.emails||[];
+  GAME.jobs=GAME.jobs||[];
+  GAME.eventHistory=GAME.eventHistory||[];
+  GAME.favorites=GAME.favorites||[];
+  GAME.chartSymbols=GAME.chartSymbols||[GAME.selectedStock||"AAPL","MSFT"];
+  GAME.tutorialVisited=GAME.tutorialVisited||[];
+  if(data.debtDueDay==null){
+   GAME.debt=DIFFICULTIES[GAME.difficulty]?.debt??GAME.debt;
+   GAME.debtPaid=0;
+   GAME.debtDueDay=7;
+  }
+  GAME.debtDueDay=GAME.debtDueDay||7;
+  GAME.debtPaid=GAME.debtPaid||0;
+  GAME.gameOver=!!GAME.gameOver;
+
+  initializeMarket();
+  marketSeconds=90;
+  pendingSummaries=[];
+
+  $("startScreen").classList.add("hidden");
+  $("desktop").classList.remove("hidden");
+  $("taskbar").classList.remove("hidden");
+
+  createMenu();
+  refreshAll();
+  openApp("wallet");
+  if(GAME.gameOver)endGame();
+  notify("Spielstand geladen.");
+  return true;
+ }catch(e){
+  console.error(e);
+  return false;
+ }
+}
+
+window.addEventListener("load",()=>{
+ const savedTheme=localStorage.getItem("debtline_theme");
+ if(savedTheme){document.body.dataset.theme=savedTheme;}
+ const accent=localStorage.getItem("debtline_accent"),wall=localStorage.getItem("debtline_wallpaper"),scale=localStorage.getItem("debtline_scale");
+ if(accent)document.documentElement.style.setProperty("--blue",accent);
+ if(scale){document.documentElement.style.setProperty("--ui-scale",Number(scale)/100);document.body.style.zoom=(Number(scale)/100);}
+ if(wall){const d=$("desktop");if(d)d.style.background=`radial-gradient(ellipse at 70% 40%,${wall} 0%,transparent 62%),linear-gradient(135deg,#071d3b,${wall})`;}
+ if(localStorage.getItem("debtline_save")){
+  const b=document.createElement("button");
+  b.className="secondary-button";
+  b.style.cssText="width:100%;margin-top:10px;padding:12px";
+  b.textContent="↻ VORHANDENEN SPIELSTAND LADEN";
+  b.onclick=()=>loadGame();
+  $("startGame").after(b);
+ }
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!GAME.busy){
+  $("startMenu").classList.add("hidden");
+ }
+});
+</script>
+</body>
+</html>
