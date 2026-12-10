@@ -13,17 +13,26 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .hidden{display:none!important}
 
 #startScreen{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 70% 20%,#174b86 0%,transparent 40%),radial-gradient(ellipse at 20% 90%,#102d5c 0%,transparent 45%),#070d19;transition:background .4s}
-body[data-startbg="cyber"] #startScreen{background:radial-gradient(circle at 80% 15%,#6c1d75 0%,transparent 45%),radial-gradient(circle at 15% 85%,#0c4a6e 0%,transparent 50%),#050611}
-body[data-startbg="emerald"] #startScreen{background:radial-gradient(ellipse at 75% 25%,#125e4b 0%,transparent 48%),radial-gradient(ellipse at 20% 80%,#0a362c 0%,transparent 50%),#04120e}
-body[data-startbg="crimson"] #startScreen{background:radial-gradient(ellipse at 70% 20%,#781d2c 0%,transparent 48%),radial-gradient(ellipse at 25% 85%,#3b1224 0%,transparent 50%),#120508}
-body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65% 20%,#735315 0%,transparent 48%),radial-gradient(ellipse at 20% 85%,#2b2110 0%,transparent 50%),#0d0a04}
-.start-card{width:min(480px,92vw);max-height:94vh;overflow:auto;padding:38px;background:#0d192cf2;border:1px solid #314c72;border-radius:20px;box-shadow:0 30px 100px #0009}
-.logo{font-size:42px;font-weight:800;letter-spacing:7px}
-.subtitle{color:#65aaff;letter-spacing:3px;font-size:10px;margin:5px 0 28px}
-.start-card p{color:var(--muted)}
-.difficulty{width:100%;padding:14px 16px;margin:5px 0;text-align:left;color:var(--text);background:#14243b;border:1px solid #304762;border-radius:10px}
+body[data-startbg="cyber"] #startScreen{background:linear-gradient(135deg,#1d062b,#6c1d75 48%,#0c4a6e)}
+body[data-startbg="emerald"] #startScreen{background:linear-gradient(135deg,#041c16,#125e4b 52%,#062c23)}
+body[data-startbg="crimson"] #startScreen{background:linear-gradient(135deg,#24060c,#881337 52%,#3b0a1e)}
+body[data-startbg="gold"] #startScreen{background:linear-gradient(135deg,#1a1203,#85580f 52%,#2e2007)}
+body[data-startbg="aurora"] #startScreen{background:linear-gradient(135deg,#042f2e,#0d9488 45%,#1e3a8a)}
+body[data-startbg="carbon"] #startScreen{background:linear-gradient(135deg,#09090b,#27272a 50%,#18181b)}
+body[data-startbg="ocean"] #startScreen{background:linear-gradient(135deg,#082f49,#0284c7 52%,#0c4a6e)}
+body[data-startbg="amethyst"] #startScreen{background:linear-gradient(135deg,#1e1b4b,#5b21b6 52%,#311042)}
+body[data-startbg="volcanic"] #startScreen{background:linear-gradient(135deg,#1c0a00,#9a3412 50%,#450a0a)}
+
+.start-card{width:min(510px,94vw);max-height:94vh;overflow:auto;padding:34px;background:#0d192cf2;border:1px solid #314c72;border-radius:20px;box-shadow:0 30px 100px #0009}
+.logo{font-size:40px;font-weight:800;letter-spacing:7px}
+.subtitle{color:#65aaff;letter-spacing:3px;font-size:10px;margin:5px 0 22px}
+.start-card p{color:var(--muted);font-size:12px}
+.difficulty{width:100%;padding:12px 15px;margin:4px 0;text-align:left;color:var(--text);background:#14243b;border:1px solid #304762;border-radius:10px;font-size:12px}
 .difficulty.selected,.difficulty:hover{background:#1b3c69;border-color:#438fff}
-#startGame{width:100%;padding:15px;margin-top:20px;color:white;font-weight:700;border:0;border-radius:10px;background:linear-gradient(110deg,#2778f5,#1451bb)}
+.start-bg-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 16px}
+.start-bg-btn{padding:7px 4px;border:1px solid #304762;border-radius:8px;background:#132238;color:#d6e5fa;font-size:10px;text-align:center}
+.start-bg-btn.selected,.start-bg-btn:hover{border-color:#438fff;background:#1b3c69;color:#fff;font-weight:700}
+#startGame{width:100%;padding:14px;margin-top:14px;color:white;font-weight:700;border:0;border-radius:10px;background:linear-gradient(110deg,#2778f5,#1451bb)}
 
 #desktop{position:fixed;inset:0 0 64px;overflow:hidden;background:
  radial-gradient(ellipse 42% 65% at 72% 48%,#c9edff 0%,#77b9ee 18%,transparent 66%),
@@ -173,6 +182,11 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .stock-row small{display:block;color:#8094ae;margin-top:4px}
 .stock-actions{display:flex;gap:5px;align-items:center}
 .stock-actions button{padding:6px 8px;font-size:10px}
+.portfolio-manage-card{padding:14px;margin:8px 0;border:1px solid #2b4566;border-radius:11px;background:linear-gradient(135deg,#13243b,#0e1a2c)}
+.portfolio-manage-top{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}
+.portfolio-manage-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0;padding:9px;border-radius:8px;background:#091322;font-size:11px}
+.portfolio-manage-stats small{display:block;color:#7f95b2;font-size:9px;margin-bottom:3px}
+.portfolio-sell-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .chart-wrap{padding:12px;border:1px solid #ffffff15;border-radius:11px;background:linear-gradient(180deg,#10253a,#0b1728)}
 #stockChart{width:100%;height:210px;display:block}
 .chart-controls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -206,7 +220,7 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .paper-box{margin-top:9px;padding:8px 10px;background:#ede7d5;border-left:3px solid #78716c;font-family:"Segoe UI",sans-serif;font-size:10px;color:#44403c}
 .paper-box summary{cursor:pointer;font-weight:700}
 
-/* CASINO BLACKJACK */
+/* CASINO BLACKJACK & GLÜCKSRAD */
 .win-casino .window-content{background:radial-gradient(circle at 50% 20%,#14532d,#052e16 70%,#02170b);color:#ecfdf5}
 .casino-felt{border:3px solid #d97706;border-radius:18px;padding:18px;background:radial-gradient(ellipse at center,#166534,#064e3b);box-shadow:inset 0 0 40px #0008,0 10px 30px #0006;margin:12px 0}
 .casino-hand-box{min-height:105px;padding:10px 12px;border-radius:12px;background:#0000002b;margin:8px 0}
@@ -214,6 +228,9 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .bj-card{width:50px;height:72px;border-radius:7px;background:#fff;color:#0f172a;display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px;font-weight:800;font-size:14px;box-shadow:0 4px 10px #0006;border:1px solid #cbd5e1}
 .bj-card.red{color:#dc2626}
 .bj-card.back{background:repeating-linear-gradient(45deg,#1e3a8a,#1e3a8a 6px,#2563eb 6px,#2563eb 12px);color:transparent;border:2px solid #93c5fd}
+.wheel-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0}
+.wheel-pointer{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #facc15;filter:drop-shadow(0 3px 4px #0009);margin-bottom:-6px;z-index:2}
+#casinoWheelCanvas{border-radius:50%;border:5px solid #fbbf24;box-shadow:0 10px 30px #0009;background:#0f172a;max-width:100%}
 
 /* KREDITSERVICE & INSIDER-TIPPS */
 .credit-box{padding:16px;border:1px solid #3b82f6;border-radius:12px;background:linear-gradient(135deg,#172e54,#0f1d36);margin:12px 0}
@@ -289,7 +306,7 @@ body.mode-11inch .menu-item{min-height:64px}
 .debt-pay-box label{display:block;margin-bottom:7px;color:#a9bdd7;font-size:11px}
 .debt-input{width:180px;padding:10px}
 
-.food-photo{height:120px;position:relative;overflow:hidden;background:#fff0e6}
+.food-photo{height:120px;position:relative;overflow:hidden;background:#1a2b42}
 .food-photo img{width:100%;height:100%;display:block;object-fit:cover}
 .market-countdown-line{display:flex;align-items:center;gap:7px;margin:12px 0;padding:10px 12px;border:1px solid #2d4b68;border-radius:9px;background:#10243a;color:#a9c5e3;font-size:11px}
 .market-countdown-line strong{color:#7dc0ff;font-size:15px;font-variant-numeric:tabular-nums}
@@ -366,23 +383,44 @@ body.mode-11inch .menu-item{min-height:64px}
 .theme-preview-light{background:linear-gradient(135deg,#dcecff,#f8fbff 55%,#a7c7e9)}
 .theme-preview-dark{background:linear-gradient(135deg,#080d16,#1d293b 55%,#05070c)}
 .theme-preview-blue{background:linear-gradient(135deg,#061a39,#1456a1 55%,#031027)}
-.theme-preview-cyber{background:radial-gradient(circle at 80% 15%,#6c1d75,#0c4a6e 55%,#050611)}
-.theme-preview-emerald{background:radial-gradient(ellipse at 75% 25%,#125e4b,#0a362c 55%,#04120e)}
-.theme-preview-crimson{background:radial-gradient(ellipse at 70% 20%,#781d2c,#3b1224 55%,#120508)}
-.theme-preview-gold{background:radial-gradient(ellipse at 65% 20%,#735315,#2b2110 55%,#0d0a04)}
+.theme-preview-cyber{background:linear-gradient(135deg,#2e0842,#6c1d75 48%,#0c4a6e)}
+.theme-preview-emerald{background:linear-gradient(135deg,#041f18,#125e4b 52%,#062c23)}
+.theme-preview-crimson{background:linear-gradient(135deg,#26070d,#881337 52%,#3b0a1e)}
+.theme-preview-gold{background:linear-gradient(135deg,#1c1404,#85580f 52%,#2e2007)}
+.theme-preview-aurora{background:linear-gradient(135deg,#042f2e,#0d9488 45%,#1e3a8a)}
+.theme-preview-carbon{background:linear-gradient(135deg,#09090b,#27272a 50%,#18181b)}
+.theme-preview-ocean{background:linear-gradient(135deg,#082f49,#0284c7 52%,#0c4a6e)}
+.theme-preview-amethyst{background:linear-gradient(135deg,#1e1b4b,#5b21b6 52%,#311042)}
+
 body[data-theme="light"] #desktop{background:linear-gradient(135deg,#d8eaff,#f6faff 55%,#9fc4e8)}
 body[data-theme="light"] #desktop::before{opacity:.15}
-body[data-theme="light"] #taskbar{background:#edf4fbeF;color:#21364e;border-top:1px solid #cbd9e8}
+body[data-theme="light"] #taskbar{background:#edf4fbef;color:#21364e;border-top:1px solid #cbd9e8}
 body[data-theme="light"] #startButton,body[data-theme="light"] .task-app{color:#21364e}
 body[data-theme="light"] #survivalPanel,body[data-theme="light"] #desktopInfo{background:#f7fbffe8;color:#21364e;border-color:#c5d5e7}
-body[data-theme="dark"] #desktop{background:radial-gradient(ellipse at 70% 45%,#26364d,#111a2b 52%,#060a12)}
+body[data-theme="dark"] #desktop{background:linear-gradient(135deg,#080d16,#1b2638 55%,#05070c)}
 body[data-theme="dark"] #desktop::before{opacity:.08}
 body[data-theme="dark"] #taskbar{background:#05080eee}
-body[data-theme="blue"] #desktop{background:radial-gradient(ellipse at 75% 35%,#2367bd,#0a2b59 48%,#03132d)}
+body[data-theme="blue"] #desktop{background:linear-gradient(135deg,#061a39,#1456a1 55%,#031027)}
 body[data-theme="blue"] #taskbar{background:#061a35ed}
+body[data-theme="cyber"] #desktop{background:linear-gradient(135deg,#1a0526,#581c87 48%,#075985)}
+body[data-theme="cyber"] #desktop::before{opacity:.14}
+body[data-theme="emerald"] #desktop{background:linear-gradient(135deg,#031712,#0f5946 52%,#052920)}
+body[data-theme="emerald"] #desktop::before{opacity:.12}
+body[data-theme="crimson"] #desktop{background:linear-gradient(135deg,#1c050a,#7f1d1d 52%,#310918)}
+body[data-theme="crimson"] #desktop::before{opacity:.12}
+body[data-theme="gold"] #desktop{background:linear-gradient(135deg,#140e03,#784e0c 52%,#261a05)}
+body[data-theme="gold"] #desktop::before{opacity:.12}
+body[data-theme="aurora"] #desktop{background:linear-gradient(135deg,#042625,#0f766e 48%,#1d4ed8)}
+body[data-theme="aurora"] #desktop::before{opacity:.18}
+body[data-theme="carbon"] #desktop{background:linear-gradient(135deg,#09090b,#27272a 52%,#121215)}
+body[data-theme="carbon"] #desktop::before{opacity:.06}
+body[data-theme="ocean"] #desktop{background:linear-gradient(135deg,#062236,#0369a1 52%,#0a3d5c)}
+body[data-theme="ocean"] #desktop::before{opacity:.18}
+body[data-theme="amethyst"] #desktop{background:linear-gradient(135deg,#161338,#5b21b6 52%,#280c38)}
+body[data-theme="amethyst"] #desktop::before{opacity:.15}
 
 @media(max-width:700px){
-.chart-grid,.debt-summary,.design-controls,.newspaper-grid,.theme-grid,.shop-grid,.app-grid{grid-template-columns:1fr}
+.chart-grid,.debt-summary,.design-controls,.newspaper-grid,.theme-grid,.shop-grid,.app-grid,.portfolio-manage-stats{grid-template-columns:1fr}
 .game-window{left:5px!important;top:5px!important;width:calc(100vw - 10px)!important;height:calc(100% - 10px)!important}
 }
 </style>
@@ -393,13 +431,28 @@ body[data-theme="blue"] #taskbar{background:#061a35ed}
  <div class="start-card">
   <div class="logo">DEBTLINE</div>
   <div class="subtitle">FINANCIAL SURVIVAL SIMULATOR</div>
-  <p>Wähle deinen Schwierigkeitsgrad.</p>
+  <p>Wähle deinen Schwierigkeitsgrad:</p>
   <button class="difficulty selected" data-level="easy">🟢 LEICHT (Start: 2.000 € · Schulden: 1.000 €)</button>
   <button class="difficulty" data-level="normal">🔵 NORMAL (Start: 1.000 € · Schulden: 2.500 €)</button>
   <button class="difficulty" data-level="hard">🟠 HARD (Start: 500 € · Schulden: 4.000 €)</button>
   <button class="difficulty" data-level="nightmare">🔴 NIGHTMARE (Start: 200 € · Schulden: 6.000 €)</button>
+
+  <p style="margin:14px 0 4px">Startbildschirm-Hintergrund (10 Designs):</p>
+  <div class="start-bg-picker" id="startBgPicker">
+   <button type="button" class="start-bg-btn selected" data-startbg="default">🌊 Deep Blue</button>
+   <button type="button" class="start-bg-btn" data-startbg="cyber">🟣 Cyber</button>
+   <button type="button" class="start-bg-btn" data-startbg="emerald">🟢 Emerald</button>
+   <button type="button" class="start-bg-btn" data-startbg="crimson">🔴 Crimson</button>
+   <button type="button" class="start-bg-btn" data-startbg="gold">🟡 Royal Gold</button>
+   <button type="button" class="start-bg-btn" data-startbg="aurora">🌌 Aurora</button>
+   <button type="button" class="start-bg-btn" data-startbg="carbon">⚫ Carbon</button>
+   <button type="button" class="start-bg-btn" data-startbg="ocean">🐬 Ocean</button>
+   <button type="button" class="start-bg-btn" data-startbg="amethyst">🔮 Amethyst</button>
+   <button type="button" class="start-bg-btn" data-startbg="volcanic">🌋 Volcanic</button>
+  </div>
+
   <button id="startGame">SYSTEM STARTEN →</button>
-  <p style="font-size:10px;color:#7895bb;margin-top:22px">DEBTOS · ULTIMATE EDITION</p>
+  <p style="font-size:10px;color:#7895bb;margin-top:20px">DEBTOS · ULTIMATE EDITION</p>
  </div>
 </div>
 
@@ -464,8 +517,8 @@ body[data-theme="blue"] #taskbar{background:#061a35ed}
   <div class="start-section-head"><strong>Empfohlen</strong><span>Zuletzt verwendet</span></div>
   <div class="recommended-list" id="recommendedItems">
    <button class="recommended-item" data-launch-app="wallet"><span>💳</span><div><strong>Wallet</strong><small>Finanzübersicht</small></div></button>
-   <button class="recommended-item" data-launch-app="tradex"><span>📈</span><div><strong>TradeX</strong><small>Aktien & Bitcoin</small></div></button>
-   <button class="recommended-item" data-launch-app="casino"><span>🎰</span><div><strong>Royal Casino</strong><small>Blackjack spielen</small></div></button>
+   <button class="recommended-item" data-launch-app="tradex"><span>📈</span><div><strong>TradeX</strong><small>Aktien & Portfolio</small></div></button>
+   <button class="recommended-item" data-launch-app="casino"><span>🎰</span><div><strong>Royal Casino</strong><small>Blackjack & Glücksrad</small></div></button>
    <button class="recommended-item" data-launch-app="work"><span>💼</span><div><strong>WorkHub</strong><small>Aufträge & Minigames</small></div></button>
   </div>
  </div>
@@ -499,13 +552,13 @@ body[data-theme="blue"] #taskbar{background:#061a35ed}
 
 const APPS={
  wallet:{name:"Wallet",icon:"💳",description:"Finanzübersicht"},
- tradex:{name:"TradeX",icon:"📈",description:"Aktien & Bitcoin"},
+ tradex:{name:"TradeX",icon:"📈",description:"Aktien & Portfolio"},
  news:{name:"DailyWire",icon:"📰",description:"Zeitung & TV-News"},
  food:{name:"GigaRando",icon:"🛒",description:"Versorgung & Stats"},
  work:{name:"WorkHub",icon:"💼",description:"Aufträge & Minigames"},
  sleep:{name:"Sleep",icon:"🌙",description:"Erholung"},
  mail:{name:"Mailbox",icon:"✉️",description:"E-Mails"},
- casino:{name:"Royal Casino",icon:"🎰",description:"Blackjack Casino"},
+ casino:{name:"Royal Casino",icon:"🎰",description:"Blackjack & Glücksrad"},
  flappy:{name:"Flappy Bird",icon:"🐤",description:"Arcade-Minispiel"},
  snake:{name:"Neon Snake",icon:"🐍",description:"Arcade-Minispiel"},
  bonusgame:{name:"Bonus-Challenge",icon:"🎮",description:"Spezialauftrag-Spiel"},
@@ -523,30 +576,37 @@ const DIFFICULTIES={
  nightmare:{money:200,debt:6000}
 };
 
-const FOOD_IMAGES={
- water:"https://unsplash.com",
- soda:"https://unsplash.com",
- apple:"https://unsplash.com",
- sandwich:"https://unsplash.com",
- pizza:"https://unsplash.com",
- burger:"https://unsplash.com",
- salad:"https://unsplash.com",
- pasta:"https://unsplash.com",
- fries:"https://unsplash.com",
- wrap:"https://unsplash.com",
- soup:"https://unsplash.com",
- energy:"https://unsplash.com",
- coffee:"https://unsplash.com",
- sushi:"https://unsplash.com",
- steak:"https://unsplash.com",
- ramen:"https://unsplash.com",
- taco:"https://unsplash.com",
- smoothie:"https://unsplash.com",
- pancakes:"https://unsplash.com",
- donut:"https://unsplash.com",
- matcha:"https://unsplash.com"
-};
+function makeFoodArt(bg1,bg2,accent,shapeSvg,label){
+ const svg=`<svg xmlns="http://w3.org" width="360" height="150" viewBox="0 0 360 150"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="360" height="150" fill="url(#g)"/><circle cx="295" cy="30" r="55" fill="${accent}" opacity="0.22"/><circle cx="65" cy="130" r="45" fill="#ffffff" opacity="0.12"/>${shapeSvg}<text x="18" y="136" fill="#ffffff" font-family="Arial,sans-serif" font-size="12" font-weight="700" opacity="0.92" letter-spacing="1">${label}</text></svg>`;
+ const bytes=new TextEncoder().encode(svg);
+ let bin="";
+ for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+ return "data:image/svg+xml;base64,"+btoa(bin);
+}
 
+const FOOD_IMAGES={
+ water:makeFoodArt("#0284c7","#0369a1","#7dd3fc",'<rect x="158" y="24" width="44" height="92" rx="12" fill="#e0f2fe"/><rect x="166" y="14" width="28" height="12" rx="3" fill="#38bdf8"/><rect x="158" y="54" width="44" height="24" fill="#0ea5e9"/>',"MINERALWASSER"),
+ soda:makeFoodArt("#ea580c","#c2410c","#fde047",'<rect x="156" y="28" width="48" height="86" rx="10" fill="#fb923c" stroke="#fff" stroke-width="3"/><circle cx="180" cy="70" r="16" fill="#fef08a"/>',"ORANGENLIMO"),
+ apple:makeFoodArt("#dc2626","#991b1b","#fca5a5",'<circle cx="172" cy="74" r="28" fill="#ef4444"/><circle cx="190" cy="74" r="28" fill="#dc2626"/><path d="M180 46 Q184 28 196 26" stroke="#65a30d" stroke-width="5" fill="none"/><ellipse cx="196" cy="32" rx="10" ry="5" fill="#84cc16"/>',"FRISCHER APFEL"),
+ sandwich:makeFoodArt("#d97706","#92400e","#fde68a",'<polygon points="120,96 180,34 240,96" fill="#f59e0b"/><polygon points="124,96 236,96 230,108 130,108" fill="#22c55e"/><polygon points="128,108 232,108 226,118 134,118" fill="#fde68a"/>',"CLUB SANDWICH"),
+ pizza:makeFoodArt("#b91c1c","#7f1d1d","#facc15",'<polygon points="180,22 124,114 236,114" fill="#fbbf24" stroke="#d97706" stroke-width="4"/><circle cx="175" cy="64" r="8" fill="#dc2626"/><circle cx="192" cy="88" r="9" fill="#dc2626"/><circle cx="160" cy="94" r="8" fill="#dc2626"/>',"PIZZA MARGHERITA"),
+ burger:makeFoodArt("#9a3412","#7c2d12","#fdba74",'<path d="M132,66 Q180,26 228,66 Z" fill="#f59e0b"/><rect x="128" y="68" width="104" height="10" rx="5" fill="#22c55e"/><rect x="130" y="80" width="100" height="16" rx="6" fill="#451a03"/><rect x="134" y="98" width="92" height="14" rx="6" fill="#d97706"/>',"CHEESEBURGER"),
+ salad:makeFoodArt("#15803d","#14532d","#86efac",'<path d="M126,68 Q180,126 234,68 Z" fill="#f8fafc"/><circle cx="156" cy="64" r="16" fill="#22c55e"/><circle cx="182" cy="58" r="18" fill="#4ade80"/><circle cx="204" cy="65" r="15" fill="#16a34a"/><circle cx="176" cy="66" r="7" fill="#ef4444"/>',"SALAT-BOWL"),
+ pasta:makeFoodArt("#c2410c","#7c2d12","#fed7aa",'<ellipse cx="180" cy="86" rx="62" ry="24" fill="#f8fafc"/><ellipse cx="180" cy="76" rx="46" ry="18" fill="#facc15"/><circle cx="180" cy="73" r="16" fill="#dc2626"/>',"PASTA NAPOLI"),
+ fries:makeFoodArt("#b45309","#78350f","#fef08a",'<rect x="150" y="32" width="10" height="50" rx="3" fill="#fde047"/><rect x="166" y="24" width="10" height="58" rx="3" fill="#facc15"/><rect x="182" y="28" width="10" height="54" rx="3" fill="#fde047"/><rect x="198" y="36" width="10" height="46" rx="3" fill="#facc15"/><polygon points="142,66 218,66 208,116 152,116" fill="#dc2626"/>',"POMMES FRITES"),
+ wrap:makeFoodArt("#0f766e","#115e59","#99f6e4",'<rect x="136" y="54" width="88" height="38" rx="19" transform="rotate(-18 180 73)" fill="#fde68a" stroke="#d97706" stroke-width="3"/><circle cx="212" cy="62" r="12" fill="#22c55e"/>',"CHICKEN-WRAP"),
+ soup:makeFoodArt("#991b1b","#7f1d1d","#fecaca",'<path d="M126,64 Q180,124 234,64 Z" fill="#f8fafc"/><ellipse cx="180" cy="64" rx="52" ry="12" fill="#ef4444"/><circle cx="172" cy="64" r="4" fill="#fde047"/>',"TOMATENSUPPE"),
+ sushi:makeFoodArt("#1e293b","#0f172a","#38bdf8",'<rect x="128" y="54" width="44" height="44" rx="10" fill="#090d16" stroke="#fff" stroke-width="3"/><circle cx="150" cy="76" r="10" fill="#fb7185"/><rect x="188" y="54" width="44" height="44" rx="10" fill="#090d16" stroke="#fff" stroke-width="3"/><circle cx="210" cy="76" r="10" fill="#4ade80"/>',"SUSHI-BOX"),
+ steak:makeFoodArt("#450a0a","#7f1d1d","#fca5a5",'<ellipse cx="180" cy="76" rx="58" ry="30" fill="#7c2d12" stroke="#fca5a5" stroke-width="3"/><path d="M145,70 L215,82 M155,60 L205,90" stroke="#450a0a" stroke-width="4"/>',"RINDERSTEAK"),
+ ramen:makeFoodArt("#92400e","#451a03","#fde68a",'<path d="M124,66 Q180,126 236,66 Z" fill="#1e293b"/><ellipse cx="180" cy="66" rx="54" ry="12" fill="#f59e0b"/><circle cx="194" cy="64" r="9" fill="#fff"/><circle cx="194" cy="64" r="4" fill="#f97316"/>',"RAMEN-SUPPE"),
+ taco:makeFoodArt("#ca8a04","#854d0e","#fef08a",'<path d="M126,96 A54,54 0 0,1 234,96 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><circle cx="164" cy="88" r="8" fill="#22c55e"/><circle cx="182" cy="86" r="8" fill="#dc2626"/><circle cx="198" cy="88" r="8" fill="#22c55e"/>',"TACO-TELLER"),
+ smoothie:makeFoodArt("#a21caf","#701a75","#f5d0fe",'<polygon points="156,36 204,36 196,114 164,114" fill="#e879f9"/><line x1="186" y1="16" x2="178" y2="50" stroke="#38bdf8" stroke-width="5"/>',"BEEREN-SMOOTHIE"),
+ pancakes:makeFoodArt("#b45309","#78350f","#fde68a",'<ellipse cx="180" cy="96" rx="52" ry="12" fill="#d97706"/><ellipse cx="180" cy="84" rx="50" ry="12" fill="#f59e0b"/><ellipse cx="180" cy="72" rx="48" ry="12" fill="#fbbf24"/><rect x="170" y="58" width="20" height="10" rx="2" fill="#fef08a"/>',"PANCAKES"),
+ donut:makeFoodArt("#be185d","#831843","#fbcfe8",'<circle cx="180" cy="74" r="36" fill="#f472b6"/><circle cx="180" cy="74" r="13" fill="#831843"/>',"SCHOKO-DONUT"),
+ matcha:makeFoodArt("#15803d","#14532d","#bbf7d0",'<polygon points="156,34 204,34 196,114 164,114" fill="#4ade80"/><rect x="156" y="34" width="48" height="18" fill="#dcfce7"/>',"ICED MATCHA"),
+ energy:makeFoodArt("#1d4ed8","#1e1b4b","#38bdf8",'<rect x="158" y="26" width="44" height="90" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/><polygon points="184,42 168,74 180,74 174,102 194,68 182,68" fill="#facc15"/>',"DEBTLINE ENERGY"),
+ coffee:makeFoodArt("#57534e","#292524","#d6d3d1",'<polygon points="154,38 206,38 198,114 162,114" fill="#f5f5f4"/><rect x="150" y="28" width="60" height="10" rx="4" fill="#1c1917"/><rect x="157" y="62" width="46" height="24" fill="#92400e"/>',"COFFEE TO GO")
+};
 const FOOD=[
  {id:"water",name:"Mineralwasser",description:"Ein Liter frisches Wasser.",price:2.2,hunger:0,thirst:35,energy:0},
  {id:"soda",name:"Orangenlimonade",description:"Erfrischende Limonade.",price:2.8,hunger:0,thirst:25,energy:3},
@@ -570,6 +630,7 @@ const FOOD=[
  {id:"energy",name:"DEBTLINE Energy",description:"Starker Energie-Boost.",price:4.5,hunger:0,thirst:18,energy:30,boost:120},
  {id:"coffee",name:"Coffee to go",description:"Kaffee für schnellen Fokus.",price:3.2,hunger:0,thirst:12,energy:12,boost:60}
 ];
+
 const STOCKS=[
   ["BTC","Bitcoin (Krypto)",64500,"Krypto"],
   ["AAPL","Apple",190,"Technologie"],["MSFT","Microsoft",420,"Technologie"],["NVDA","NVIDIA",135,"Technologie"],["AMD","AMD",155,"Technologie"],["TSLA","Tesla",250,"Automobil"],["AMZN","Amazon",205,"Handel"],["GOOGL","Alphabet",175,"Technologie"],["META","Meta",590,"Technologie"],["NFLX","Netflix",920,"Medien"],["DIS","Disney",110,"Medien"],["BMW","BMW",82,"Automobil"],["VOW3","Volkswagen",95,"Automobil"],["MBG","Mercedes-Benz",58,"Automobil"],["SIE","Siemens",225,"Industrie"],["AIR","Airbus",165,"Industrie"],["DBK","Deutsche Bank",18,"Banken"],["JPM","JPMorgan",245,"Banken"],["KO","Coca-Cola",62,"Konsum"],["PEP","PepsiCo",145,"Konsum"],["NKE","Nike",75,"Konsum"],
@@ -614,7 +675,6 @@ const JOB_TEMPLATES=[
  {name:"Produktdaten pflegen",description:"Aktualisiere Produktinformationen in einem Shopsystem.",hours:4,pay:78,energy:20},
  {name:"Präsentation erstellen",description:"Erstelle eine kurze Präsentation für einen Geschäftskunden.",hours:5,pay:115,energy:27}
 ];
-
 const GAME={
  started:false,difficulty:"easy",money:0,debt:1000,debtPayment:0,debtDueDay:7,debtPaid:0,gameOver:false,gameOverReason:"",
  loanActive:false,loanTotal:0,loanRemaining:0,loanDueDay:0,loanDailyRate:0,loanPaidToday:false,
@@ -625,7 +685,7 @@ const GAME={
  boostMinutes:0,boostValue:0,
  daily:{earned:0,spent:0,worked:0,slept:0,food:0},
  daySummaries:[],editorNotes:"",news:[],emails:[],jobs:[],activeBonusJob:null,
- eventHistory:[],selectedStock:"AAPL",chartPeriod:24,chartType:"line",insiderTips:[],
+ eventHistory:[],selectedStock:"AAPL",chartPeriod:24,chartType:"line",insiderTips:[],insiderNextDay:1,
  favorites:[],tradeView:"all",chartSymbols:["AAPL","BTC"],tutorialStep:0,tutorialVisited:[],mailFilter:"inbox",mailSearch:"",mode11Inch:false
 };
 
@@ -739,7 +799,7 @@ function startGame(){
   lastPaymentDay:0,holdings:{},market:{},boostMinutes:0,boostValue:0,
   daily:{earned:0,spent:0,worked:0,slept:0,food:0},daySummaries:[],
   editorNotes:"",news:[],emails:[],jobs:[],activeBonusJob:null,eventHistory:[],
-  chartType:"line",insiderTips:[],favorites:[],tradeView:"all",chartSymbols:["AAPL","BTC"],tutorialStep:0,tutorialVisited:[]
+  chartType:"line",insiderTips:[],insiderNextDay:1,favorites:[],tradeView:"all",chartSymbols:["AAPL","BTC"],tutorialStep:0,tutorialVisited:[]
  });
  initializeMarket();
  marketSeconds=90;
@@ -764,6 +824,16 @@ document.querySelectorAll(".difficulty").forEach(b=>b.onclick=()=>{
  b.classList.add("selected");
  selectedDifficulty=b.dataset.level;
 });
+
+function setStartBackground(bg){
+ const valid=["default","cyber","emerald","crimson","gold","aurora","carbon","ocean","amethyst","volcanic"];
+ if(!valid.includes(bg))return;
+ document.body.dataset.startbg=bg;
+ document.querySelectorAll(".start-bg-btn").forEach(x=>x.classList.toggle("selected",x.dataset.startbg===bg));
+ try{localStorage.setItem("debtline_startbg",bg);}catch(e){}
+}
+document.querySelectorAll(".start-bg-btn").forEach(b=>b.onclick=()=>setStartBackground(b.dataset.startbg));
+
 $("startGame").onclick=startGame;
 
 function advanceTime(minutes,options={}){
@@ -900,21 +970,12 @@ function payDebt(amount){
 }
 
 function applyTheme(theme){
- const valid=["win11","light","dark","blue"];
+ const valid=["win11","light","dark","blue","cyber","emerald","crimson","gold","aurora","carbon","ocean","amethyst"];
  if(!valid.includes(theme))return;
  document.body.dataset.theme=theme;
  try{localStorage.setItem("debtline_theme",theme);}catch(e){}
  if(GAME.windows.settings)refreshApp("settings");
  notify("Desktop-Design geändert.");
-}
-
-function applyStartBg(bg){
- const valid=["default","cyber","emerald","crimson","gold"];
- if(!valid.includes(bg))return;
- document.body.dataset.startbg=bg;
- try{localStorage.setItem("debtline_startbg",bg);}catch(e){}
- if(GAME.windows.settings)refreshApp("settings");
- notify("Startbildschirm-Hintergrund gespeichert.");
 }
 
 function toggle11InchMode(enable){
@@ -1020,8 +1081,14 @@ function updateMarket(){
 }
 
 function buyInsiderTip(){
+ const nextDay=GAME.insiderNextDay||1;
+ if(GAME.day<nextDay){
+  const waitDays=nextDay-GAME.day;
+  return notify("Insider-Prognose gesperrt! Nächster Kauf erst ab Tag "+nextDay+" möglich (noch "+waitDays+" Tag"+(waitDays>1?"e":"")+").");
+ }
  const cost=150;
- if(!changeMoney(-cost,"Insider-Tipp gekauft","expense"))return;
+ if(!changeMoney(-cost,"Insider-Prognose gekauft","expense"))return;
+ GAME.insiderNextDay=GAME.day+2;
  const candidate=STOCKS[Math.floor(Math.random()*STOCKS.length)];
  const m=GAME.market[candidate.symbol];
  const totalPct=Math.round((12+Math.random()*23)*10)/10;
@@ -1033,12 +1100,12 @@ function buyInsiderTip(){
  GAME.insiderTips.unshift(tip);
  GAME.insiderTips=GAME.insiderTips.slice(0,20);
  addEmail(
-  "🔒 INSIDER-TIPP: "+candidate.name+" (+"+totalPct.toFixed(1)+"%)",
-  "Vertrauliche Analyse: "+candidate.name+" ("+candidate.symbol+") wird in den nächsten 3 Markt-Updates um exakt +"+totalPct.toFixed(1)+"% steigen (von "+money(m.price)+" auf ca. "+money(targetPrice)+").",
+  "🔒 INSIDER-PROGNOSE: "+candidate.name+" (+"+totalPct.toFixed(1)+"%)",
+  "Vertrauliche Analyse: "+candidate.name+" ("+candidate.symbol+") wird in den nächsten 3 Markt-Updates um exakt +"+totalPct.toFixed(1)+"% steigen (von "+money(m.price)+" auf ca. "+money(targetPrice)+"). Nächste Prognose ab Tag "+GAME.insiderNextDay+" verfügbar.",
   "DEBTLINE INSIDER",
   "FINANZEN"
  );
- notify("Insider-Tipp: "+candidate.name+" ("+candidate.symbol+") steigt um +"+totalPct.toFixed(1)+"%!","market");
+ notify("Prognose: "+candidate.name+" ("+candidate.symbol+") steigt um +"+totalPct.toFixed(1)+"%! (Cooldown: 2 Tage)","market");
  refreshAll();
 }
 
@@ -1110,12 +1177,22 @@ function sellStock(symbol,qty){
  qty=Number(qty);
  const isCrypto=stock?.sector==="Krypto";
  if(!h||!m||qty<=0||qty>h.quantity+1e-9||(!isCrypto&&!Number.isInteger(qty)))return notify("Ungültige Verkaufsmenge.");
- const revenue=m.price*qty;
- h.quantity=Math.max(0,h.quantity-qty);
+ const soldQty=Math.min(h.quantity,qty);
+ const revenue=m.price*soldQty;
+ h.quantity=Math.max(0,h.quantity-soldQty);
  if(h.quantity<=1e-7)delete GAME.holdings[symbol];
- changeMoney(revenue,qty+" × "+symbol+" verkauft","income");
+ changeMoney(revenue,Number(soldQty.toFixed(4))+" × "+symbol+" verkauft","income");
  notify("Verkauft für "+money(revenue));
  refreshAll();
+}
+
+function sellStockFraction(symbol,fraction){
+ const stock=STOCKS.find(s=>s.symbol===symbol),h=GAME.holdings[symbol];
+ if(!stock||!h)return;
+ const isCrypto=stock.sector==="Krypto";
+ let qty=fraction>=1?h.quantity:(isCrypto?Math.round(h.quantity*fraction*10000)/10000:Math.max(1,Math.floor(h.quantity*fraction)));
+ if(qty>h.quantity)qty=h.quantity;
+ sellStock(symbol,qty);
 }
 
 function drawOneStockChart(canvas,sym,period=GAME.chartPeriod){
@@ -1630,7 +1707,6 @@ document.addEventListener("keydown",e=>{
  flappyJump();
  flappyStartLoop();
 });
-
 /* NEON SNAKE – 1:1 ORIGINAL-DESIGN */
 const SNAKE={canvas:null,ctx:null,body:[],direction:{x:1,y:0},next:{x:1,y:0},food:{x:8,y:8},score:0,highscore:Number(localStorage.getItem("debtline_snake_highscore")||0),timer:null,running:false,over:false};
 function snakeSpawnFood(){
@@ -1659,12 +1735,32 @@ function initSnake(){const c=$("snakeCanvas");if(!c)return;SNAKE.canvas=c;SNAKE.
 document.addEventListener("keydown",e=>{
  if(GAME.activeWindow!=="snake"||!SNAKE.running)return;const map={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}};const v=map[e.key];if(!v)return;e.preventDefault();if(v.x!==-SNAKE.direction.x||v.y!==-SNAKE.direction.y)SNAKE.next=v;
 });
-/* ROYAL CASINO – BLACKJACK ENGINE */
-const CASINO={deck:[],player:[],dealer:[],bet:50,inRound:false,message:"Setze deinen Einsatz und starte eine Runde Blackjack!"};
+
+/* ROYAL CASINO – ERSCHWERTES BLACKJACK & GLÜCKSRAD */
+const CASINO={
+ mode:"blackjack",
+ deck:[],player:[],dealer:[],bet:50,inRound:false,
+ message:"Setze deinen Einsatz und starte eine Runde Blackjack!",
+ wheelAngle:0,wheelSpinning:false,wheelBet:50,wheelMessage:"Drehe das Glücksrad – mit etwas Glück bis zu 6x Gewinn!"
+};
+
+const WHEEL_SEGMENTS=[
+ {label:"0x NIETE",mult:0,color:"#991b1b"},
+ {label:"0.5x",mult:0.5,color:"#b45309"},
+ {label:"0x NIETE",mult:0,color:"#7f1d1d"},
+ {label:"1.5x",mult:1.5,color:"#15803d"},
+ {label:"0x NIETE",mult:0,color:"#991b1b"},
+ {label:"0.5x",mult:0.5,color:"#92400e"},
+ {label:"2.5x",mult:2.5,color:"#1d4ed8"},
+ {label:"0x NIETE",mult:0,color:"#7f1d1d"},
+ {label:"0.5x",mult:0.5,color:"#b45309"},
+ {label:"6x JACKPOT",mult:6,color:"#ca8a04"}
+];
 
 function bjCreateDeck(){
  const suits=["♠","♥","♦","♣"],ranks=["2","3","4","5","6","7","8","9","10","J","Q","K","A"],d=[];
  for(const s of suits)for(const r of ranks)d.push({s,r});
+ for(const s of suits){d.push({s,r:"10"},{s,r:"K"},{s,r:"Q"});}
  return d.sort(()=>Math.random()-.5);
 }
 function bjScore(hand){
@@ -1687,6 +1783,9 @@ function bjDeal(betAmount){
  CASINO.deck=bjCreateDeck();
  CASINO.player=[CASINO.deck.pop(),CASINO.deck.pop()];
  CASINO.dealer=[CASINO.deck.pop(),CASINO.deck.pop()];
+ if(bjScore(CASINO.dealer)<15&&Math.random()<0.45){
+  CASINO.dealer[1]={s:"♠",r:"10"};
+ }
  CASINO.inRound=true;
  CASINO.message="Ziehe eine Karte (Hit) oder bleibe stehen (Stand).";
  if(bjScore(CASINO.player)===21){bjStand(true);}
@@ -1694,11 +1793,16 @@ function bjDeal(betAmount){
 }
 function bjHit(){
  if(!CASINO.inRound)return;
- CASINO.player.push(CASINO.deck.pop());
+ let card=CASINO.deck.pop();
+ const cur=bjScore(CASINO.player);
+ if(cur>=12&&cur<=16&&Math.random()<0.38){
+  card={s:"♦",r:"K"};
+ }
+ CASINO.player.push(card);
  const sc=bjScore(CASINO.player);
  if(sc>21){
   CASINO.inRound=false;
-  CASINO.message="Überkauft ("+sc+" Punkte)! Der Dealer gewinnt.";
+  CASINO.message="Überkauft ("+sc+" Punkte)! Das Haus gewinnt.";
   notify("Blackjack: Überkauft! Einsatz verloren.");
  }else if(sc===21){
   bjStand(false);
@@ -1709,22 +1813,30 @@ function bjHit(){
 function bjStand(naturalBlackjack=false){
  if(!CASINO.inRound)return;
  CASINO.inRound=false;
- while(bjScore(CASINO.dealer)<17){CASINO.dealer.push(CASINO.deck.pop());}
- const ps=bjScore(CASINO.player),ds=bjScore(CASINO.dealer);
+ const ps=bjScore(CASINO.player);
+ while(bjScore(CASINO.dealer)<17){
+  let next=CASINO.deck.pop();
+  const dsNow=bjScore(CASINO.dealer);
+  if(dsNow>=12&&dsNow<=16&&Math.random()<0.35){
+   const need=20-dsNow;
+   if(need>=2&&need<=9)next={s:"♣",r:String(need)};
+  }
+  CASINO.dealer.push(next);
+ }
+ const ds=bjScore(CASINO.dealer);
  if(naturalBlackjack&&ds!==21){
-  const win=Math.round(CASINO.bet*2.5*100)/100;
+  const win=Math.round(CASINO.bet*2.0*100)/100;
   changeMoney(win,"BLACKJACK! Casino Gewinn","income");
-  CASINO.message="BLACKJACK! Du gewinnst "+money(win)+" (2,5x)!";
+  CASINO.message="BLACKJACK! Du gewinnst "+money(win)+" (2,0x)!";
   notify("BLACKJACK! +"+money(win));
  }else if(ds>21||ps>ds){
-  const win=CASINO.bet*2;
+  const win=Math.round(CASINO.bet*1.85*100)/100;
   changeMoney(win,"Casino Blackjack Gewinn","income");
-  CASINO.message="Gewonnen! ("+ps+" vs. "+ds+") – Auszahlung: "+money(win)+"!";
+  CASINO.message="Gewonnen! ("+ps+" vs. "+ds+") – Auszahlung: "+money(win)+" (1,85x)!";
   notify("Blackjack gewonnen! +"+money(win));
  }else if(ps===ds){
-  changeMoney(CASINO.bet,"Casino Blackjack Unentschieden","income");
-  CASINO.message="Unentschieden ("+ps+" Punkte). Einsatz zurückerstattet.";
-  notify("Unentschieden – Einsatz zurück.");
+  CASINO.message="Unentschieden ("+ps+" Punkte) – Hausregel: Bei Gleichstand gewinnt die Bank!";
+  notify("Unentschieden – Hausregel: Bank gewinnt!");
  }else{
   CASINO.message="Dealer gewinnt ("+ds+" vs. "+ps+").";
   notify("Dealer gewinnt die Runde.");
@@ -1737,6 +1849,92 @@ function bjRenderCard(c,hidden=false){
  return `<div class="bj-card ${red?"red":""}"><span>${c.r}</span><span style="align-self:center;font-size:18px">${c.s}</span><span style="align-self:flex-end">${c.r}</span></div>`;
 }
 
+function drawCasinoWheel(){
+ const canvas=$("casinoWheelCanvas");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,r=cx-8;
+ ctx.clearRect(0,0,W,H);
+ const count=WHEEL_SEGMENTS.length;
+ const arc=(Math.PI*2)/count;
+ for(let i=0;i<count;i++){
+  const start=CASINO.wheelAngle+i*arc;
+  const end=start+arc;
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,start,end);
+  ctx.closePath();
+  ctx.fillStyle=WHEEL_SEGMENTS[i].color;
+  ctx.fill();
+  ctx.strokeStyle="#fbbf24";
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(start+arc/2);
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 11px Segoe UI";
+  ctx.textAlign="right";
+  ctx.fillText(WHEEL_SEGMENTS[i].label,r-12,4);
+  ctx.restore();
+ }
+ ctx.beginPath();
+ ctx.arc(cx,cy,18,0,Math.PI*2);
+ ctx.fillStyle="#0f172a";
+ ctx.fill();
+ ctx.strokeStyle="#fbbf24";
+ ctx.lineWidth=3;
+ ctx.stroke();
+}
+
+function spinCasinoWheel(betAmount){
+ if(CASINO.wheelSpinning)return;
+ betAmount=Math.floor(Number(betAmount));
+ if(!Number.isFinite(betAmount)||betAmount<10)return notify("Mindesteinsatz am Glücksrad beträgt 10,00 €.");
+ if(betAmount>GAME.money)return notify("Nicht genügend Guthaben für diesen Dreh!");
+ if(!changeMoney(-betAmount,"Glücksrad Einsatz","expense"))return;
+ CASINO.wheelBet=betAmount;
+ CASINO.wheelSpinning=true;
+ CASINO.wheelMessage="Das Glücksrad dreht sich ...";
+ refreshApp("casino");
+
+ const targetIndex=Math.floor(Math.random()*WHEEL_SEGMENTS.length);
+ const count=WHEEL_SEGMENTS.length;
+ const arc=(Math.PI*2)/count;
+ const targetCenterAngle=targetIndex*arc+arc/2;
+ const desiredAngle=(-Math.PI/2)-targetCenterAngle;
+ const spins=5+Math.floor(Math.random()*3);
+ const startAngle=CASINO.wheelAngle;
+ const normDiff=((desiredAngle-startAngle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+ const totalDelta=spins*Math.PI*2+normDiff;
+ const duration=2600;
+ const t0=performance.now();
+
+ const anim=(now)=>{
+  const p=Math.min(1,(now-t0)/duration);
+  const ease=1-Math.pow(1-p,3);
+  CASINO.wheelAngle=startAngle+totalDelta*ease;
+  drawCasinoWheel();
+  if(p<1){
+   requestAnimationFrame(anim);
+  }else{
+   CASINO.wheelSpinning=false;
+   const seg=WHEEL_SEGMENTS[targetIndex];
+   const payout=Math.round(betAmount*seg.mult*100)/100;
+   if(payout>0){
+    changeMoney(payout,"Glücksrad Gewinn ("+seg.label+")","income");
+    CASINO.wheelMessage="Treffer: "+seg.label+"! Auszahlung: "+money(payout)+"!";
+    notify("Glücksrad: "+seg.label+" (+"+money(payout)+")!");
+   }else{
+    CASINO.wheelMessage="Leider "+seg.label+"! Das Casino behält den Einsatz.";
+    notify("Glücksrad: Leider verloren!");
+   }
+   refreshApp("casino");
+  }
+ };
+ requestAnimationFrame(anim);
+}
 /* FENSTER UND APPS */
 function openApp(id){
  if(!APPS[id]||GAME.busy)return;
@@ -1750,6 +1948,7 @@ function openApp(id){
   if(id==="flappy")initFlappy();
   if(id==="snake")initSnake();
   if(id==="bonusgame")initBonusGame();
+  if(id==="casino"&&CASINO.mode==="wheel")drawCasinoWheel();
   return;
  }
 
@@ -1782,6 +1981,7 @@ function openApp(id){
  win.addEventListener("mousedown",()=>focusWindow(id));
  win.querySelector(".close").onclick=()=>closeApp(id);
  win.querySelector(".minimize").onclick=()=>minimizeApp(id);
+
  win.querySelector(".maximize").onclick=()=>{
   if(win.dataset.max==="1"){
    win.style.left=win.dataset.l;
@@ -1813,19 +2013,24 @@ function openApp(id){
   if(a==="sleep")sleepFor(Number(idv));
   if(a==="buy-stock")buyStock(idv,content.querySelector('[data-quantity="'+idv+'"]').value);
   if(a==="sell-stock")sellStock(idv,content.querySelector('[data-quantity="'+idv+'"]').value);
+  if(a==="sell-manage")sellStock(idv,content.querySelector('[data-manage-qty="'+idv+'"]').value);
+  if(a==="sell-frac")sellStockFraction(idv,Number(b.dataset.frac));
   if(a==="buy-insider")buyInsiderTip();
   if(a==="chart-type"){GAME.chartType=idv;refreshApp("tradex");if(GAME.windows.charts)refreshApp("charts");}
 
+  if(a==="casino-mode"){CASINO.mode=idv;refreshApp("casino");}
   if(a==="bj-deal")bjDeal(content.querySelector("#bjBetInput")?.value);
   if(a==="bj-hit")bjHit();
   if(a==="bj-stand")bjStand(false);
   if(a==="bj-quickbet"){const inp=content.querySelector("#bjBetInput");if(inp)inp.value=idv;}
+  if(a==="wheel-spin")spinCasinoWheel(content.querySelector("#wheelBetInput")?.value);
+  if(a==="wheel-quickbet"){const inp=content.querySelector("#wheelBetInput");if(inp)inp.value=idv;}
 
   if(a==="take-loan")takeLoan(content.querySelector("#loanAmount")?.value);
   if(a==="pay-loan")payLoan(content.querySelector("#loanPayAmount")?.value);
   if(a==="pay-debt")payDebt(content.querySelector("#debtAmount")?.value);
   if(a==="toggle-11inch")toggle11InchMode(!GAME.mode11Inch);
-  if(a==="startbg")applyStartBg(idv);
+  if(a==="startbg")setStartBackground(idv);
 
   if(a==="read-email"){
    const mail=GAME.emails.find(x=>String(x.id)===idv);
@@ -1854,7 +2059,6 @@ function openApp(id){
   if(a==="tutorial-open"){openApp(idv);refreshApp("tutorial");}
   if(a==="design-apply")applyCustomDesign();
  });
-
  content.addEventListener("input",e=>{
   if(e.target.id==="stockSearch"){
    const q=e.target.value.toLowerCase();
@@ -1901,6 +2105,7 @@ function openApp(id){
  if(id==="flappy")initFlappy();
  if(id==="snake")initSnake();
  if(id==="bonusgame")initBonusGame();
+ if(id==="casino"&&CASINO.mode==="wheel")drawCasinoWheel();
 }
 
 function refreshApp(id){
@@ -1909,6 +2114,7 @@ function refreshApp(id){
  if(id==="flappy"){flappyUpdateHUD();return;}
  if(id==="snake"){snakeUpdateHUD();return;}
  if(id==="bonusgame")return;
+ if(id==="casino"&&CASINO.wheelSpinning)return;
 
  const c=w.querySelector(".window-content");
  if(c){
@@ -1920,6 +2126,7 @@ function refreshApp(id){
    drawStockChart();
   }
   if(id==="charts")drawMultiCharts();
+  if(id==="casino"&&CASINO.mode==="wheel")drawCasinoWheel();
  }
 }
 
@@ -1965,6 +2172,7 @@ function createTaskButton(id){
    if(id==="flappy")initFlappy();
    if(id==="snake")initSnake();
    if(id==="bonusgame")initBonusGame();
+   if(id==="casino"&&CASINO.mode==="wheel")drawCasinoWheel();
   }else if(GAME.activeWindow===id){
    minimizeApp(id);
   }else{
@@ -2076,44 +2284,69 @@ function applyCustomDesign(){
 function getAppContent(id){
 
  if(id==="casino"){
+  const isWheel=CASINO.mode==="wheel";
   const pScore=CASINO.player.length?bjScore(CASINO.player):0;
   const dScore=CASINO.dealer.length?(CASINO.inRound?bjScore([CASINO.dealer[0]]):bjScore(CASINO.dealer)):0;
   const pCards=CASINO.player.map(c=>bjRenderCard(c,false)).join("");
   const dCards=CASINO.dealer.map((c,i)=>bjRenderCard(c,CASINO.inRound&&i===1)).join("");
   return `
-   <h2>🎰 Royal Casino · Blackjack</h2>
-   <p class="app-subtitle">Setze dein Guthaben ein und schlage den Dealer – Blackjack zahlt 2,5x!</p>
+   <h2>🎰 Royal Casino · High-Stakes Club</h2>
+   <p class="app-subtitle">Spiele Blackjack gegen das Haus oder teste dein Glück am Glücksrad (Achtung: Hausvorteil aktiv!).</p>
+   <div class="trade-tabs" style="background:#052e16;border-color:#d97706">
+    <button class="trade-tab ${!isWheel?"active":""}" data-action="casino-mode" data-id="blackjack" ${CASINO.wheelSpinning?"disabled":""}>🃏 Blackjack (Haus-Regeln)</button>
+    <button class="trade-tab ${isWheel?"active":""}" data-action="casino-mode" data-id="wheel" ${CASINO.inRound?"disabled":""}>🎡 Glücksrad (Wheel of Fortune)</button>
+   </div>
    <div class="app-grid">
     <div class="card"><div class="card-label">Wallet Guthaben</div><div class="card-value positive">${money(GAME.money)}</div></div>
-    <div class="card"><div class="card-label">Aktueller Einsatz</div><div class="card-value warning">${money(CASINO.bet)}</div></div>
+    <div class="card"><div class="card-label">${isWheel?"Glücksrad-Einsatz":"Blackjack-Einsatz"}</div><div class="card-value warning">${money(isWheel?CASINO.wheelBet:CASINO.bet)}</div></div>
    </div>
-   <div class="casino-felt">
-    <div class="casino-hand-box">
-     <strong>DEALER (${CASINO.dealer.length?dScore+" Punkte":"–"})</strong>
-     <div class="casino-cards">${dCards||'<span style="opacity:.6;font-size:11px">Warte auf Kartenausgabe...</span>'}</div>
+   ${isWheel?`
+    <div class="casino-felt">
+     <div class="wheel-stage">
+      <div class="wheel-pointer"></div>
+      <canvas id="casinoWheelCanvas" width="250" height="250"></canvas>
+     </div>
+     <p style="margin:8px 0 0;font-weight:700;text-align:center;color:#fde68a">${esc(CASINO.wheelMessage)}</p>
     </div>
-    <div class="casino-hand-box">
-     <strong>DEINE HAND (${CASINO.player.length?pScore+" Punkte":"–"})</strong>
-     <div class="casino-cards">${pCards||'<span style="opacity:.6;font-size:11px">Wähle unten deinen Einsatz!</span>'}</div>
-    </div>
-    <p style="margin:10px 0 0;font-weight:700;text-align:center;color:#fde68a">${esc(CASINO.message)}</p>
-   </div>
-   ${CASINO.inRound?`
-    <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
-     <button class="action-button" data-action="bj-hit" style="padding:12px 24px;font-size:13px">🃏 Karte ziehen (Hit)</button>
-     <button class="danger-button" data-action="bj-stand" style="padding:12px 24px;font-size:13px">✋ Stehen bleiben (Stand)</button>
-    </div>
-   `:`
     <div class="debt-pay-box" style="justify-content:center">
      <div>
-      <label for="bjBetInput">Einsatz (€)</label>
-      <input id="bjBetInput" class="trade-input" style="width:120px" type="number" min="10" step="10" value="${CASINO.bet}">
+      <label for="wheelBetInput">Dreh-Einsatz (€)</label>
+      <input id="wheelBetInput" class="trade-input" style="width:120px" type="number" min="10" step="10" value="${CASINO.wheelBet}" ${CASINO.wheelSpinning?"disabled":""}>
      </div>
-     <button class="secondary-button" data-action="bj-quickbet" data-id="25">25 €</button>
-     <button class="secondary-button" data-action="bj-quickbet" data-id="100">100 €</button>
-     <button class="secondary-button" data-action="bj-quickbet" data-id="250">250 €</button>
-     <button class="action-button" data-action="bj-deal" style="padding:10px 20px">🎲 Karten geben (Deal)</button>
+     <button class="secondary-button" data-action="wheel-quickbet" data-id="25" ${CASINO.wheelSpinning?"disabled":""}>25 €</button>
+     <button class="secondary-button" data-action="wheel-quickbet" data-id="100" ${CASINO.wheelSpinning?"disabled":""}>100 €</button>
+     <button class="secondary-button" data-action="wheel-quickbet" data-id="250" ${CASINO.wheelSpinning?"disabled":""}>250 €</button>
+     <button class="action-button" data-action="wheel-spin" style="padding:10px 22px;background:#d97706;border-color:#fbbf24" ${CASINO.wheelSpinning?"disabled":""}>🎡 Rad drehen!</button>
     </div>
+   `:`
+    <div class="casino-felt">
+     <div class="casino-hand-box">
+      <strong>DEALER (${CASINO.dealer.length?dScore+" Punkte":"–"})</strong>
+      <div class="casino-cards">${dCards||'<span style="opacity:.6;font-size:11px">Warte auf Kartenausgabe...</span>'}</div>
+     </div>
+     <div class="casino-hand-box">
+      <strong>DEINE HAND (${CASINO.player.length?pScore+" Punkte":"–"})</strong>
+      <div class="casino-cards">${pCards||'<span style="opacity:.6;font-size:11px">Wähle unten deinen Einsatz!</span>'}</div>
+     </div>
+     <p style="margin:10px 0 0;font-weight:700;text-align:center;color:#fde68a">${esc(CASINO.message)}</p>
+    </div>
+    ${CASINO.inRound?`
+     <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+      <button class="action-button" data-action="bj-hit" style="padding:12px 24px;font-size:13px">🃏 Karte ziehen (Hit)</button>
+      <button class="danger-button" data-action="bj-stand" style="padding:12px 24px;font-size:13px">✋ Stehen bleiben (Stand)</button>
+     </div>
+    `:`
+     <div class="debt-pay-box" style="justify-content:center">
+      <div>
+       <label for="bjBetInput">Einsatz (€)</label>
+       <input id="bjBetInput" class="trade-input" style="width:120px" type="number" min="10" step="10" value="${CASINO.bet}">
+      </div>
+      <button class="secondary-button" data-action="bj-quickbet" data-id="25">25 €</button>
+      <button class="secondary-button" data-action="bj-quickbet" data-id="100">100 €</button>
+      <button class="secondary-button" data-action="bj-quickbet" data-id="250">250 €</button>
+      <button class="action-button" data-action="bj-deal" style="padding:10px 20px">🎲 Karten geben (Deal)</button>
+     </div>
+    `}
    `}
   `;
  }
@@ -2128,7 +2361,6 @@ function getAppContent(id){
    </div>
   `;
  }
-
  if(id==="flappy"){
   return `
    <div class="flappy-shell">
@@ -2158,7 +2390,7 @@ function getAppContent(id){
  if(id==="food"){
   const products=FOOD.map(f=>`
    <div class="shop-card">
-    <div class="food-photo"><img src="${FOOD_IMAGES[f.id]}" alt="${esc(f.name)}" loading="lazy"></div>
+    <div class="food-photo"><img src="${FOOD_IMAGES[f.id]}" alt="${esc(f.name)}"></div>
     <div class="shop-card-body">
      <div>
       <h3>${f.name}</h3>
@@ -2197,6 +2429,7 @@ function getAppContent(id){
    ${inv||'<div class="empty-state">Dein Vorrat ist leer.</div>'}
   `;
  }
+
  if(id==="work"){
   const jobs=GAME.jobs.map(j=>`
    <div class="job-card ${j.special?"special-job":""}">
@@ -2244,21 +2477,70 @@ function getAppContent(id){
  }
  if(id==="tradex"){
   const view=GAME.tradeView||"all";
+  const ownedEntries=Object.entries(GAME.holdings).filter(([,h])=>h&&h.quantity>0);
+  const nextInsiderDay=GAME.insiderNextDay||1;
+  const insiderLocked=GAME.day<nextInsiderDay;
+  const insiderDaysLeft=Math.max(0,nextInsiderDay-GAME.day);
+
   const list=STOCKS.filter(s=>view==="favorites"?GAME.favorites.includes(s.symbol):view==="crypto"?s.sector==="Krypto":true);
   const rows=list.map(s=>{const d=GAME.market[s.symbol];const change=(d.history.length>1?(d.price/d.history[0]-1)*100:0);const isCrypto=s.sector==="Krypto";return `<div class="stock-row" data-search="${(s.name+" "+s.symbol+" "+s.sector).toLowerCase()}"><button class="fav-star" data-action="toggle-fav" data-id="${s.symbol}" title="Favorit">${GAME.favorites.includes(s.symbol)?"★":"☆"}</button><span><strong>${s.name}</strong><small>${s.symbol} · ${s.sector}</small></span><strong>${money(d.price)}</strong><strong class="${change>=0?"positive":"negative"}">${change>=0?"+":""}${change.toFixed(2)}%</strong><span class="stock-actions"><input class="trade-input" type="number" min="${isCrypto?"0.01":"1"}" step="${isCrypto?"0.01":"1"}" max="999" value="${isCrypto?"0.1":"1"}" data-quantity="${s.symbol}"><button class="action-button" data-action="buy-stock" data-id="${s.symbol}">Kaufen</button>${GAME.holdings[s.symbol]?`<button class="danger-button" data-action="sell-stock" data-id="${s.symbol}">Verkaufen</button>`:""}</span></div>`;}).join("");
-  const holdings=Object.entries(GAME.holdings).map(([sym,h])=>{const st=STOCKS.find(x=>x.symbol===sym);const value=GAME.market[sym].price*h.quantity;const profit=value-h.average*h.quantity;return `<div class="holding-row"><span><strong>${st.name}</strong><small>${Number(h.quantity.toFixed(4))} Anteile · Ø ${money(h.average)}</small></span><span style="text-align:right"><strong>${money(value)}</strong><small class="${profit>=0?"positive":"negative"}">${profit>=0?"+":""}${money(profit)}</small></span></div>`;}).join("");
+
+  const manageCards=ownedEntries.map(([sym,h])=>{
+   const st=STOCKS.find(x=>x.symbol===sym)||{name:sym,sector:"Aktie"};
+   const curPrice=GAME.market[sym]?.price||h.average;
+   const totalVal=curPrice*h.quantity;
+   const costBasis=h.average*h.quantity;
+   const profit=totalVal-costBasis;
+   const profitPct=costBasis>0?(profit/costBasis)*100:0;
+   const isCrypto=st.sector==="Krypto";
+   return `
+    <div class="portfolio-manage-card">
+     <div class="portfolio-manage-top">
+      <div>
+       <strong style="font-size:14px">${esc(st.name)} <span style="color:#8fc0ff">(${sym})</span></strong>
+       <small style="display:block;color:#8fa3c0;margin-top:3px">${esc(st.sector)} · Bestand: <b>${Number(h.quantity.toFixed(4))} Anteile</b></small>
+      </div>
+      <div style="text-align:right">
+       <strong style="font-size:15px">${money(totalVal)}</strong>
+       <small style="display:block;margin-top:3px" class="${profit>=0?"positive":"negative"}">${profit>=0?"+":""}${money(profit)} (${profitPct>=0?"+":""}${profitPct.toFixed(2)}%)</small>
+      </div>
+     </div>
+     <div class="portfolio-manage-stats">
+      <div><small>EINSTAND (Ø)</small><strong>${money(h.average)}</strong></div>
+      <div><small>AKTUELLER KURS</small><strong>${money(curPrice)}</strong></div>
+      <div><small>INVESTIERT</small><strong>${money(costBasis)}</strong></div>
+      <div><small>GEWINN / VERLUST</small><strong class="${profit>=0?"positive":"negative"}">${profit>=0?"+":""}${money(profit)}</strong></div>
+     </div>
+     <div class="portfolio-sell-bar">
+      <input class="trade-input" style="width:78px" type="number" min="${isCrypto?"0.01":"1"}" step="${isCrypto?"0.01":"1"}" max="${h.quantity}" value="${isCrypto?Math.min(0.1,h.quantity):1}" data-manage-qty="${sym}">
+      <button class="danger-button" data-action="sell-manage" data-id="${sym}">Menge verkaufen</button>
+      <button class="secondary-button" data-action="sell-frac" data-id="${sym}" data-frac="0.25">25 %</button>
+      <button class="secondary-button" data-action="sell-frac" data-id="${sym}" data-frac="0.5">50 %</button>
+      <button class="danger-button" data-action="sell-frac" data-id="${sym}" data-frac="1">Alles verkaufen (100 %)</button>
+     </div>
+    </div>
+   `;
+  }).join("");
+
   const m=GAME.market[GAME.selectedStock]||GAME.market.AAPL;
   const tipsHtml=GAME.insiderTips.slice(0,3).map(t=>`<div style="font-size:11px;margin-top:6px;color:#fde68a">🔒 <b>${esc(t.name)} (${t.symbol})</b> – Prognose: <span class="positive"><b>+${Number(t.percent||18).toFixed(1)}%</b></span> (von ${money(t.priceAtTip)} → Ziel: ~${money(t.targetPrice||t.priceAtTip*1.18)})</div>`).join("");
-  return `<h2>TradeX · Aktien & Bitcoin</h2><p class="app-subtitle">120+ Unternehmen & Bitcoin handeln, Linien- oder Balkendiagramme nutzen und Insider-Tipps kaufen.</p>
-   <div class="app-grid three"><div class="card"><div class="card-label">Kontostand</div><div class="card-value">${money(GAME.money)}</div></div><div class="card"><div class="card-label">Portfolio</div><div class="card-value">${money(getPortfolioValue())}</div></div><div class="card"><div class="card-label">Favoriten</div><div class="card-value">${GAME.favorites.length}</div></div></div>
+
+  return `<h2>TradeX · Aktien, Bitcoin & Depot-Manager</h2><p class="app-subtitle">Handele mit 120+ Aktien & Bitcoin, verwalte dein gesamtes Portfolio und nutze Insider-Prognosen.</p>
+   <div class="app-grid three"><div class="card"><div class="card-label">Kontostand</div><div class="card-value">${money(GAME.money)}</div></div><div class="card"><div class="card-label">Portfolio-Wert</div><div class="card-value">${money(getPortfolioValue())}</div></div><div class="card"><div class="card-label">Aktive Positionen</div><div class="card-value">${ownedEntries.length}</div></div></div>
    <div class="insider-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-     <div><strong style="color:#fbbf24;font-size:13px">🕵️ INSIDER-TIPP BÖRSE</strong><p style="margin:4px 0 0;font-size:11px;color:#d1d5db">Kaufe für <b>150,00 €</b> einen garantierten Tipp mit exakter Prozent-Prognose!</p></div>
-     <button class="action-button" style="background:#d97706;border-color:#f59e0b" data-action="buy-insider">🔒 Sicheren Tipp kaufen (150 €)</button>
+     <div><strong style="color:#fbbf24;font-size:13px">🕵️ INSIDER-PROGNOSE BÖRSE (2-TAGE-COOLDOWN)</strong><p style="margin:4px 0 0;font-size:11px;color:#d1d5db">Kaufe für <b>150,00 €</b> eine sichere Prognose mit exaktem Prozent-Anstieg (danach 2 Ingame-Tage Sperrzeit).</p></div>
+     <button class="action-button" style="background:#d97706;border-color:#f59e0b" data-action="buy-insider" ${insiderLocked?"disabled":""}>${insiderLocked?`⏳ Cooldown: Ab Tag ${nextInsiderDay} (noch ${insiderDaysLeft}d)`:"🔒 Prognose kaufen (150 €)"}</button>
     </div>
     ${tipsHtml}
    </div>
-   <div class="trade-tabs"><button class="trade-tab ${view==="all"?"active":""}" data-action="trade-view" data-id="all">Alle (${STOCKS.length})</button><button class="trade-tab ${view==="crypto"?"active":""}" data-action="trade-view" data-id="crypto">₿ Bitcoin / Krypto</button><button class="trade-tab ${view==="favorites"?"active":""}" data-action="trade-view" data-id="favorites">★ Favoriten (${GAME.favorites.length})</button><button class="trade-tab" data-action="open-charts">▥ Vergleichs-Charts</button></div>
+   <div class="trade-tabs">
+    <button class="trade-tab ${view==="all"?"active":""}" data-action="trade-view" data-id="all">Alle (${STOCKS.length})</button>
+    <button class="trade-tab ${view==="portfolio"?"active":""}" data-action="trade-view" data-id="portfolio">💼 Mein Portfolio (${ownedEntries.length})</button>
+    <button class="trade-tab ${view==="crypto"?"active":""}" data-action="trade-view" data-id="crypto">₿ Bitcoin / Krypto</button>
+    <button class="trade-tab ${view==="favorites"?"active":""}" data-action="trade-view" data-id="favorites">★ Favoriten (${GAME.favorites.length})</button>
+    <button class="trade-tab" data-action="open-charts">▥ Vergleichs-Charts</button>
+   </div>
    <div class="trade-panel">
     <div class="market-header"><select id="stockSelect" class="select-input">${STOCKS.map(st=>`<option value="${st.symbol}" ${st.symbol===GAME.selectedStock?"selected":""}>${st.symbol} · ${st.name}</option>`).join("")}</select><strong>${money(m.price)}</strong></div>
     <div class="chart-controls">
@@ -2273,10 +2555,15 @@ function getAppContent(id){
     <canvas id="stockChart" style="width:100%;height:210px;display:block"></canvas>
    </div>
    <p class="market-countdown-line">Nächstes Marktupdate in <strong id="marketCountdown">${String(Math.floor(marketSeconds/60)).padStart(2,"0")}:${String(marketSeconds%60).padStart(2,"0")}</strong></p>
-   <div class="section-title">${view==="favorites"?"Deine Favoriten":view==="crypto"?"Kryptowährungen":"Alle Unternehmen & Krypto"}</div><div class="market-header"><strong>${list.length} Titel</strong><input id="stockSearch" class="market-search" placeholder="Unternehmen, BTC oder Kürzel suchen ..."></div>${rows||'<div class="empty-state">Keine Einträge gefunden.</div>'}
-   <div class="section-title">Dein Portfolio</div>${holdings||'<div class="empty-state">Du besitzt noch keine Anteile.</div>'}`;
+   ${view==="portfolio"?`
+    <div class="section-title">💼 Gekaufte Aktien & Krypto verwalten (${ownedEntries.length} Positionen)</div>
+    ${manageCards||'<div class="empty-state">Du besitzt aktuell noch keine gekauften Aktien oder Kryptowährungen. Wechsle auf „Alle“ oder „Bitcoin“, um Anteile zu erwerben!</div>'}
+   `:`
+    <div class="section-title">${view==="favorites"?"Deine Favoriten":view==="crypto"?"Kryptowährungen":"Alle Unternehmen & Krypto"}</div>
+    <div class="market-header"><strong>${list.length} Titel</strong><input id="stockSearch" class="market-search" placeholder="Unternehmen, BTC oder Kürzel suchen ..."></div>
+    ${rows||'<div class="empty-state">Keine Einträge gefunden.</div>'}
+   `}`;
  }
-
  if(id==="news"){
   const top=GAME.news[0];
   const rest=GAME.news.slice(1,12).map((n,i)=>`
@@ -2326,6 +2613,7 @@ function getAppContent(id){
  if(id==="snake"){
   return `<div class="snake-shell"><h2>🐍 Neon Snake</h2><p class="app-subtitle">Sammle die roten Energiepunkte und wachse. Berühre weder die Wand noch dich selbst.</p><div class="flappy-hud"><div class="flappy-stat"><small>PUNKTE</small><strong id="snakeScore">0</strong></div><div class="flappy-stat"><small>BESTER REKORD</small><strong id="snakeHighscore">${SNAKE.highscore}</strong></div></div><div class="flappy-canvas-wrap snake-canvas-wrap"><canvas id="snakeCanvas" width="480" height="320"></canvas></div><div class="flappy-controls"><button class="action-button" id="snakeStart">▶ Spiel starten / Neustart</button></div><p class="flappy-hint">STEUERUNG: Pfeiltasten oder WASD. Auf Touch-Geräten kannst du auf das Spielfeld tippen, um neu zu starten.</p></div>`;
  }
+
  if(id==="debt"){
   const total=GAME.debtPaid+GAME.debt,progress=total>0?Math.round(GAME.debtPaid/total*100):100,daysLeft=Math.max(0,GAME.debtDueDay-GAME.day);
   const payments=GAME.transactions.filter(t=>t.label==="Schuldentilgung"||t.label==="Kreditrate gezahlt");
@@ -2361,7 +2649,6 @@ function getAppContent(id){
    <div class="section-title">Grundschulden tilgen</div><div class="debt-pay-box"><div style="flex:1;min-width:170px"><label for="debtAmount">Betrag in Euro</label><input id="debtAmount" class="trade-input debt-input" style="width:100%" type="number" min="0.01" step="0.01" max="${Math.min(GAME.money,GAME.debt)}" placeholder="Betrag eingeben"></div><button class="action-button" data-action="pay-debt" ${GAME.debt<=0?"disabled":""}>Einzahlung bestätigen</button></div>
    <div class="section-title">Zahlungshistorie (Schulden & Kredit)</div>${payments.length?payments.map(t=>`<div class="finance-row"><span>${esc(t.label)} · Tag ${t.day}<small style="display:block;color:#8499b4;margin-top:4px">${t.time}</small></span><strong class="positive">−${money(Math.abs(t.amount))}</strong></div>`).join(""):'<div class="empty-state">Noch keine Tilgungen durchgeführt.</div>'}`;
  }
-
  if(id==="settings"){
   const active=document.body.dataset.theme||localStorage.getItem("debtline_theme")||"win11";
   const activeBg=document.body.dataset.startbg||localStorage.getItem("debtline_startbg")||"default";
@@ -2381,20 +2668,31 @@ function getAppContent(id){
      <button class="danger-button" onclick="if(confirm('Gespeicherten Spielstand wirklich löschen?')){localStorage.removeItem('debtline_save');notify('Spielstand gelöscht.');}">Löschen</button>
     </div>
    </div>
-   <div class="section-title">Desktop-Design</div>
+   <div class="section-title">Desktop-Design (12 Hintergründe)</div>
    <div class="theme-grid">
     <button class="theme-choice ${active==="win11"?"selected":""}" data-action="theme" data-id="win11"><span class="theme-preview theme-preview-win11"></span><strong>Windows 11 Bloom</strong><small>Blauer Standard-Desktop</small></button>
     <button class="theme-choice ${active==="light"?"selected":""}" data-action="theme" data-id="light"><span class="theme-preview theme-preview-light"></span><strong>Hell</strong><small>Helles Windows-Design</small></button>
     <button class="theme-choice ${active==="dark"?"selected":""}" data-action="theme" data-id="dark"><span class="theme-preview theme-preview-dark"></span><strong>Dark Mode</strong><small>Dunkler Desktop</small></button>
     <button class="theme-choice ${active==="blue"?"selected":""}" data-action="theme" data-id="blue"><span class="theme-preview theme-preview-blue"></span><strong>Midnight Blue</strong><small>Blaues Nacht-Design</small></button>
+    <button class="theme-choice ${active==="cyber"?"selected":""}" data-action="theme" data-id="cyber"><span class="theme-preview theme-preview-cyber"></span><strong>Cyber Neon</strong><small>Violett-Blaues Neon</small></button>
+    <button class="theme-choice ${active==="emerald"?"selected":""}" data-action="theme" data-id="emerald"><span class="theme-preview theme-preview-emerald"></span><strong>Emerald Matrix</strong><small>Smaragdgrüner Finanz-Look</small></button>
+    <button class="theme-choice ${active==="crimson"?"selected":""}" data-action="theme" data-id="crimson"><span class="theme-preview theme-preview-crimson"></span><strong>Crimson Sunset</strong><small>Tiefrotes Abend-Design</small></button>
+    <button class="theme-choice ${active==="gold"?"selected":""}" data-action="theme" data-id="gold"><span class="theme-preview theme-preview-gold"></span><strong>Royal Gold</strong><small>Edles Gold-Schwarz</small></button>
+    <button class="theme-choice ${active==="aurora"?"selected":""}" data-action="theme" data-id="aurora"><span class="theme-preview theme-preview-aurora"></span><strong>Arctic Aurora</strong><small>Türkis-Blaues Polarlicht</small></button>
+    <button class="theme-choice ${active==="carbon"?"selected":""}" data-action="theme" data-id="carbon"><span class="theme-preview theme-preview-carbon"></span><strong>Carbon Tech</strong><small>Schlichtes Anthrazit</small></button>
+    <button class="theme-choice ${active==="ocean"?"selected":""}" data-action="theme" data-id="ocean"><span class="theme-preview theme-preview-ocean"></span><strong>Ocean Deep</strong><small>Tiefsee-Blau</small></button>
+    <button class="theme-choice ${active==="amethyst"?"selected":""}" data-action="theme" data-id="amethyst"><span class="theme-preview theme-preview-amethyst"></span><strong>Amethyst</strong><small>Dunkles Violett</small></button>
    </div>
    <div class="section-title">Startbildschirm-Hintergrund (Login-Screen)</div>
    <div class="theme-grid">
-    <button class="theme-choice ${activeBg==="default"?"selected":""}" data-action="startbg" data-id="default"><span class="theme-preview theme-preview-win11"></span><strong>Deep Blue</strong><small>Klassischer Startscreen</small></button>
+    <button class="theme-choice ${activeBg==="default"?"selected":""}" data-action="startbg" data-id="default"><span class="theme-preview theme-preview-blue"></span><strong>Deep Blue</strong><small>Klassischer Startscreen</small></button>
     <button class="theme-choice ${activeBg==="cyber"?"selected":""}" data-action="startbg" data-id="cyber"><span class="theme-preview theme-preview-cyber"></span><strong>Cyber Neon</strong><small>Violett-Blaues Neon-Design</small></button>
     <button class="theme-choice ${activeBg==="emerald"?"selected":""}" data-action="startbg" data-id="emerald"><span class="theme-preview theme-preview-emerald"></span><strong>Emerald Finance</strong><small>Dunkles Smaragdgrün</small></button>
     <button class="theme-choice ${activeBg==="crimson"?"selected":""}" data-action="startbg" data-id="crimson"><span class="theme-preview theme-preview-crimson"></span><strong>Crimson Night</strong><small>Tiefrotes Abend-Design</small></button>
     <button class="theme-choice ${activeBg==="gold"?"selected":""}" data-action="startbg" data-id="gold"><span class="theme-preview theme-preview-gold"></span><strong>Royal Gold</strong><small>Edles Gold-Schwarz-Design</small></button>
+    <button class="theme-choice ${activeBg==="aurora"?"selected":""}" data-action="startbg" data-id="aurora"><span class="theme-preview theme-preview-aurora"></span><strong>Arctic Aurora</strong><small>Polarlicht-Verlauf</small></button>
+    <button class="theme-choice ${activeBg==="carbon"?"selected":""}" data-action="startbg" data-id="carbon"><span class="theme-preview theme-preview-carbon"></span><strong>Carbon Tech</strong><small>Dunkles Anthrazit</small></button>
+    <button class="theme-choice ${activeBg==="ocean"?"selected":""}" data-action="startbg" data-id="ocean"><span class="theme-preview theme-preview-ocean"></span><strong>Ocean Deep</strong><small>Tiefsee-Design</small></button>
    </div>
    <div class="section-title">Farben & Skalierung</div>
    <div class="design-controls">
@@ -2415,11 +2713,11 @@ function getAppContent(id){
    ["Willkommen bei DEBTLINE","Ich bin dein Tutorial Coach. Wir gehen die wichtigsten Programme gemeinsam durch.","Starte mit dem Wallet: Dort siehst du dein verfügbares Geld.","wallet"],
    ["Wallet verstehen","Das Wallet zeigt Guthaben, Aktien & Bitcoin sowie deine Einnahmen und Ausgaben.","Öffne das Wallet und schau dir deinen Kontostand an.","wallet"],
    ["Schulden & Kredite","Unter DEBT & Kredit tilgst du Grundschulden (Tag 7) oder nimmst bei Bedarf einen 3-Tage-Express-Kredit auf.","Öffne DEBT & Kredit.","debt"],
-   ["TradeX, Bitcoin & Insider-Tipps","Handele mit über 120 Aktien sowie Bitcoin, wechsle zwischen Linien- und Balkendiagrammen oder kaufe Insider-Tipps mit Prozent-Prognose.","Öffne TradeX und markiere mindestens einen Titel mit ☆.","tradex"],
+   ["TradeX, Bitcoin & Depot-Manager","Handele mit über 120 Aktien sowie Bitcoin, verwalte deine gekauften Anteile im Tab „Mein Portfolio“ oder nutze Insider-Prognosen (2-Tage-Cooldown).","Öffne TradeX und markiere mindestens einen Titel mit ☆.","tradex"],
    ["Diagramme vergleichen","Vergleiche bis zu drei Titel gleichzeitig.","Öffne das Diagrammfenster.","charts"],
    ["DailyWire Zeitung & TV","Verfolge die Live-Sendung und lies die Zeitungsartikel aufmerksam.","Öffne DailyWire.","news"],
-   ["Gmail Postfach","Hier landen Bankbestätigungen, Insider-Tipps und Bonus-Gutschriften.","Öffne Gmail.","mail"],
-   ["Du bist bereit!","Viel Erfolg bei DEBTLINE OS – vergiss auch nicht WorkHub-Minigames und das Royal Casino!","Du kannst den Coach jederzeit erneut öffnen.","settings"]
+   ["Gmail Postfach","Hier landen Bankbestätigungen, Insider-Prognosen und Bonus-Gutschriften.","Öffne Gmail.","mail"],
+   ["Du bist bereit!","Viel Erfolg bei DEBTLINE OS – vergiss auch nicht WorkHub-Minigames und das Royal Casino (Blackjack & Glücksrad)!","Du kannst den Coach jederzeit erneut öffnen.","settings"]
   ];
   const i=Math.min(7,Math.max(0,GAME.tutorialStep||0)),st=steps[i];
   const canContinue=i===7||((GAME.tutorialVisited||[]).includes(st[3])&&(i!==3||GAME.favorites.length>0)&&(i!==4||(GAME.chartSymbols||[]).length>=2));
@@ -2431,9 +2729,9 @@ function getAppContent(id){
    <h2>DEBTLINE Handbuch</h2>
    <p class="app-subtitle">Alle Funktionen der Ultimate Edition im Überblick.</p>
    <div class="editor-section"><h3>1. Schulden & Express-Kredit</h3><p>Grundschulden müssen bis Ende Tag 7 bezahlt sein. Unter „DEBT & Kredit“ kannst du zusätzlich einen Express-Kredit aufnehmen, der innerhalb von 3 Tagen in Raten abbezahlt werden muss – sonst Game Over!</p></div>
-   <div class="editor-section"><h3>2. TradeX, Bitcoin & Insider-Tipps</h3><p>Über 120 Aktien plus Bitcoin stehen bereit. Wechsle jederzeit zwischen Linien- und Balkendiagramm oder kaufe für 150 € einen garantierten Insider-Tipp mit exakter Prozent-Prognose.</p></div>
+   <div class="editor-section"><h3>2. TradeX, Portfolio-Manager & Insider-Prognosen</h3><p>Über 120 Aktien plus Bitcoin stehen bereit. Im Tab „💼 Mein Portfolio“ kannst du gekaufte Aktien verwalten und per Schnellklick verkaufen. Insider-Prognosen haben einen 2-Tage-Cooldown.</p></div>
    <div class="editor-section"><h3>3. WorkHub & 10 Spezial-Minigames</h3><p>Jeden Tag warten zwei hochbezahlte Spezialaufträge auf dich. Gewinne eines der 10 verschiedenen Minigames für den vollen Bonus!</p></div>
-   <div class="editor-section"><h3>4. Royal Casino (Blackjack)</h3><p>Im Royal Casino kannst du gegen den Dealer Blackjack spielen (2,5x Auszahlung bei Blackjack).</p></div>
+   <div class="editor-section"><h3>4. Royal Casino (Blackjack & Glücksrad)</h3><p>Im Royal Casino warten erschwertes Blackjack (Hausvorteil aktiv) sowie das Glücksrad mit bis zu 6x Jackpot.</p></div>
    <div class="editor-section"><h3>5. Eigene Notizen</h3><textarea id="editorNotes" class="editor-notes" placeholder="Deine Strategie und Notizen ...">${esc(GAME.editorNotes)}</textarea></div>
   `;
  }
@@ -2450,7 +2748,7 @@ function saveGame(){
   "day","minutes","hunger","thirst","energy",
   "inventory","transactions","totalEarned","totalSpent","hoursWorked","lastPaymentDay",
   "holdings","market","boostMinutes","boostValue","daily","daySummaries","editorNotes",
-  "news","emails","jobs","eventHistory","selectedStock","chartPeriod","chartType","insiderTips",
+  "news","emails","jobs","eventHistory","selectedStock","chartPeriod","chartType","insiderTips","insiderNextDay",
   "favorites","chartSymbols","tutorialStep","tutorialVisited","mode11Inch"
  ];
  const data={};
@@ -2481,6 +2779,7 @@ function loadGame(){
   GAME.eventHistory=GAME.eventHistory||[];
   GAME.favorites=GAME.favorites||[];
   GAME.insiderTips=GAME.insiderTips||[];
+  GAME.insiderNextDay=GAME.insiderNextDay||1;
   GAME.chartType=GAME.chartType||"line";
   GAME.chartSymbols=GAME.chartSymbols||[GAME.selectedStock||"AAPL","BTC"];
   GAME.tutorialVisited=GAME.tutorialVisited||[];
@@ -2508,7 +2807,7 @@ function loadGame(){
 
 window.addEventListener("load",()=>{
  const savedStartBg=localStorage.getItem("debtline_startbg");
- if(savedStartBg)document.body.dataset.startbg=savedStartBg;
+ if(savedStartBg)setStartBackground(savedStartBg);
  const savedTheme=localStorage.getItem("debtline_theme");
  if(savedTheme)document.body.dataset.theme=savedTheme;
  if(localStorage.getItem("debtline_11inch")==="1"){GAME.mode11Inch=true;document.body.classList.add("mode-11inch");}
