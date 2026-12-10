@@ -17,16 +17,13 @@ body[data-startbg="cyber"] #startScreen{background:radial-gradient(circle at 80%
 body[data-startbg="emerald"] #startScreen{background:radial-gradient(ellipse at 75% 25%,#125e4b 0%,transparent 48%),radial-gradient(ellipse at 20% 80%,#0a362c 0%,transparent 50%),#04120e}
 body[data-startbg="crimson"] #startScreen{background:radial-gradient(ellipse at 70% 20%,#781d2c 0%,transparent 48%),radial-gradient(ellipse at 25% 85%,#3b1224 0%,transparent 50%),#120508}
 body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65% 20%,#735315 0%,transparent 48%),radial-gradient(ellipse at 20% 85%,#2b2110 0%,transparent 50%),#0d0a04}
-.start-card{width:min(490px,92vw);max-height:94vh;overflow:auto;padding:34px;background:#0d192cf2;border:1px solid #314c72;border-radius:20px;box-shadow:0 30px 100px #0009}
-.logo{font-size:40px;font-weight:800;letter-spacing:7px}
-.subtitle{color:#65aaff;letter-spacing:3px;font-size:10px;margin:5px 0 22px}
-.start-card p{color:var(--muted);margin:10px 0 8px}
-.difficulty{width:100%;padding:12px 15px;margin:4px 0;text-align:left;color:var(--text);background:#14243b;border:1px solid #304762;border-radius:10px}
+.start-card{width:min(480px,92vw);max-height:94vh;overflow:auto;padding:38px;background:#0d192cf2;border:1px solid #314c72;border-radius:20px;box-shadow:0 30px 100px #0009}
+.logo{font-size:42px;font-weight:800;letter-spacing:7px}
+.subtitle{color:#65aaff;letter-spacing:3px;font-size:10px;margin:5px 0 28px}
+.start-card p{color:var(--muted)}
+.difficulty{width:100%;padding:14px 16px;margin:5px 0;text-align:left;color:var(--text);background:#14243b;border:1px solid #304762;border-radius:10px}
 .difficulty.selected,.difficulty:hover{background:#1b3c69;border-color:#438fff}
-.start-bg-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
-.start-bg-btn{flex:1;min-width:75px;padding:7px 8px;border:1px solid #304762;border-radius:8px;background:#14243b;color:#cfe2ff;font-size:10px}
-.start-bg-btn.selected,.start-bg-btn:hover{border-color:#438fff;background:#1d4273}
-#startGame{width:100%;padding:14px;margin-top:14px;color:white;font-weight:700;border:0;border-radius:10px;background:linear-gradient(110deg,#2778f5,#1451bb)}
+#startGame{width:100%;padding:15px;margin-top:20px;color:white;font-weight:700;border:0;border-radius:10px;background:linear-gradient(110deg,#2778f5,#1451bb)}
 
 #desktop{position:fixed;inset:0 0 64px;overflow:hidden;background:
  radial-gradient(ellipse 42% 65% at 72% 48%,#c9edff 0%,#77b9ee 18%,transparent 66%),
@@ -57,6 +54,7 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 #desktopInfo .info-title{color:#8da6c9;font-size:9px;letter-spacing:2px}
 #desktopInfo strong{display:block;font-size:18px;margin-top:4px}
 #desktopInfo small{color:var(--muted);font-size:10px}
+
 #icons{position:absolute;top:185px;left:18px;display:grid;grid-template-columns:repeat(3,88px);grid-auto-rows:92px;gap:4px}
 .desktop-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:11px;color:#e7f0ff;cursor:pointer}
 .desktop-icon:hover{background:#ffffff12;border-color:#ffffff20}
@@ -71,7 +69,6 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .task-app{font-size:14px;max-width:145px}
 .task-app.active{background:#ffffff17;border-color:#ffffff20}
 #clock{position:absolute;right:17px;top:9px;height:45px;min-width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;font-size:11px}
-
 #startMenu{position:fixed;z-index:9500;bottom:73px;left:50%;transform:translateX(-50%);width:min(650px,94vw);max-height:min(760px,calc(100vh - 90px));overflow:auto;padding:25px 30px 18px;border:1px solid #ffffff85;border-radius:18px;background:rgba(239,245,253,.91);color:#18283d;box-shadow:0 24px 80px #06172c66;backdrop-filter:blur(32px) saturate(1.45)}
 .start-search{height:42px;display:flex;align-items:center;gap:10px;padding:0 13px;margin-bottom:23px;border:1px solid #a9bfd5;border-bottom:2px solid #438bd4;border-radius:7px;background:#ffffffc9;color:#52677e}
 .start-search span{font-size:23px;line-height:1}
@@ -132,6 +129,7 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .big-banner h3{margin:0 0 7px;font-size:16px}
 .big-banner p{margin:0;color:#b5c9e5;font-size:11px}
 .empty-state{padding:30px 12px;text-align:center;border:1px dashed #344965;border-radius:12px;color:var(--muted);font-size:12px}
+
 .mail-item,.job-card{padding:15px;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:#152338}
 .mail-item strong,.job-card h3{font-size:12px}
 .mail-item p,.job-card p{color:#b2c2d8;font-size:11px;line-height:1.5}
@@ -168,7 +166,6 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .win-work .job-card.special-job{border:2px solid #d97706;background:linear-gradient(135deg,#fffbeb,#fef3c7)}
 .win-sleep .window-content{background:linear-gradient(145deg,#11142e,#24234b)}
 .win-tradex .window-content{background:#081321}
-
 .market-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .market-search,.trade-input,.select-input{padding:9px 11px;background:#14243a;border:1px solid #344965;border-radius:8px;color:white}
 .trade-input{width:64px;padding:6px}
@@ -181,7 +178,8 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .chart-controls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .chart-controls button{padding:6px 10px;border:1px solid #344965;background:#172940;color:#dbe9fb;border-radius:7px;font-size:10px}
 .chart-controls button.active{background:#245ba0;border-color:#4388e9}
-/* ZEITUNG & TV-NEWS DESIGN (Punkt 7) */
+
+/* ZEITUNG & TV-NEWS DESIGN */
 .win-news .window-content{background:#e7e1d4;color:#1c1b18;font-family:Georgia,"Times New Roman",serif}
 .win-news .window-content h2,.win-news .app-subtitle{font-family:"Segoe UI",Arial,sans-serif;color:#1c1b18}
 .tv-news-studio{background:#0f172a;color:#f8fafc;font-family:"Segoe UI",Arial,sans-serif;border-radius:12px;overflow:hidden;margin-bottom:18px;box-shadow:0 10px 30px #0004;border:1px solid #334155}
@@ -208,7 +206,7 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .paper-box{margin-top:9px;padding:8px 10px;background:#ede7d5;border-left:3px solid #78716c;font-family:"Segoe UI",sans-serif;font-size:10px;color:#44403c}
 .paper-box summary{cursor:pointer;font-weight:700}
 
-/* CASINO BLACKJACK (Punkt 13) */
+/* CASINO BLACKJACK */
 .win-casino .window-content{background:radial-gradient(circle at 50% 20%,#14532d,#052e16 70%,#02170b);color:#ecfdf5}
 .casino-felt{border:3px solid #d97706;border-radius:18px;padding:18px;background:radial-gradient(ellipse at center,#166534,#064e3b);box-shadow:inset 0 0 40px #0008,0 10px 30px #0006;margin:12px 0}
 .casino-hand-box{min-height:105px;padding:10px 12px;border-radius:12px;background:#0000002b;margin:8px 0}
@@ -217,12 +215,12 @@ body[data-startbg="gold"] #startScreen{background:radial-gradient(ellipse at 65%
 .bj-card.red{color:#dc2626}
 .bj-card.back{background:repeating-linear-gradient(45deg,#1e3a8a,#1e3a8a 6px,#2563eb 6px,#2563eb 12px);color:transparent;border:2px solid #93c5fd}
 
-/* KREDITSERVICE & INSIDER-TIPPS (Punkt 1 & 11) */
+/* KREDITSERVICE & INSIDER-TIPPS */
 .credit-box{padding:16px;border:1px solid #3b82f6;border-radius:12px;background:linear-gradient(135deg,#172e54,#0f1d36);margin:12px 0}
 .credit-alert{padding:15px;border:1px solid #ef4444;border-radius:12px;background:linear-gradient(135deg,#45121b,#240d14);margin:12px 0}
 .insider-panel{padding:14px;border:1px solid #d97706;border-radius:11px;background:linear-gradient(135deg,#291d0a,#131e30);margin:12px 0}
 
-/* 11-ZOLL KOMPAKT-MODUS (Punkt 4) */
+/* 11-ZOLL KOMPAKT-MODUS */
 body.mode-11inch #desktop{inset:0 0 48px}
 body.mode-11inch #taskbar{height:48px}
 body.mode-11inch #startButton,body.mode-11inch .task-app{height:34px;min-width:34px;padding:0 8px;font-size:15px}
@@ -250,12 +248,13 @@ body.mode-11inch .menu-item{min-height:64px}
 .editor-notes{width:100%;min-height:100px;resize:vertical;padding:12px;background:#091423;color:#eaf2ff;border:1px solid #344965;border-radius:9px}
 
 .win-flappy .window-content,.win-bonusgame .window-content{background:#101d2c;padding:18px}
-.flappy-shell{max-width:540px;margin:0 auto}
+.flappy-shell,.snake-shell{max-width:540px;margin:0 auto}
 .flappy-hud{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
 .flappy-stat{flex:1;padding:11px;border:1px solid var(--border);border-radius:9px;background:#172940}
 .flappy-stat small{display:block;color:var(--muted);font-size:10px}
 .flappy-stat strong{display:block;margin-top:5px;font-size:20px}
 .flappy-canvas-wrap{overflow:hidden;border:2px solid #45617c;border-radius:12px;background:#8bd5ef;box-shadow:0 12px 35px #0005}
+.snake-canvas-wrap{background:#071426}
 #flappyCanvas,#snakeCanvas,#bonusCanvas{display:block;width:100%;height:auto;aspect-ratio:3/2;cursor:pointer;touch-action:manipulation}
 .flappy-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
 .flappy-hint{margin-top:12px;color:#91a5c1;font-size:11px;text-align:center;line-height:1.6}
@@ -272,10 +271,6 @@ body.mode-11inch .menu-item{min-height:64px}
 .chart-pick{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:7px;background:#14253a;font-size:11px}
 .chart-pick input{accent-color:#438fff}
 
-.gmail-action{display:inline-flex;align-items:center;gap:7px;margin:9px 7px 0 0;padding:8px 11px;border:1px solid #c6d5e7;border-radius:7px;background:#eaf2ff;color:#17466b;font-size:11px;font-weight:650}
-.gmail-row{grid-template-columns:22px minmax(0,1fr) 90px}
-.gmail-sidebar button{display:block;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit}
-.gmail-sidebar button:hover{background:#e8eef8}
 .wallet-hero{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:20px;border:1px solid #2c4c6d;border-radius:13px;background:linear-gradient(120deg,#153b60,#102239)}
 .wallet-hero small{display:block;color:#9eb8d4;font-size:10px;letter-spacing:1px}
 .wallet-hero strong{display:block;margin-top:6px;font-size:28px}
@@ -288,6 +283,16 @@ body.mode-11inch .menu-item{min-height:64px}
 .debt-main-card{padding:19px;border:1px solid #8a4053;border-radius:12px;background:linear-gradient(130deg,#4a2436,#211d32)}
 .debt-main-card small{color:#e0b5c1;font-size:10px;letter-spacing:1px}
 .debt-main-card strong{display:block;margin-top:8px;font-size:27px}
+.debt-progress{height:12px;overflow:hidden;border-radius:20px;background:#2a3a50}
+.debt-progress>div{height:100%;border-radius:20px;background:linear-gradient(90deg,#27bf87,#78e7b6);transition:width .25s}
+.debt-pay-box{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:16px;border:1px solid var(--border);border-radius:11px;background:#152338}
+.debt-pay-box label{display:block;margin-bottom:7px;color:#a9bdd7;font-size:11px}
+.debt-input{width:180px;padding:10px}
+
+.food-photo{height:120px;position:relative;overflow:hidden;background:#fff0e6}
+.food-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.market-countdown-line{display:flex;align-items:center;gap:7px;margin:12px 0;padding:10px 12px;border:1px solid #2d4b68;border-radius:9px;background:#10243a;color:#a9c5e3;font-size:11px}
+.market-countdown-line strong{color:#7dc0ff;font-size:15px;font-variant-numeric:tabular-nums}
 .tutorial-card{padding:20px;border:1px solid #31577c;border-radius:13px;background:linear-gradient(135deg,#142f4c,#111d30)}
 .tutorial-step{display:flex;align-items:center;gap:9px;color:#8dbfff;font-size:10px;letter-spacing:1px}
 .tutorial-step b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#24568a;color:white;font-size:12px}
@@ -317,17 +322,7 @@ body.mode-11inch .menu-item{min-height:64px}
 .summary-stat strong{display:block;margin-top:6px}
 .summary-card button{width:100%;margin-top:18px}
 
-.food-photo{height:120px;position:relative;overflow:hidden;background:#fff0e6}
-.food-photo img{width:100%;height:100%;display:block;object-fit:cover}
-.food-photo span{display:none;position:absolute;inset:0;place-items:center;font-size:38px;background:#fff0e6}
-.market-countdown-line{display:flex;align-items:center;gap:7px;margin:12px 0;padding:10px 12px;border:1px solid #2d4b68;border-radius:9px;background:#10243a;color:#a9c5e3;font-size:11px}
-.market-countdown-line strong{color:#7dc0ff;font-size:15px;font-variant-numeric:tabular-nums}
-.debt-progress{height:12px;overflow:hidden;border-radius:20px;background:#2a3a50}
-.debt-progress>div{height:100%;border-radius:20px;background:linear-gradient(90deg,#27bf87,#78e7b6);transition:width .25s}
-.debt-pay-box{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:16px;border:1px solid var(--border);border-radius:11px;background:#152338}
-.debt-pay-box label{display:block;margin-bottom:7px;color:#a9bdd7;font-size:11px}
-.debt-input{width:180px;padding:10px}
-
+.gmail-action{display:inline-flex;align-items:center;gap:7px;margin:9px 7px 0 0;padding:8px 11px;border:1px solid #c6d5e7;border-radius:7px;background:#eaf2ff;color:#17466b;font-size:11px;font-weight:650}
 .win-mail .window-content{padding:0;background:#f6f8fc;color:#202124}
 .win-mail .window-menu{background:#f6f8fc;color:#5f6368;border-bottom:1px solid #e1e5eb}
 .win-mail .window-status{background:#f6f8fc;color:#697586;border-top:1px solid #e1e5eb}
@@ -338,6 +333,8 @@ body.mode-11inch .menu-item{min-height:64px}
 .gmail-profile{margin-left:auto;width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#2867c7;color:white;font-weight:700}
 .gmail-layout{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:400px;background:#fff}
 .gmail-sidebar{padding:16px 10px;background:#f6f8fc}
+.gmail-sidebar button{display:block;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit}
+.gmail-sidebar button:hover{background:#e8eef8}
 .gmail-side-active,.gmail-side-item{padding:10px 13px;border-radius:0 18px 18px 0;color:#3c4043;font-size:11px}
 .gmail-side-active{background:#d3e3fd;font-weight:700}
 .gmail-side-active b{float:right}
@@ -369,6 +366,10 @@ body.mode-11inch .menu-item{min-height:64px}
 .theme-preview-light{background:linear-gradient(135deg,#dcecff,#f8fbff 55%,#a7c7e9)}
 .theme-preview-dark{background:linear-gradient(135deg,#080d16,#1d293b 55%,#05070c)}
 .theme-preview-blue{background:linear-gradient(135deg,#061a39,#1456a1 55%,#031027)}
+.theme-preview-cyber{background:radial-gradient(circle at 80% 15%,#6c1d75,#0c4a6e 55%,#050611)}
+.theme-preview-emerald{background:radial-gradient(ellipse at 75% 25%,#125e4b,#0a362c 55%,#04120e)}
+.theme-preview-crimson{background:radial-gradient(ellipse at 70% 20%,#781d2c,#3b1224 55%,#120508)}
+.theme-preview-gold{background:radial-gradient(ellipse at 65% 20%,#735315,#2b2110 55%,#0d0a04)}
 body[data-theme="light"] #desktop{background:linear-gradient(135deg,#d8eaff,#f6faff 55%,#9fc4e8)}
 body[data-theme="light"] #desktop::before{opacity:.15}
 body[data-theme="light"] #taskbar{background:#edf4fbeF;color:#21364e;border-top:1px solid #cbd9e8}
@@ -379,8 +380,6 @@ body[data-theme="dark"] #desktop::before{opacity:.08}
 body[data-theme="dark"] #taskbar{background:#05080eee}
 body[data-theme="blue"] #desktop{background:radial-gradient(ellipse at 75% 35%,#2367bd,#0a2b59 48%,#03132d)}
 body[data-theme="blue"] #taskbar{background:#061a35ed}
-.snake-shell{max-width:540px;margin:0 auto}
-.snake-canvas-wrap{background:#071426}
 
 @media(max-width:700px){
 .chart-grid,.debt-summary,.design-controls,.newspaper-grid,.theme-grid,.shop-grid,.app-grid{grid-template-columns:1fr}
@@ -399,16 +398,8 @@ body[data-theme="blue"] #taskbar{background:#061a35ed}
   <button class="difficulty" data-level="normal">🔵 NORMAL (Start: 1.000 € · Schulden: 2.500 €)</button>
   <button class="difficulty" data-level="hard">🟠 HARD (Start: 500 € · Schulden: 4.000 €)</button>
   <button class="difficulty" data-level="nightmare">🔴 NIGHTMARE (Start: 200 € · Schulden: 6.000 €)</button>
-  <p style="margin-top:14px">Startbildschirm-Hintergrund:</p>
-  <div class="start-bg-row">
-   <button type="button" class="start-bg-btn selected" data-startbg="default">🌊 Deep Blue</button>
-   <button type="button" class="start-bg-btn" data-startbg="cyber">🟣 Cyber Neon</button>
-   <button type="button" class="start-bg-btn" data-startbg="emerald">🟢 Emerald</button>
-   <button type="button" class="start-bg-btn" data-startbg="crimson">🔴 Crimson</button>
-   <button type="button" class="start-bg-btn" data-startbg="gold">🟡 Royal Gold</button>
-  </div>
   <button id="startGame">SYSTEM STARTEN →</button>
-  <p style="font-size:10px;color:#7895bb;margin-top:18px">DEBTOS · ULTIMATE EDITION</p>
+  <p style="font-size:10px;color:#7895bb;margin-top:22px">DEBTOS · ULTIMATE EDITION</p>
  </div>
 </div>
 
@@ -555,34 +546,34 @@ const FOOD_IMAGES={
  donut:"https://unsplash.com",
  matcha:"https://unsplash.com"
 };
+
 const FOOD=[
- {id:"water",name:"Mineralwasser",description:"Ein Liter frisches Wasser.",price:2.2,hunger:0,thirst:35,energy:0,emoji:"💧"},
- {id:"soda",name:"Orangenlimonade",description:"Erfrischende Limonade.",price:2.8,hunger:0,thirst:25,energy:3,emoji:"🥤"},
- {id:"apple",name:"Apfel",description:"Knackiger kleiner Snack.",price:1.5,hunger:12,thirst:3,energy:2,emoji:"🍎"},
- {id:"sandwich",name:"Sandwich",description:"Frisch belegtes Sandwich.",price:4.9,hunger:35,thirst:0,energy:4,emoji:"🥪"},
- {id:"pizza",name:"Pizza Margherita",description:"Eine ganze Steinofen-Pizza.",price:9.9,hunger:65,thirst:0,energy:5,emoji:"🍕"},
- {id:"burger",name:"Cheeseburger",description:"Saftiger Burger mit Käse.",price:8.5,hunger:55,thirst:0,energy:5,emoji:"🍔"},
- {id:"salad",name:"Salat-Bowl",description:"Frische, gesunde Mahlzeit.",price:7.5,hunger:40,thirst:5,energy:8,emoji:"🥗"},
- {id:"pasta",name:"Pasta",description:"Nudeln mit Tomatensauce.",price:7.9,hunger:60,thirst:0,energy:7,emoji:"🍝"},
- {id:"fries",name:"Pommes frites",description:"Knuspriger Snack.",price:3.9,hunger:25,thirst:0,energy:2,emoji:"🍟"},
- {id:"wrap",name:"Chicken-Wrap",description:"Hähnchen und frisches Gemüse.",price:6.9,hunger:45,thirst:2,energy:6,emoji:"🌯"},
- {id:"soup",name:"Tomatensuppe",description:"Warme Suppe.",price:5.5,hunger:35,thirst:8,energy:4,emoji:"🍲"},
- {id:"sushi",name:"Sushi-Box",description:"12 frische Maki & Nigiri.",price:12.5,hunger:50,thirst:4,energy:12,emoji:"🍣"},
- {id:"steak",name:"Rindersteak",description:"Sattmacher für lange Arbeitstage.",price:15.9,hunger:85,thirst:0,energy:15,emoji:"🥩"},
- {id:"ramen",name:"Ramen-Suppe",description:"Herzhafte japanische Nudelsuppe.",price:10.9,hunger:60,thirst:22,energy:10,emoji:"🍜"},
- {id:"taco",name:"Taco-Teller",description:"Drei würzige Tacos mit Salsa.",price:8.9,hunger:48,thirst:0,energy:6,emoji:"🌮"},
- {id:"smoothie",name:"Beeren-Smoothie",description:"Vitamin-Kick für zwischendurch.",price:4.2,hunger:15,thirst:32,energy:9,emoji:"🥤"},
- {id:"pancakes",name:"Pancakes",description:"Süße Pfannkuchen mit Ahornsirup.",price:6.5,hunger:42,thirst:0,energy:8,emoji:"🥞"},
- {id:"donut",name:"Schoko-Donut",description:"Schneller Zuckerschub.",price:2.5,hunger:18,thirst:0,energy:6,emoji:"🍩"},
- {id:"matcha",name:"Iced Matcha",description:"Kühler Grüntee-Energizer.",price:4.1,hunger:0,thirst:28,energy:16,boost:75,emoji:"🍵"},
- {id:"energy",name:"DEBTLINE Energy",description:"Starker Energie-Boost.",price:4.5,hunger:0,thirst:18,energy:30,boost:120,emoji:"⚡"},
- {id:"coffee",name:"Coffee to go",description:"Kaffee für schnellen Fokus.",price:3.2,hunger:0,thirst:12,energy:12,boost:60,emoji:"☕"}
+ {id:"water",name:"Mineralwasser",description:"Ein Liter frisches Wasser.",price:2.2,hunger:0,thirst:35,energy:0},
+ {id:"soda",name:"Orangenlimonade",description:"Erfrischende Limonade.",price:2.8,hunger:0,thirst:25,energy:3},
+ {id:"apple",name:"Apfel",description:"Knackiger kleiner Snack.",price:1.5,hunger:12,thirst:3,energy:2},
+ {id:"sandwich",name:"Sandwich",description:"Frisch belegtes Sandwich.",price:4.9,hunger:35,thirst:0,energy:4},
+ {id:"pizza",name:"Pizza Margherita",description:"Eine ganze Steinofen-Pizza.",price:9.9,hunger:65,thirst:0,energy:5},
+ {id:"burger",name:"Cheeseburger",description:"Saftiger Burger mit Käse.",price:8.5,hunger:55,thirst:0,energy:5},
+ {id:"salad",name:"Salat-Bowl",description:"Frische, gesunde Mahlzeit.",price:7.5,hunger:40,thirst:5,energy:8},
+ {id:"pasta",name:"Pasta",description:"Nudeln mit Tomatensauce.",price:7.9,hunger:60,thirst:0,energy:7},
+ {id:"fries",name:"Pommes frites",description:"Knuspriger Snack.",price:3.9,hunger:25,thirst:0,energy:2},
+ {id:"wrap",name:"Chicken-Wrap",description:"Hähnchen und frisches Gemüse.",price:6.9,hunger:45,thirst:2,energy:6},
+ {id:"soup",name:"Tomatensuppe",description:"Warme Suppe.",price:5.5,hunger:35,thirst:8,energy:4},
+ {id:"sushi",name:"Sushi-Box",description:"12 frische Maki & Nigiri.",price:12.5,hunger:50,thirst:4,energy:12},
+ {id:"steak",name:"Rindersteak",description:"Sattmacher für lange Arbeitstage.",price:15.9,hunger:85,thirst:0,energy:15},
+ {id:"ramen",name:"Ramen-Suppe",description:"Herzhafte japanische Nudelsuppe.",price:10.9,hunger:60,thirst:22,energy:10},
+ {id:"taco",name:"Taco-Teller",description:"Drei würzige Tacos mit Salsa.",price:8.9,hunger:48,thirst:0,energy:6},
+ {id:"smoothie",name:"Beeren-Smoothie",description:"Vitamin-Kick für zwischendurch.",price:4.2,hunger:15,thirst:32,energy:9},
+ {id:"pancakes",name:"Pancakes",description:"Süße Pfannkuchen mit Ahornsirup.",price:6.5,hunger:42,thirst:0,energy:8},
+ {id:"donut",name:"Schoko-Donut",description:"Schneller Zuckerschub.",price:2.5,hunger:18,thirst:0,energy:6},
+ {id:"matcha",name:"Iced Matcha",description:"Kühler Grüntee-Energizer.",price:4.1,hunger:0,thirst:28,energy:16,boost:75},
+ {id:"energy",name:"DEBTLINE Energy",description:"Starker Energie-Boost.",price:4.5,hunger:0,thirst:18,energy:30,boost:120},
+ {id:"coffee",name:"Coffee to go",description:"Kaffee für schnellen Fokus.",price:3.2,hunger:0,thirst:12,energy:12,boost:60}
 ];
 const STOCKS=[
   ["BTC","Bitcoin (Krypto)",64500,"Krypto"],
   ["AAPL","Apple",190,"Technologie"],["MSFT","Microsoft",420,"Technologie"],["NVDA","NVIDIA",135,"Technologie"],["AMD","AMD",155,"Technologie"],["TSLA","Tesla",250,"Automobil"],["AMZN","Amazon",205,"Handel"],["GOOGL","Alphabet",175,"Technologie"],["META","Meta",590,"Technologie"],["NFLX","Netflix",920,"Medien"],["DIS","Disney",110,"Medien"],["BMW","BMW",82,"Automobil"],["VOW3","Volkswagen",95,"Automobil"],["MBG","Mercedes-Benz",58,"Automobil"],["SIE","Siemens",225,"Industrie"],["AIR","Airbus",165,"Industrie"],["DBK","Deutsche Bank",18,"Banken"],["JPM","JPMorgan",245,"Banken"],["KO","Coca-Cola",62,"Konsum"],["PEP","PepsiCo",145,"Konsum"],["NKE","Nike",75,"Konsum"],
   ["SAP","SAP",245,"Technologie"],["ORCL","Oracle",175,"Technologie"],["CRM","Salesforce",285,"Technologie"],["INTC","Intel",24,"Technologie"],["QCOM","Qualcomm",165,"Technologie"],["AVGO","Broadcom",185,"Technologie"],["TXN","Texas Instruments",195,"Technologie"],["MU","Micron",105,"Technologie"],["ARM","Arm Holdings",145,"Technologie"],["IBM","IBM",265,"Technologie"],["ACN","Accenture",350,"Technologie"],["CSCO","Cisco",62,"Technologie"],["ADBE","Adobe",430,"Technologie"],["PYPL","PayPal",78,"Banken"],["SHOP","Shopify",115,"Handel"],["UBER","Uber",82,"Handel"],["ABNB","Airbnb",135,"Handel"],["BABA","Alibaba",105,"Handel"],["TSM","TSMC",185,"Technologie"],["SONY","Sony",22,"Medien"],["V","Visa",345,"Banken"],["MA","Mastercard",525,"Banken"],["BAC","Bank of America",43,"Banken"],["GS","Goldman Sachs",610,"Banken"],["C","Citigroup",82,"Banken"],["WFC","Wells Fargo",78,"Banken"],["ALV","Allianz",355,"Banken"],["MUV2","Munich Re",535,"Banken"],["DTE","Deutsche Telekom",32,"Technologie"],["VZ","Verizon",42,"Technologie"],["T","AT&T",27,"Technologie"],["ENR","Siemens Energy",58,"Industrie"],["BAS","BASF",45,"Industrie"],["BAYN","Bayer",28,"Gesundheit"],["LIN","Linde",445,"Industrie"],["SRT3","Sartorius",225,"Gesundheit"],["ADS","Adidas",215,"Konsum"],["IFX","Infineon",38,"Technologie"],["RHM","Rheinmetall",1450,"Industrie"],["DHL","DHL Group",38,"Industrie"],["HEN3","Henkel",82,"Konsum"],["MC","LVMH",620,"Konsum"],["OR","L'Oréal",365,"Konsum"],["WMT","Walmart",95,"Handel"],["COST","Costco",920,"Handel"],["MCD","McDonald's",295,"Konsum"],["SBUX","Starbucks",98,"Konsum"],["CAT","Caterpillar",365,"Industrie"],["GE","GE Aerospace",185,"Industrie"],["SHL","Siemens Healthineers",52,"Gesundheit"],
-  /* 50 NEUE AKTIEN */
   ["PLTR","Palantir",84,"Technologie"],["SNOW","Snowflake",162,"Technologie"],["CRWD","CrowdStrike",340,"Technologie"],["PANW","Palo Alto Networks",192,"Technologie"],["NET","Cloudflare",118,"Technologie"],["DDOG","Datadog",138,"Technologie"],["MDB","MongoDB",275,"Technologie"],["NOW","ServiceNow",945,"Technologie"],["INTU","Intuit",635,"Technologie"],["TEAM","Atlassian",228,"Technologie"],
   ["SPOT","Spotify",485,"Medien"],["RBLX","Roblox",56,"Medien"],["EA","Electronic Arts",148,"Medien"],["TTWO","Take-Two",188,"Medien"],["WBD","Warner Bros. Discovery",11,"Medien"],
   ["PFE","Pfizer",27,"Gesundheit"],["JNJ","Johnson & Johnson",156,"Gesundheit"],["MRK","Merck & Co.",102,"Gesundheit"],["LLY","Eli Lilly",810,"Gesundheit"],["NVO","Novo Nordisk",112,"Gesundheit"],["UNH","UnitedHealth",515,"Gesundheit"],["ABBV","AbbVie",184,"Gesundheit"],["AMGN","Amgen",285,"Gesundheit"],["MRNA","Moderna",44,"Gesundheit"],["BNTX","BioNTech",114,"Gesundheit"],
@@ -623,6 +614,7 @@ const JOB_TEMPLATES=[
  {name:"Produktdaten pflegen",description:"Aktualisiere Produktinformationen in einem Shopsystem.",hours:4,pay:78,energy:20},
  {name:"Präsentation erstellen",description:"Erstelle eine kurze Präsentation für einen Geschäftskunden.",hours:5,pay:115,energy:27}
 ];
+
 const GAME={
  started:false,difficulty:"easy",money:0,debt:1000,debtPayment:0,debtDueDay:7,debtPaid:0,gameOver:false,gameOverReason:"",
  loanActive:false,loanTotal:0,loanRemaining:0,loanDueDay:0,loanDailyRate:0,loanPaidToday:false,
@@ -634,11 +626,10 @@ const GAME={
  daily:{earned:0,spent:0,worked:0,slept:0,food:0},
  daySummaries:[],editorNotes:"",news:[],emails:[],jobs:[],activeBonusJob:null,
  eventHistory:[],selectedStock:"AAPL",chartPeriod:24,chartType:"line",insiderTips:[],
- favorites:[],tradeView:"all",chartSymbols:["AAPL","BTC"],tutorialStep:0,tutorialVisited:[],mailFilter:"inbox",mailSearch:""
+ favorites:[],tradeView:"all",chartSymbols:["AAPL","BTC"],tutorialStep:0,tutorialVisited:[],mailFilter:"inbox",mailSearch:"",mode11Inch:false
 };
 
 let selectedDifficulty="easy";
-let selectedStartBg="default";
 let notificationTimeout=null;
 let notificationQueue=[];
 let notificationActive=false;
@@ -677,12 +668,10 @@ function updateMarketTimerDisplay(){
  const el=$("marketCountdown");
  if(el)el.textContent=String(Math.floor(marketSeconds/60)).padStart(2,"0")+":"+String(marketSeconds%60).padStart(2,"0");
 }
-
 function addTransaction(label,amount,type){
  GAME.transactions.unshift({label,amount,type,day:GAME.day,time:timeString()});
  GAME.transactions=GAME.transactions.slice(0,120);
 }
-
 function refreshAll(){
  updateClock();
  updateDesktopInfo();
@@ -690,7 +679,6 @@ function refreshAll(){
  Object.keys(GAME.windows).forEach(refreshApp);
  saveGame();
 }
-
 function changeMoney(amount,label,type){
  if(amount<0&&GAME.money+amount<0){
   notify("Nicht genügend Guthaben!");
@@ -709,24 +697,20 @@ function changeMoney(amount,label,type){
  saveGame();
  return true;
 }
-
 function updateClock(){
  $("clockTime").textContent=timeString();
  $("clockDate").textContent="Tag "+GAME.day;
  $("desktopDay").textContent="TAG "+GAME.day+" · "+timeString()+" UHR";
 }
-
 function updateDesktopInfo(){
  $("desktopMoney").textContent=money(GAME.money);
 }
-
 function updateSurvival(){
  ["hunger","thirst","energy"].forEach(k=>{
   $(k+"Value").textContent=Math.round(GAME[k])+"%";
   $(k+"Bar").style.width=clamp(GAME[k])+"%";
  });
 }
-
 function initializeMarket(){
  STOCKS.forEach(s=>{
   if(!GAME.market[s.symbol]){
@@ -734,13 +718,11 @@ function initializeMarket(){
   }
  });
 }
-
 function addEmail(subject,body,sender="DEBTLINE SYSTEM",category="SYSTEM"){
  GAME.emails.unshift({id:Date.now()+Math.random(),subject,body,sender,category,day:GAME.day,time:timeString(),read:false,starred:false,archived:false,reward:0,claimed:false});
  GAME.emails=GAME.emails.slice(0,100);
  if(GAME.started)notify("Neue E-Mail: "+subject,"mail");
 }
- 
 function addNews(title,body,sector="Markt",effect=0,confidence="niedrig",type="neutral",source="DailyWire"){
  GAME.news.unshift({id:Date.now()+Math.random(),title,body,sector,effect,confidence,type,source,day:GAME.day,time:timeString()});
  GAME.news=GAME.news.slice(0,100);
@@ -781,13 +763,6 @@ document.querySelectorAll(".difficulty").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".difficulty").forEach(x=>x.classList.remove("selected"));
  b.classList.add("selected");
  selectedDifficulty=b.dataset.level;
-});
-document.querySelectorAll(".start-bg-btn").forEach(b=>b.onclick=()=>{
- document.querySelectorAll(".start-bg-btn").forEach(x=>x.classList.remove("selected"));
- b.classList.add("selected");
- selectedStartBg=b.dataset.startbg;
- document.body.dataset.startbg=selectedStartBg;
- try{localStorage.setItem("debtline_startbg",selectedStartBg);}catch(e){}
 });
 $("startGame").onclick=startGame;
 
@@ -833,7 +808,6 @@ function handleNewDay(){
  GAME.daily={earned:0,spent:0,worked:0,slept:0,food:0};
  generateJobs();
 
- /* KREDIT-PRÜFUNG (3-TAGE-FRIST & TAGESRATEN) */
  if(GAME.loanActive&&GAME.loanRemaining>0){
   if(GAME.day>GAME.loanDueDay){
    endGame("Kreditfrist überschritten! Du konntest den Express-Kredit nicht innerhalb von 3 Tagen zurückzahlen.");
@@ -924,13 +898,23 @@ function payDebt(amount){
  }else notify(money(amount)+" Schulden bezahlt. Rest: "+money(GAME.debt));
  refreshAll();
 }
+
 function applyTheme(theme){
  const valid=["win11","light","dark","blue"];
  if(!valid.includes(theme))return;
  document.body.dataset.theme=theme;
  try{localStorage.setItem("debtline_theme",theme);}catch(e){}
  if(GAME.windows.settings)refreshApp("settings");
- notify("Windows-Design geändert.");
+ notify("Desktop-Design geändert.");
+}
+
+function applyStartBg(bg){
+ const valid=["default","cyber","emerald","crimson","gold"];
+ if(!valid.includes(bg))return;
+ document.body.dataset.startbg=bg;
+ try{localStorage.setItem("debtline_startbg",bg);}catch(e){}
+ if(GAME.windows.settings)refreshApp("settings");
+ notify("Startbildschirm-Hintergrund gespeichert.");
 }
 
 function toggle11InchMode(enable){
@@ -940,7 +924,6 @@ function toggle11InchMode(enable){
  if(GAME.windows.settings)refreshApp("settings");
  notify(GAME.mode11Inch?"11-Zoll-Kompaktmodus aktiviert!":"Standard-Ansicht wiederhergestellt.");
 }
-
 function processPendingSummaries(){
  if(GAME.busy||$("summaryOverlay").classList.contains("show"))return;
  if(pendingSummaries.length)showDailySummary(pendingSummaries.shift());
@@ -1003,7 +986,7 @@ function runBusy(title,description,callback){
   }
  },450);
 }
-/* MARKT, INSIDER-TIPPS & PROGNOSEN */
+
 function getPortfolioValue(){
  return Object.entries(GAME.holdings).reduce((sum,[sym,h])=>sum+(GAME.market[sym]?.price||0)*h.quantity,0);
 }
@@ -1013,22 +996,24 @@ function updateMarket(){
   const m=GAME.market[stock.symbol];
   if(!m)return;
   let impact=0;
-  let guaranteedUp=false;
+  let guaranteedStep=0;
   m.effects=m.effects.filter(e=>{
    if(e.remaining<=0)return false;
    if(e.guaranteed){
-    guaranteedUp=true;
-    impact+=e.effect;
+    guaranteedStep+=e.stepPct;
    }else{
     impact+=e.effect/e.remaining*.32;
    }
    e.remaining--;
    return e.remaining>0;
   });
-  const vol=stock.sector==="Krypto"?.08:.04;
-  let random=(Math.random()-.5)*vol;
-  if(guaranteedUp)random=Math.abs(random)+.015;
-  m.price=Math.max(.5,m.price*(1+random+impact));
+  if(guaranteedStep>0){
+   m.price=Math.max(.5,m.price*(1+guaranteedStep));
+  }else{
+   const vol=stock.sector==="Krypto"?.08:.04;
+   const random=(Math.random()-.5)*vol;
+   m.price=Math.max(.5,m.price*(1+random+impact));
+  }
   m.history.push(m.price);
   if(m.history.length>180)m.history.shift();
  });
@@ -1039,12 +1024,21 @@ function buyInsiderTip(){
  if(!changeMoney(-cost,"Insider-Tipp gekauft","expense"))return;
  const candidate=STOCKS[Math.floor(Math.random()*STOCKS.length)];
  const m=GAME.market[candidate.symbol];
- m.effects.push({effect:.075,remaining:3,guaranteed:true});
- const tip={symbol:candidate.symbol,name:candidate.name,sector:candidate.sector,priceAtTip:m.price,day:GAME.day,time:timeString()};
+ const totalPct=Math.round((12+Math.random()*23)*10)/10;
+ const steps=3;
+ const stepPct=Math.pow(1+totalPct/100,1/steps)-1;
+ const targetPrice=Math.round(m.price*(1+totalPct/100)*100)/100;
+ m.effects.push({stepPct,remaining:steps,guaranteed:true});
+ const tip={symbol:candidate.symbol,name:candidate.name,sector:candidate.sector,priceAtTip:m.price,targetPrice,percent:totalPct,day:GAME.day,time:timeString()};
  GAME.insiderTips.unshift(tip);
  GAME.insiderTips=GAME.insiderTips.slice(0,20);
- addEmail("🔒 GEHEIMER INSIDER-TIPP: "+candidate.name+" ("+candidate.symbol+")","Unsere vertrauliche Quelle bestätigt: "+candidate.name+" ("+candidate.symbol+") wird in den nächsten Markt-Updates garantiert deutlich steigen! Aktueller Kurs: "+money(m.price)+".","DEBTLINE INSIDER","FINANZEN");
- notify("Sicherer Insider-Tipp erhalten: "+candidate.name+" ("+candidate.symbol+") wird steigen!","market");
+ addEmail(
+  "🔒 INSIDER-TIPP: "+candidate.name+" (+"+totalPct.toFixed(1)+"%)",
+  "Vertrauliche Analyse: "+candidate.name+" ("+candidate.symbol+") wird in den nächsten 3 Markt-Updates um exakt +"+totalPct.toFixed(1)+"% steigen (von "+money(m.price)+" auf ca. "+money(targetPrice)+").",
+  "DEBTLINE INSIDER",
+  "FINANZEN"
+ );
+ notify("Insider-Tipp: "+candidate.name+" ("+candidate.symbol+") steigt um +"+totalPct.toFixed(1)+"%!","market");
  refreshAll();
 }
 
@@ -1123,7 +1117,7 @@ function sellStock(symbol,qty){
  notify("Verkauft für "+money(revenue));
  refreshAll();
 }
-/* LINIEN- UND BALKENDIAGRAMME (Punkt 8) */
+
 function drawOneStockChart(canvas,sym,period=GAME.chartPeriod){
  if(!canvas)return;
  const ctx=canvas.getContext("2d");
@@ -1161,8 +1155,6 @@ function drawOneStockChart(canvas,sym,period=GAME.chartPeriod){
 }
 function drawStockChart(){drawOneStockChart($("stockChart"),GAME.selectedStock,GAME.chartPeriod);}
 function drawMultiCharts(){document.querySelectorAll("canvas[data-chart-symbol]").forEach(c=>drawOneStockChart(c,c.dataset.chartSymbol,GAME.chartPeriod));}
-
-/* WORKHUB & SPEZIALAUFTRÄGE MIT 10 MINIGAMES (Punkt 5) */
 const BONUS_GAME_NAMES=[
  "1. Cyber-Tresor Knacker (Timing-Stopp)",
  "2. Datenstrom-Fänger (Catch-Game)",
@@ -1258,7 +1250,6 @@ function sleepFor(hours){
   notify("Du hast "+hours+" Stunden geschlafen.");
  });
 }
-/* 10 SPEZIALAUFTRAG-MINIGAMES (Punkt 5) */
 const BONUS_GAME={timer:null,raf:null,active:false,mode:0,score:0,target:0,timeLeft:0,state:{}};
 
 function stopBonusGame(){
@@ -1302,13 +1293,11 @@ function initBonusGame(){
  BONUS_GAME.score=0;
 
  if(idx===0){
-  /* 1. Cyber-Tresor Timing-Stopp */
   let pos=0,dir=1,hits=0;
   area.innerHTML=`<p class="flappy-hint">Stoppe den Balken <b>3-mal</b> genau in der grünen Zone (40%–60%)!</p><div style="height:36px;background:#1e293b;border-radius:10px;position:relative;overflow:hidden;border:2px solid #475569;margin:16px 0"><div style="position:absolute;left:40%;width:20%;top:0;bottom:0;background:#16a34a88;border-left:2px solid #4ade80;border-right:2px solid #4ade80"></div><div id="bgBar" style="position:absolute;left:0;width:8px;top:0;bottom:0;background:#facc15"></div></div><div class="flappy-controls"><button class="action-button" id="bgBtn">🔒 JETZT STOPPEN (0/3)</button></div>`;
   BONUS_GAME.timer=setInterval(()=>{pos+=dir*3.2;if(pos>=98||pos<=0)dir*=-1;const b=$("bgBar");if(b)b.style.left=pos+"%";},20);
   $("bgBtn").onclick=()=>{if(pos>=38&&pos<=62){hits++;$("bgBtn").textContent=`🔒 TREFFER! (${hits}/3)`;if(hits>=3)finishBonusGame(true);}else{notify("Daneben! Versuch es nochmal.");}};
  }else if(idx===1){
-  /* 2. Datenstrom-Fänger (Canvas Catch) */
   area.innerHTML=`<p class="flappy-hint">Bewege die Maus oder tippe links/rechts, um <b>8 grüne Datenpakete</b> zu fangen!</p><div class="flappy-canvas-wrap"><canvas id="bonusCanvas" width="480" height="320"></canvas></div>`;
   const c=$("bonusCanvas"),ctx=c.getContext("2d");
   let px=210,items=[],caught=0,missed=0;
@@ -1321,7 +1310,6 @@ function initBonusGame(){
    items=items.filter(it=>it.y<330);ctx.fillStyle="#fff";ctx.font="bold 15px Segoe UI";ctx.fillText(`Gefangen: ${caught}/8 · Fehler: ${missed}/3`,14,24);
    BONUS_GAME.raf=requestAnimationFrame(loop);};loop();
  }else if(idx===2){
-  /* 3. Firewall Reaktionstest */
   let round=0,ready=false,t0=0;
   area.innerHTML=`<p class="flappy-hint">Klicke sofort, sobald das Feld <b>GRÜN</b> wird (unter 550ms, 3 Runden)!</p><div id="bgReactBox" style="height:170px;border-radius:14px;background:#991b1b;display:grid;place-items:center;font-size:20px;font-weight:700;cursor:pointer;margin:12px 0">WARTE AUF GRÜN ...</div>`;
   const box=$("bgReactBox");
@@ -1330,14 +1318,12 @@ function initBonusGame(){
   box.onclick=()=>{if(!ready){notify("Zu früh geklickt!");return;}const ms=Math.round(performance.now()-t0);if(ms<=550){round++;notify(`Stark! ${ms} ms`);if(round>=3)finishBonusGame(true);else nextRound();}else{notify(`Zu langsam (${ms} ms)! Nochmal.`);nextRound();}};
   nextRound();
  }else if(idx===3){
-  /* 4. Börsen-Blitzrechnen */
   let solved=0,ans=0;
   area.innerHTML=`<p class="flappy-hint">Löse <b>4 Kalkulationen</b> schnell hintereinander!</p><div class="card" style="text-align:center;margin:12px 0"><strong id="bgMathQ" style="font-size:26px"></strong><div style="margin-top:12px;display:flex;gap:8px;justify-content:center"><input id="bgMathIn" type="number" class="market-search" style="width:120px;text-align:center"><button class="action-button" id="bgMathBtn">Prüfen</button></div></div>`;
   const gen=()=>{const a=12+Math.floor(Math.random()*45),b=8+Math.floor(Math.random()*35);ans=a+b;$("bgMathQ").textContent=`(${solved+1}/4)  ${a} + ${b} = ?`;$("bgMathIn").value="";$("bgMathIn").focus();};
   $("bgMathBtn").onclick=()=>{if(Number($("bgMathIn").value)===ans){solved++;if(solved>=4)finishBonusGame(true);else gen();}else notify("Falsches Ergebnis!");};
   gen();
  }else if(idx===4){
-  /* 5. Laser-Ausweicher */
   area.innerHTML=`<p class="flappy-hint">Weiche den roten Lasern mit der Maus <b>10 Sekunden</b> lang aus!</p><div class="flappy-canvas-wrap"><canvas id="bonusCanvas" width="480" height="320"></canvas></div>`;
   const c=$("bonusCanvas"),ctx=c.getContext("2d");let sx=240,sy=260,lasers=[],elapsed=0;
   c.onpointermove=e=>{const r=c.getBoundingClientRect();sx=((e.clientX-r.left)/r.width)*480;sy=((e.clientY-r.top)/r.height)*320;};
@@ -1359,13 +1345,11 @@ initBonusGame=function(){
  BONUS_GAME.mode=idx;BONUS_GAME.active=true;
 
  if(idx===5){
-  /* 6. Code-Sequenz Memory */
   const code=Array.from({length:5},()=>Math.floor(1+Math.random()*9)).join("");
   area.innerHTML=`<p class="flappy-hint">Merke dir den 5-stelligen Sicherheitscode!</p><div class="card" style="text-align:center;margin:12px 0"><strong id="bgMemShow" style="font-size:32px;letter-spacing:8px;color:#38bdf8">${code}</strong><div id="bgMemForm" class="hidden" style="margin-top:12px"><input id="bgMemIn" class="market-search" placeholder="Code eingeben" style="text-align:center"><button class="action-button" id="bgMemBtn" style="margin-left:8px">Bestätigen</button></div></div>`;
   setTimeout(()=>{if(!BONUS_GAME.active)return;$("bgMemShow").textContent="• • • • •";$("bgMemForm").classList.remove("hidden");$("bgMemIn").focus();},2400);
   $("bgMemBtn").onclick=()=>{if($("bgMemIn").value.trim()===code)finishBonusGame(true);else finishBonusGame(false);};
  }else if(idx===6){
-  /* 7. Ping-Pong Serverabwehr */
   area.innerHTML=`<p class="flappy-hint">Halte den Ball <b>6-mal</b> mit dem Schläger im Spiel!</p><div class="flappy-canvas-wrap"><canvas id="bonusCanvas" width="480" height="320"></canvas></div>`;
   const c=$("bonusCanvas"),ctx=c.getContext("2d");let padX=190,bx=240,by=80,vx=3.6,vy=3.8,bounces=0;
   c.onpointermove=e=>{const r=c.getBoundingClientRect();padX=((e.clientX-r.left)/r.width)*480-50;};
@@ -1376,13 +1360,11 @@ initBonusGame=function(){
    ctx.fillStyle="#4ade80";ctx.fillRect(padX,290,100,12);ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(bx,by,9,0,Math.PI*2);ctx.fill();
    ctx.fillStyle="#fff";ctx.font="bold 14px Segoe UI";ctx.fillText(`Abgewehrt: ${bounces} / 6`,14,24);BONUS_GAME.raf=requestAnimationFrame(loop);};loop();
  }else if(idx===7){
-  /* 8. Krypto-Miner Speed-Tap */
   let clicks=0,sec=7;
   area.innerHTML=`<p class="flappy-hint">Klicke <b>32-mal</b> in 7 Sekunden auf den Mining-Button!</p><div class="card" style="text-align:center;margin:12px 0"><div id="bgTapInfo" style="font-size:15px;margin-bottom:12px">Zeit: 7s · Klicks: 0 / 32</div><button class="action-button" id="bgTapBtn" style="padding:18px 34px;font-size:16px">⛏️ BLOCK MINEN!</button></div>`;
   BONUS_GAME.timer=setInterval(()=>{sec--;if(sec<=0)finishBonusGame(clicks>=32);else if($("bgTapInfo"))$("bgTapInfo").textContent=`Zeit: ${sec}s · Klicks: ${clicks} / 32`;},1000);
   $("bgTapBtn").onclick=()=>{clicks++;if(clicks>=32)finishBonusGame(true);else $("bgTapInfo").textContent=`Zeit: ${sec}s · Klicks: ${clicks} / 32`;};
  }else if(idx===8){
-  /* 9. Farbsignal-Filter (Stroop-Test) */
   let ok=0;const opts=[{n:"GRÜN",c:"#22c55e"},{n:"ROT",c:"#ef4444"},{n:"BLAU",c:"#3b82f6"}];
   area.innerHTML=`<p class="flappy-hint">Klicke auf die <b>SCHRIFTFARBE</b> (nicht das Wort!) – 4 Treffer nötig:</p><div class="card" style="text-align:center;margin:12px 0"><div id="bgStroopWord" style="font-size:32px;font-weight:900;margin-bottom:14px"></div><div style="display:flex;gap:8px;justify-content:center"><button class="secondary-button" data-sc="GRÜN">Grün</button><button class="secondary-button" data-sc="ROT">Rot</button><button class="secondary-button" data-sc="BLAU">Blau</button></div></div>`;
   let targetColor="";
@@ -1390,7 +1372,6 @@ initBonusGame=function(){
   area.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{if(b.dataset.sc===targetColor){ok++;if(ok>=4)finishBonusGame(true);else next();}else finishBonusGame(false);});
   next();
  }else if(idx===9){
-  /* 10. Zielscheiben-Scharfschütze */
   area.innerHTML=`<p class="flappy-hint">Triff <b>7 Zielscheiben</b> auf dem Spielfeld!</p><div class="flappy-canvas-wrap"><canvas id="bonusCanvas" width="480" height="320"></canvas></div>`;
   const c=$("bonusCanvas"),ctx=c.getContext("2d");let tx=240,ty=160,hits=0;
   const move=()=>{tx=40+Math.random()*400;ty=45+Math.random()*230;};
@@ -1398,47 +1379,287 @@ initBonusGame=function(){
   const loop=()=>{if(!BONUS_GAME.active)return;ctx.fillStyle="#0f172a";ctx.fillRect(0,0,480,320);ctx.fillStyle="#ef4444";ctx.beginPath();ctx.arc(tx,ty,24,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(tx,ty,12,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 14px Segoe UI";ctx.fillText(`Treffer: ${hits} / 7`,14,24);BONUS_GAME.raf=requestAnimationFrame(loop);};loop();
  }
 };
-/* FLAPPY BIRD & NEON SNAKE */
-const FLAPPY={canvas:null,ctx:null,state:"ready",bird:{x:105,y:150,velocity:0,radius:12},pipes:[],score:0,highscore:Number(localStorage.getItem("debtline_flappy_highscore")||0),lastTime:0,animationRunning:false};
-function flappyReset(){FLAPPY.state="running";FLAPPY.bird={x:105,y:150,velocity:0,radius:12};FLAPPY.pipes=[];FLAPPY.score=0;FLAPPY.lastTime=0;flappyAddPipe(480);flappyDraw();flappyUpdateHUD();}
-function flappyAddPipe(x){const gap=112,top=35+Math.random()*120;FLAPPY.pipes.push({x,top,gap,passed:false});}
-function flappyJump(){if(FLAPPY.state==="ready"||FLAPPY.state==="over")flappyReset();if(FLAPPY.state==="running")FLAPPY.bird.velocity=-390;}
-function flappyEnd(){if(FLAPPY.state!=="running")return;FLAPPY.state="over";if(FLAPPY.score>FLAPPY.highscore){FLAPPY.highscore=FLAPPY.score;localStorage.setItem("debtline_flappy_highscore",String(FLAPPY.highscore));notify("Neuer Flappy-Bird-Rekord: "+FLAPPY.highscore+" Punkte!");}flappyUpdateHUD();flappyDraw();}
-function flappyUpdateHUD(){const s=$("flappyScore"),h=$("flappyHighscore");if(s)s.textContent=FLAPPY.score;if(h)h.textContent=FLAPPY.highscore;}
-function flappyDraw(){
- const canvas=FLAPPY.canvas,ctx=FLAPPY.ctx;if(!canvas||!ctx)return;const W=480,H=320;ctx.clearRect(0,0,W,H);
- const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#78c9ec");sky.addColorStop(1,"#d1f1f7");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- FLAPPY.pipes.forEach(p=>{const bY=p.top+p.gap;ctx.fillStyle="#239d50";ctx.fillRect(p.x,0,48,p.top);ctx.fillRect(p.x,bY,48,H-bY-27);ctx.fillStyle="#16763b";ctx.fillRect(p.x-5,p.top-13,58,13);ctx.fillRect(p.x-5,bY,58,13);});
- ctx.fillStyle="#e8c66b";ctx.fillRect(0,H-27,W,27);ctx.fillStyle="#78b94b";ctx.fillRect(0,H-27,W,7);
- const b=FLAPPY.bird;ctx.fillStyle="#ffd83d";ctx.beginPath();ctx.arc(b.x,b.y,b.radius,0,Math.PI*2);ctx.fill();
- ctx.textAlign="center";ctx.font="bold 27px Segoe UI";ctx.fillStyle="white";ctx.fillText(FLAPPY.score,W/2,40);
- if(FLAPPY.state==="ready"||FLAPPY.state==="over"){ctx.fillStyle="#071526b8";ctx.fillRect(45,105,390,105);ctx.fillStyle="white";ctx.font="bold 23px Segoe UI";ctx.fillText(FLAPPY.state==="ready"?"FLAPPY BIRD":"GAME OVER",W/2,145);ctx.font="13px Segoe UI";ctx.fillText("Klicken oder Leertaste drücken",W/2,174);}
-}
-function flappyUpdate(ts){
- const c=FLAPPY.canvas,win=GAME.windows.flappy;if(!c||!c.isConnected||!win||win.style.display==="none"){FLAPPY.animationRunning=false;return;}
- const dt=FLAPPY.lastTime?Math.min((ts-FLAPPY.lastTime)/1000,.035):0;FLAPPY.lastTime=ts;
- if(FLAPPY.state==="running"){
-  const b=FLAPPY.bird;b.velocity+=1250*dt;b.y+=b.velocity*dt;
-  FLAPPY.pipes.forEach(p=>{p.x-=165*dt;if(!p.passed&&p.x+48<b.x){p.passed=true;FLAPPY.score++;flappyUpdateHUD();}if(b.x+b.radius>p.x&&b.x-b.radius<p.x+48&&(b.y-b.radius<p.top||b.y+b.radius>p.top+p.gap))flappyEnd();});
-  FLAPPY.pipes=FLAPPY.pipes.filter(p=>p.x>-60);const last=FLAPPY.pipes[FLAPPY.pipes.length-1];if(!last||last.x<270)flappyAddPipe(480);if(b.y-b.radius<0||b.y+b.radius>293)flappyEnd();
- }
- flappyDraw();requestAnimationFrame(flappyUpdate);
-}
-function flappyStartLoop(){if(FLAPPY.animationRunning)return;FLAPPY.animationRunning=true;FLAPPY.lastTime=0;requestAnimationFrame(flappyUpdate);}
-function initFlappy(){const c=$("flappyCanvas");if(!c)return;FLAPPY.canvas=c;FLAPPY.ctx=c.getContext("2d");c.onpointerdown=e=>{e.preventDefault();flappyJump();};const s=$("flappyStart");if(s)s.onclick=()=>{flappyReset();flappyStartLoop();};flappyUpdateHUD();flappyDraw();flappyStartLoop();}
-document.addEventListener("keydown",e=>{if(e.code==="Space"&&GAME.activeWindow==="flappy"){e.preventDefault();flappyJump();flappyStartLoop();}});
+/* FLAPPY BIRD – 1:1 ORIGINAL-DESIGN */
+const FLAPPY={
+ canvas:null,
+ ctx:null,
+ state:"ready",
+ bird:{x:105,y:150,velocity:0,radius:12},
+ pipes:[],
+ score:0,
+ highscore:Number(localStorage.getItem("debtline_flappy_highscore")||0),
+ lastTime:0,
+ animationRunning:false
+};
 
+function flappyReset(){
+ FLAPPY.state="running";
+ FLAPPY.bird={x:105,y:150,velocity:0,radius:12};
+ FLAPPY.pipes=[];
+ FLAPPY.score=0;
+ FLAPPY.lastTime=0;
+ flappyAddPipe(480);
+ flappyDraw();
+ flappyUpdateHUD();
+}
+
+function flappyAddPipe(x){
+ const gap=112;
+ const minTop=35;
+ const maxTop=155;
+ const top=minTop+Math.random()*(maxTop-minTop);
+ FLAPPY.pipes.push({x,top,gap,passed:false});
+}
+
+function flappyJump(){
+ if(FLAPPY.state==="ready"||FLAPPY.state==="over"){
+  flappyReset();
+ }
+ if(FLAPPY.state==="running"){
+  FLAPPY.bird.velocity=-390;
+ }
+}
+
+function flappyEnd(){
+ if(FLAPPY.state!=="running")return;
+ FLAPPY.state="over";
+ if(FLAPPY.score>FLAPPY.highscore){
+  FLAPPY.highscore=FLAPPY.score;
+  localStorage.setItem("debtline_flappy_highscore",String(FLAPPY.highscore));
+  notify("Neuer Flappy-Bird-Rekord: "+FLAPPY.highscore+" Punkte!");
+ }
+ flappyUpdateHUD();
+ flappyDraw();
+}
+
+function flappyUpdateHUD(){
+ const score=$("flappyScore");
+ const high=$("flappyHighscore");
+ if(score)score.textContent=FLAPPY.score;
+ if(high)high.textContent=FLAPPY.highscore;
+}
+
+function flappyDraw(){
+ const canvas=FLAPPY.canvas;
+ const ctx=FLAPPY.ctx;
+ if(!canvas||!ctx)return;
+
+ const W=480,H=320;
+ ctx.clearRect(0,0,W,H);
+
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,"#78c9ec");
+ sky.addColorStop(1,"#d1f1f7");
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,0,W,H);
+
+ ctx.fillStyle="#ffffffaa";
+ [[55,65,22],[78,60,17],[95,66,19],[285,105,20],[308,99,17],[327,106,20]].forEach(c=>{
+  ctx.beginPath();
+  ctx.arc(c[0],c[1],c[2],0,Math.PI*2);
+  ctx.fill();
+ });
+
+ ctx.fillStyle="#a5d98b";
+ ctx.beginPath();
+ ctx.moveTo(0,260);
+ ctx.quadraticCurveTo(100,205,205,260);
+ ctx.quadraticCurveTo(340,200,480,255);
+ ctx.lineTo(480,320);
+ ctx.lineTo(0,320);
+ ctx.fill();
+
+ FLAPPY.pipes.forEach(p=>{
+  const bottomY=p.top+p.gap;
+  ctx.fillStyle="#239d50";
+  ctx.fillRect(p.x,0,48,p.top);
+  ctx.fillRect(p.x,bottomY,48,H-bottomY-27);
+  ctx.fillStyle="#42c86c";
+  ctx.fillRect(p.x+5,0,8,p.top);
+  ctx.fillRect(p.x+5,bottomY,8,H-bottomY-27);
+  ctx.fillStyle="#16763b";
+  ctx.fillRect(p.x-5,p.top-13,58,13);
+  ctx.fillRect(p.x-5,bottomY,58,13);
+  ctx.strokeStyle="#145e36";
+  ctx.lineWidth=2;
+  ctx.strokeRect(p.x,0,48,p.top);
+  ctx.strokeRect(p.x,bottomY,48,H-bottomY-27);
+ });
+
+ ctx.fillStyle="#e8c66b";
+ ctx.fillRect(0,H-27,W,27);
+ ctx.fillStyle="#78b94b";
+ ctx.fillRect(0,H-27,W,7);
+
+ const b=FLAPPY.bird;
+ ctx.save();
+ ctx.translate(b.x,b.y);
+ ctx.rotate(Math.max(-.45,Math.min(.7,b.velocity/650)));
+ ctx.fillStyle="#ffd83d";
+ ctx.beginPath();
+ ctx.arc(0,0,b.radius,0,Math.PI*2);
+ ctx.fill();
+ ctx.strokeStyle="#d49b1d";
+ ctx.lineWidth=2;
+ ctx.stroke();
+ ctx.fillStyle="#ffffff";
+ ctx.beginPath();
+ ctx.arc(5,-5,5,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#17243a";
+ ctx.beginPath();
+ ctx.arc(7,-5,2,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#f47a32";
+ ctx.beginPath();
+ ctx.moveTo(9,1);
+ ctx.lineTo(20,5);
+ ctx.lineTo(9,8);
+ ctx.closePath();
+ ctx.fill();
+ ctx.restore();
+
+ ctx.textAlign="center";
+ ctx.font="bold 27px Segoe UI";
+ ctx.lineWidth=4;
+ ctx.strokeStyle="#19334d";
+ ctx.strokeText(FLAPPY.score,W/2,40);
+ ctx.fillStyle="white";
+ ctx.fillText(FLAPPY.score,W/2,40);
+
+ if(FLAPPY.state==="ready"||FLAPPY.state==="over"){
+  ctx.fillStyle="#071526b8";
+  ctx.fillRect(45,105,390,105);
+  ctx.fillStyle="white";
+  ctx.textAlign="center";
+  ctx.font="bold 23px Segoe UI";
+  ctx.fillText(FLAPPY.state==="ready"?"FLAPPY BIRD":"GAME OVER",W/2,145);
+  ctx.font="13px Segoe UI";
+  ctx.fillText(
+   FLAPPY.state==="ready"?"Klicken oder Leertaste drücken":"Klicken für einen neuen Versuch",
+   W/2,174
+  );
+ }
+}
+
+function flappyUpdate(timestamp){
+ const canvas=FLAPPY.canvas;
+ if(!canvas||!canvas.isConnected){
+  FLAPPY.animationRunning=false;
+  return;
+ }
+
+ const win=GAME.windows.flappy;
+ if(!win||win.style.display==="none"){
+  FLAPPY.animationRunning=false;
+  return;
+ }
+
+ const dt=FLAPPY.lastTime?Math.min((timestamp-FLAPPY.lastTime)/1000,.035):0;
+ FLAPPY.lastTime=timestamp;
+
+ if(FLAPPY.state==="running"){
+  const b=FLAPPY.bird;
+  b.velocity+=1250*dt;
+  b.y+=b.velocity*dt;
+
+  FLAPPY.pipes.forEach(p=>{
+   p.x-=165*dt;
+
+   if(!p.passed&&p.x+48<b.x){
+    p.passed=true;
+    FLAPPY.score++;
+    flappyUpdateHUD();
+   }
+
+   const overlapsX=b.x+b.radius>p.x&&b.x-b.radius<p.x+48;
+   const hitsPipe=b.y-b.radius<p.top||b.y+b.radius>p.top+p.gap;
+
+   if(overlapsX&&hitsPipe)flappyEnd();
+  });
+
+  FLAPPY.pipes=FLAPPY.pipes.filter(p=>p.x>-60);
+
+  const last=FLAPPY.pipes[FLAPPY.pipes.length-1];
+  if(!last||last.x<270)flappyAddPipe(480);
+
+  if(b.y-b.radius<0||b.y+b.radius>293)flappyEnd();
+ }
+
+ flappyDraw();
+ requestAnimationFrame(flappyUpdate);
+}
+
+function flappyStartLoop(){
+ if(FLAPPY.animationRunning)return;
+ FLAPPY.animationRunning=true;
+ FLAPPY.lastTime=0;
+ requestAnimationFrame(flappyUpdate);
+}
+
+function initFlappy(){
+ const canvas=$("flappyCanvas");
+ if(!canvas)return;
+
+ FLAPPY.canvas=canvas;
+ FLAPPY.ctx=canvas.getContext("2d");
+
+ canvas.onpointerdown=e=>{
+  e.preventDefault();
+  flappyJump();
+ };
+
+ const start=$("flappyStart");
+ if(start){
+  start.onclick=()=>{
+   flappyReset();
+   flappyStartLoop();
+  };
+ }
+
+ flappyUpdateHUD();
+ flappyDraw();
+ flappyStartLoop();
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.code!=="Space"||GAME.activeWindow!=="flappy")return;
+ const win=GAME.windows.flappy;
+ if(!win||win.style.display==="none")return;
+ e.preventDefault();
+ flappyJump();
+ flappyStartLoop();
+});
+
+/* NEON SNAKE – 1:1 ORIGINAL-DESIGN */
 const SNAKE={canvas:null,ctx:null,body:[],direction:{x:1,y:0},next:{x:1,y:0},food:{x:8,y:8},score:0,highscore:Number(localStorage.getItem("debtline_snake_highscore")||0),timer:null,running:false,over:false};
-function snakeSpawnFood(){let p;do{p={x:Math.floor(Math.random()*24),y:Math.floor(Math.random()*16)}}while(SNAKE.body.some(s=>s.x===p.x&&s.y===p.y));SNAKE.food=p;}
-function snakeDraw(){const c=SNAKE.canvas,ctx=SNAKE.ctx;if(!c||!ctx)return;const W=480,H=320,cell=20;ctx.fillStyle="#071426";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ff657b";ctx.beginPath();ctx.arc(SNAKE.food.x*cell+10,SNAKE.food.y*cell+10,7,0,Math.PI*2);ctx.fill();SNAKE.body.forEach((p,i)=>{ctx.fillStyle=i===0?"#78f0bd":"#28b987";ctx.fillRect(p.x*cell+2,p.y*cell+2,16,16)});if(!SNAKE.running){ctx.fillStyle="#06101dcc";ctx.fillRect(45,105,390,105);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 23px Segoe UI";ctx.fillText(SNAKE.over?"GAME OVER":"NEON SNAKE",240,145);ctx.font="13px Segoe UI";ctx.fillText("Klicke auf Neustart",240,174);}}
+function snakeSpawnFood(){
+ let p;do{p={x:Math.floor(Math.random()*24),y:Math.floor(Math.random()*16)}}while(SNAKE.body.some(s=>s.x===p.x&&s.y===p.y));SNAKE.food=p;
+}
+function snakeDraw(){
+ const c=SNAKE.canvas,ctx=SNAKE.ctx;if(!c||!ctx)return;const W=480,H=320,cell=20;
+ ctx.fillStyle="#071426";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#142b42";ctx.lineWidth=1;for(let x=0;x<=W;x+=cell){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<=H;y+=cell){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.fillStyle="#ff657b";ctx.beginPath();ctx.arc(SNAKE.food.x*cell+10,SNAKE.food.y*cell+10,7,0,Math.PI*2);ctx.fill();
+ SNAKE.body.forEach((p,i)=>{ctx.fillStyle=i===0?"#78f0bd":"#28b987";ctx.fillRect(p.x*cell+2,p.y*cell+2,16,16)});
+ if(!SNAKE.running){ctx.fillStyle="#06101dcc";ctx.fillRect(45,105,390,105);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 23px Segoe UI";ctx.fillText(SNAKE.over?"GAME OVER":"NEON SNAKE",240,145);ctx.font="13px Segoe UI";ctx.fillText(SNAKE.over?"Klicke auf Neustart":"Starte und sammle die roten Punkte",240,174)}
+}
 function snakeUpdateHUD(){const a=$("snakeScore"),b=$("snakeHighscore");if(a)a.textContent=SNAKE.score;if(b)b.textContent=SNAKE.highscore;}
-function snakeStop(){if(SNAKE.timer){clearInterval(SNAKE.timer);SNAKE.timer=null;}SNAKE.running=false;}
-function snakeEnd(){snakeStop();SNAKE.over=true;if(SNAKE.score>SNAKE.highscore){SNAKE.highscore=SNAKE.score;localStorage.setItem("debtline_snake_highscore",String(SNAKE.highscore));notify("Neuer Neon-Snake-Rekord: "+SNAKE.highscore+"!");}snakeUpdateHUD();snakeDraw();}
-function snakeTick(){if(!SNAKE.running)return;SNAKE.direction={...SNAKE.next};const head={x:SNAKE.body[0].x+SNAKE.direction.x,y:SNAKE.body[0].y+SNAKE.direction.y};if(head.x<0||head.x>=24||head.y<0||head.y>=16||SNAKE.body.some((p,i)=>i>0&&p.x===head.x&&p.y===head.y)){snakeEnd();return;}SNAKE.body.unshift(head);if(head.x===SNAKE.food.x&&head.y===SNAKE.food.y){SNAKE.score++;snakeSpawnFood();snakeUpdateHUD();}else SNAKE.body.pop();snakeDraw();}
+function snakeStop(){if(SNAKE.timer){clearInterval(SNAKE.timer);SNAKE.timer=null}SNAKE.running=false;}
+function snakeEnd(){snakeStop();SNAKE.over=true;if(SNAKE.score>SNAKE.highscore){SNAKE.highscore=SNAKE.score;localStorage.setItem("debtline_snake_highscore",String(SNAKE.highscore));notify("Neuer Neon-Snake-Rekord: "+SNAKE.highscore+"!")}snakeUpdateHUD();snakeDraw();}
+function snakeTick(){
+ if(!SNAKE.running)return;SNAKE.direction={...SNAKE.next};const head={x:SNAKE.body[0].x+SNAKE.direction.x,y:SNAKE.body[0].y+SNAKE.direction.y};
+ if(head.x<0||head.x>=24||head.y<0||head.y>=16||SNAKE.body.some((p,i)=>i>0&&p.x===head.x&&p.y===head.y)){snakeEnd();return}
+ SNAKE.body.unshift(head);
+ if(head.x===SNAKE.food.x&&head.y===SNAKE.food.y){SNAKE.score++;snakeSpawnFood();snakeUpdateHUD()}else SNAKE.body.pop();
+ snakeDraw();
+}
 function snakeStart(){snakeStop();SNAKE.body=[{x:7,y:8},{x:6,y:8},{x:5,y:8}];SNAKE.direction={x:1,y:0};SNAKE.next={x:1,y:0};SNAKE.score=0;SNAKE.over=false;snakeSpawnFood();SNAKE.running=true;snakeUpdateHUD();snakeDraw();SNAKE.timer=setInterval(snakeTick,115);}
-function initSnake(){const c=$("snakeCanvas");if(!c)return;SNAKE.canvas=c;SNAKE.ctx=c.getContext("2d");c.onpointerdown=()=>{if(!SNAKE.running)snakeStart();};const b=$("snakeStart");if(b)b.onclick=snakeStart;snakeUpdateHUD();snakeDraw();}
-document.addEventListener("keydown",e=>{if(GAME.activeWindow!=="snake"||!SNAKE.running)return;const map={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}};const v=map[e.key];if(!v)return;e.preventDefault();if(v.x!==-SNAKE.direction.x||v.y!==-SNAKE.direction.y)SNAKE.next=v;});
-/* ROYAL CASINO – BLACKJACK ENGINE (Punkt 13) */
+function initSnake(){const c=$("snakeCanvas");if(!c)return;SNAKE.canvas=c;SNAKE.ctx=c.getContext("2d");c.onpointerdown=()=>{if(!SNAKE.running)snakeStart()};const b=$("snakeStart");if(b)b.onclick=snakeStart;snakeUpdateHUD();snakeDraw();}
+document.addEventListener("keydown",e=>{
+ if(GAME.activeWindow!=="snake"||!SNAKE.running)return;const map={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}};const v=map[e.key];if(!v)return;e.preventDefault();if(v.x!==-SNAKE.direction.x||v.y!==-SNAKE.direction.y)SNAKE.next=v;
+});
+/* ROYAL CASINO – BLACKJACK ENGINE */
 const CASINO={deck:[],player:[],dealer:[],bet:50,inRound:false,message:"Setze deinen Einsatz und starte eine Runde Blackjack!"};
 
 function bjCreateDeck(){
@@ -1604,6 +1825,7 @@ function openApp(id){
   if(a==="pay-loan")payLoan(content.querySelector("#loanPayAmount")?.value);
   if(a==="pay-debt")payDebt(content.querySelector("#debtAmount")?.value);
   if(a==="toggle-11inch")toggle11InchMode(!GAME.mode11Inch);
+  if(a==="startbg")applyStartBg(idv);
 
   if(a==="read-email"){
    const mail=GAME.emails.find(x=>String(x.id)===idv);
@@ -1918,7 +2140,7 @@ function getAppContent(id){
     </div>
     <div class="flappy-canvas-wrap"><canvas id="flappyCanvas" width="480" height="320"></canvas></div>
     <div class="flappy-controls"><button class="action-button" id="flappyStart">▶ Spiel starten / Neustart</button></div>
-    <p class="flappy-hint">STEUERUNG: Leertaste oder Mausklick</p>
+    <p class="flappy-hint">STEUERUNG: Leertaste oder Mausklick<br>Fliege durch die Lücken zwischen den Rohren. Jeder Durchflug bringt einen Punkt.</p>
    </div>
   `;
  }
@@ -1936,16 +2158,16 @@ function getAppContent(id){
  if(id==="food"){
   const products=FOOD.map(f=>`
    <div class="shop-card">
-    <div class="food-photo"><img src="${FOOD_IMAGES[f.id]}" alt="${esc(f.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span>${f.emoji}</span></div>
+    <div class="food-photo"><img src="${FOOD_IMAGES[f.id]}" alt="${esc(f.name)}" loading="lazy"></div>
     <div class="shop-card-body">
      <div>
-      <h3>${f.emoji} ${f.name}</h3>
+      <h3>${f.name}</h3>
       <p>${f.description}</p>
       <div class="food-stats-row">
-       ${f.hunger>0?`<span class="food-stat-tag hunger">🍔 +${f.hunger}% Hunger</span>`:""}
-       ${f.thirst>0?`<span class="food-stat-tag thirst">💧 +${f.thirst}% Durst</span>`:""}
-       ${f.energy>0?`<span class="food-stat-tag energy">⚡ +${f.energy}% Energie</span>`:""}
-       ${f.boost?`<span class="food-stat-tag boost">🚀 ${f.boost}m Boost</span>`:""}
+       ${f.hunger>0?`<span class="food-stat-tag hunger">Hunger +${f.hunger}%</span>`:""}
+       ${f.thirst>0?`<span class="food-stat-tag thirst">Durst +${f.thirst}%</span>`:""}
+       ${f.energy>0?`<span class="food-stat-tag energy">Energie +${f.energy}%</span>`:""}
+       ${f.boost?`<span class="food-stat-tag boost">${f.boost}m Boost</span>`:""}
       </div>
      </div>
      <div class="shop-card-bottom"><strong>${money(f.price)}</strong><button class="action-button" data-action="buy" data-id="${f.id}">Kaufen</button></div>
@@ -1955,7 +2177,7 @@ function getAppContent(id){
 
   const inv=FOOD.filter(f=>GAME.inventory[f.id]>0).map(f=>`
    <div class="inventory-item">
-    <span><strong>${f.emoji} ${f.name}</strong><small>Vorrat: ${GAME.inventory[f.id]} · (${f.hunger?"+"+f.hunger+"% Hunger ":""}${f.thirst?"+"+f.thirst+"% Durst ":""}${f.energy?"+"+f.energy+"% Energie":""})</small></span>
+    <span><strong>${f.name}</strong><small>Vorrat: ${GAME.inventory[f.id]} · (${f.hunger?"+"+f.hunger+"% Hunger ":""}${f.thirst?"+"+f.thirst+"% Durst ":""}${f.energy?"+"+f.energy+"% Energie":""})</small></span>
     <button class="action-button" data-action="eat" data-id="${f.id}">Konsumieren</button>
    </div>
   `).join("");
@@ -1963,7 +2185,7 @@ function getAppContent(id){
   return `
    <h2>GigaRando</h2>
    <p class="app-subtitle">Lebensmittel und Getränke inklusive Nährwert- und Energie-Stats.</p>
-   <div class="big-banner"><h3>🛵 GIGARANDO DELIVERY</h3><p>Alle Nährwerte (Hunger, Durst, Energie & Boost) werden direkt angezeigt!</p></div>
+   <div class="big-banner"><h3>GIGARANDO DELIVERY</h3><p>Alle Nährwerte (Hunger, Durst, Energie & Boost) werden direkt bei jedem Gericht angezeigt.</p></div>
    <div class="app-grid three">
     <div class="card"><div class="card-label">Guthaben</div><div class="card-value">${money(GAME.money)}</div></div>
     <div class="card"><div class="card-label">Hunger</div><div class="card-value">${Math.round(GAME.hunger)}%</div></div>
@@ -1971,7 +2193,7 @@ function getAppContent(id){
    </div>
    <div class="section-title">Speisekarte (${FOOD.length} Produkte)</div>
    <div class="shop-grid">${products}</div>
-   <div class="section-title">📦 Dein Vorrat</div>
+   <div class="section-title">Dein Vorrat</div>
    ${inv||'<div class="empty-state">Dein Vorrat ist leer.</div>'}
   `;
  }
@@ -2026,12 +2248,12 @@ function getAppContent(id){
   const rows=list.map(s=>{const d=GAME.market[s.symbol];const change=(d.history.length>1?(d.price/d.history[0]-1)*100:0);const isCrypto=s.sector==="Krypto";return `<div class="stock-row" data-search="${(s.name+" "+s.symbol+" "+s.sector).toLowerCase()}"><button class="fav-star" data-action="toggle-fav" data-id="${s.symbol}" title="Favorit">${GAME.favorites.includes(s.symbol)?"★":"☆"}</button><span><strong>${s.name}</strong><small>${s.symbol} · ${s.sector}</small></span><strong>${money(d.price)}</strong><strong class="${change>=0?"positive":"negative"}">${change>=0?"+":""}${change.toFixed(2)}%</strong><span class="stock-actions"><input class="trade-input" type="number" min="${isCrypto?"0.01":"1"}" step="${isCrypto?"0.01":"1"}" max="999" value="${isCrypto?"0.1":"1"}" data-quantity="${s.symbol}"><button class="action-button" data-action="buy-stock" data-id="${s.symbol}">Kaufen</button>${GAME.holdings[s.symbol]?`<button class="danger-button" data-action="sell-stock" data-id="${s.symbol}">Verkaufen</button>`:""}</span></div>`;}).join("");
   const holdings=Object.entries(GAME.holdings).map(([sym,h])=>{const st=STOCKS.find(x=>x.symbol===sym);const value=GAME.market[sym].price*h.quantity;const profit=value-h.average*h.quantity;return `<div class="holding-row"><span><strong>${st.name}</strong><small>${Number(h.quantity.toFixed(4))} Anteile · Ø ${money(h.average)}</small></span><span style="text-align:right"><strong>${money(value)}</strong><small class="${profit>=0?"positive":"negative"}">${profit>=0?"+":""}${money(profit)}</small></span></div>`;}).join("");
   const m=GAME.market[GAME.selectedStock]||GAME.market.AAPL;
-  const tipsHtml=GAME.insiderTips.slice(0,3).map(t=>`<div style="font-size:11px;margin-top:6px;color:#fde68a">🔒 <b>${esc(t.name)} (${t.symbol})</b> – Tipp vom Tag ${t.day} (Kurs bei Tipp: ${money(t.priceAtTip)})</div>`).join("");
+  const tipsHtml=GAME.insiderTips.slice(0,3).map(t=>`<div style="font-size:11px;margin-top:6px;color:#fde68a">🔒 <b>${esc(t.name)} (${t.symbol})</b> – Prognose: <span class="positive"><b>+${Number(t.percent||18).toFixed(1)}%</b></span> (von ${money(t.priceAtTip)} → Ziel: ~${money(t.targetPrice||t.priceAtTip*1.18)})</div>`).join("");
   return `<h2>TradeX · Aktien & Bitcoin</h2><p class="app-subtitle">120+ Unternehmen & Bitcoin handeln, Linien- oder Balkendiagramme nutzen und Insider-Tipps kaufen.</p>
    <div class="app-grid three"><div class="card"><div class="card-label">Kontostand</div><div class="card-value">${money(GAME.money)}</div></div><div class="card"><div class="card-label">Portfolio</div><div class="card-value">${money(getPortfolioValue())}</div></div><div class="card"><div class="card-label">Favoriten</div><div class="card-value">${GAME.favorites.length}</div></div></div>
    <div class="insider-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-     <div><strong style="color:#fbbf24;font-size:13px">🕵️ INSIDER-TIPP BÖRSE</strong><p style="margin:4px 0 0;font-size:11px;color:#d1d5db">Kaufe für <b>150,00 €</b> einen garantierten Tipp, welche Aktie/Krypto als Nächstes sicher steigt!</p></div>
+     <div><strong style="color:#fbbf24;font-size:13px">🕵️ INSIDER-TIPP BÖRSE</strong><p style="margin:4px 0 0;font-size:11px;color:#d1d5db">Kaufe für <b>150,00 €</b> einen garantierten Tipp mit exakter Prozent-Prognose!</p></div>
      <button class="action-button" style="background:#d97706;border-color:#f59e0b" data-action="buy-insider">🔒 Sicheren Tipp kaufen (150 €)</button>
     </div>
     ${tipsHtml}
@@ -2087,7 +2309,7 @@ function getAppContent(id){
      <h1>THE DAILY WIRE</h1>
      <div class="newspaper-subbar"><span>AUSGABE TAG ${GAME.day}</span><span>WIRTSCHAFT · BÖRSE · KRYPTO</span><span>PREIS: KOSTENLOS FÜR DEBTLINE-KUNDEN</span></div>
     </div>
-    <div class="newspaper-grid">${rest||'<div class="empty-state">Weitere Artikel erscheinen im Laufe des Tages.</div>'}</div>
+    <div class="newspaper-grid">${rest||'<div class="empty-state" style="grid-column:1/-1">Weitere Artikel erscheinen im Laufe des Tages.</div>'}</div>
    </div>
   `;
  }
@@ -2102,9 +2324,8 @@ function getAppContent(id){
  }
 
  if(id==="snake"){
-  return `<div class="snake-shell"><h2>🐍 Neon Snake</h2><p class="app-subtitle">Sammle die roten Energiepunkte und wachse.</p><div class="flappy-hud"><div class="flappy-stat"><small>PUNKTE</small><strong id="snakeScore">0</strong></div><div class="flappy-stat"><small>BESTER REKORD</small><strong id="snakeHighscore">${SNAKE.highscore}</strong></div></div><div class="flappy-canvas-wrap snake-canvas-wrap"><canvas id="snakeCanvas" width="480" height="320"></canvas></div><div class="flappy-controls"><button class="action-button" id="snakeStart">▶ Spiel starten / Neustart</button></div><p class="flappy-hint">STEUERUNG: Pfeiltasten oder WASD.</p></div>`;
+  return `<div class="snake-shell"><h2>🐍 Neon Snake</h2><p class="app-subtitle">Sammle die roten Energiepunkte und wachse. Berühre weder die Wand noch dich selbst.</p><div class="flappy-hud"><div class="flappy-stat"><small>PUNKTE</small><strong id="snakeScore">0</strong></div><div class="flappy-stat"><small>BESTER REKORD</small><strong id="snakeHighscore">${SNAKE.highscore}</strong></div></div><div class="flappy-canvas-wrap snake-canvas-wrap"><canvas id="snakeCanvas" width="480" height="320"></canvas></div><div class="flappy-controls"><button class="action-button" id="snakeStart">▶ Spiel starten / Neustart</button></div><p class="flappy-hint">STEUERUNG: Pfeiltasten oder WASD. Auf Touch-Geräten kannst du auf das Spielfeld tippen, um neu zu starten.</p></div>`;
  }
-
  if(id==="debt"){
   const total=GAME.debtPaid+GAME.debt,progress=total>0?Math.round(GAME.debtPaid/total*100):100,daysLeft=Math.max(0,GAME.debtDueDay-GAME.day);
   const payments=GAME.transactions.filter(t=>t.label==="Schuldentilgung"||t.label==="Kreditrate gezahlt");
@@ -2140,11 +2361,13 @@ function getAppContent(id){
    <div class="section-title">Grundschulden tilgen</div><div class="debt-pay-box"><div style="flex:1;min-width:170px"><label for="debtAmount">Betrag in Euro</label><input id="debtAmount" class="trade-input debt-input" style="width:100%" type="number" min="0.01" step="0.01" max="${Math.min(GAME.money,GAME.debt)}" placeholder="Betrag eingeben"></div><button class="action-button" data-action="pay-debt" ${GAME.debt<=0?"disabled":""}>Einzahlung bestätigen</button></div>
    <div class="section-title">Zahlungshistorie (Schulden & Kredit)</div>${payments.length?payments.map(t=>`<div class="finance-row"><span>${esc(t.label)} · Tag ${t.day}<small style="display:block;color:#8499b4;margin-top:4px">${t.time}</small></span><strong class="positive">−${money(Math.abs(t.amount))}</strong></div>`).join(""):'<div class="empty-state">Noch keine Tilgungen durchgeführt.</div>'}`;
  }
+
  if(id==="settings"){
   const active=document.body.dataset.theme||localStorage.getItem("debtline_theme")||"win11";
+  const activeBg=document.body.dataset.startbg||localStorage.getItem("debtline_startbg")||"default";
   return `
    <h2>Windows-Einstellungen</h2>
-   <p class="app-subtitle">Passe Display-Größe (11-Zoll-Modus), Farben und Speicherstand an.</p>
+   <p class="app-subtitle">Passe Display-Größe (11-Zoll-Modus), Desktop- & Startbildschirm-Designs sowie deinen Speicherstand an.</p>
    <div class="section-title">Display-Modus · 11-Zoll-Version</div>
    <div class="list-row">
     <span><strong>💻 11-Zoll Kompakt-Version (${GAME.mode11Inch?"AKTIV":"AUS"})</strong><small>Optimiert Fenstergrößen, Taskleiste, Icons und Abstände speziell für kleine 11-Zoll-Bildschirme.</small></span>
@@ -2158,12 +2381,20 @@ function getAppContent(id){
      <button class="danger-button" onclick="if(confirm('Gespeicherten Spielstand wirklich löschen?')){localStorage.removeItem('debtline_save');notify('Spielstand gelöscht.');}">Löschen</button>
     </div>
    </div>
-   <div class="section-title">Personalisierung · Design</div>
+   <div class="section-title">Desktop-Design</div>
    <div class="theme-grid">
     <button class="theme-choice ${active==="win11"?"selected":""}" data-action="theme" data-id="win11"><span class="theme-preview theme-preview-win11"></span><strong>Windows 11 Bloom</strong><small>Blauer Standard-Desktop</small></button>
     <button class="theme-choice ${active==="light"?"selected":""}" data-action="theme" data-id="light"><span class="theme-preview theme-preview-light"></span><strong>Hell</strong><small>Helles Windows-Design</small></button>
     <button class="theme-choice ${active==="dark"?"selected":""}" data-action="theme" data-id="dark"><span class="theme-preview theme-preview-dark"></span><strong>Dark Mode</strong><small>Dunkler Desktop</small></button>
     <button class="theme-choice ${active==="blue"?"selected":""}" data-action="theme" data-id="blue"><span class="theme-preview theme-preview-blue"></span><strong>Midnight Blue</strong><small>Blaues Nacht-Design</small></button>
+   </div>
+   <div class="section-title">Startbildschirm-Hintergrund (Login-Screen)</div>
+   <div class="theme-grid">
+    <button class="theme-choice ${activeBg==="default"?"selected":""}" data-action="startbg" data-id="default"><span class="theme-preview theme-preview-win11"></span><strong>Deep Blue</strong><small>Klassischer Startscreen</small></button>
+    <button class="theme-choice ${activeBg==="cyber"?"selected":""}" data-action="startbg" data-id="cyber"><span class="theme-preview theme-preview-cyber"></span><strong>Cyber Neon</strong><small>Violett-Blaues Neon-Design</small></button>
+    <button class="theme-choice ${activeBg==="emerald"?"selected":""}" data-action="startbg" data-id="emerald"><span class="theme-preview theme-preview-emerald"></span><strong>Emerald Finance</strong><small>Dunkles Smaragdgrün</small></button>
+    <button class="theme-choice ${activeBg==="crimson"?"selected":""}" data-action="startbg" data-id="crimson"><span class="theme-preview theme-preview-crimson"></span><strong>Crimson Night</strong><small>Tiefrotes Abend-Design</small></button>
+    <button class="theme-choice ${activeBg==="gold"?"selected":""}" data-action="startbg" data-id="gold"><span class="theme-preview theme-preview-gold"></span><strong>Royal Gold</strong><small>Edles Gold-Schwarz-Design</small></button>
    </div>
    <div class="section-title">Farben & Skalierung</div>
    <div class="design-controls">
@@ -2173,7 +2404,6 @@ function getAppContent(id){
    </div><button class="action-button" data-action="design-apply" style="margin-top:12px">Design übernehmen</button>
   `;
  }
-
  if(id==="charts"){
   const selected=GAME.chartSymbols||["AAPL","BTC"];
   const charts=selected.map(sym=>{const st=STOCKS.find(x=>x.symbol===sym);return `<div class="mini-chart"><div class="mini-chart-head"><strong>${st?.name||sym} · ${sym}</strong><span>${money(GAME.market[sym]?.price||0)}</span></div><canvas data-chart-symbol="${sym}"></canvas></div>`;}).join("");
@@ -2185,7 +2415,7 @@ function getAppContent(id){
    ["Willkommen bei DEBTLINE","Ich bin dein Tutorial Coach. Wir gehen die wichtigsten Programme gemeinsam durch.","Starte mit dem Wallet: Dort siehst du dein verfügbares Geld.","wallet"],
    ["Wallet verstehen","Das Wallet zeigt Guthaben, Aktien & Bitcoin sowie deine Einnahmen und Ausgaben.","Öffne das Wallet und schau dir deinen Kontostand an.","wallet"],
    ["Schulden & Kredite","Unter DEBT & Kredit tilgst du Grundschulden (Tag 7) oder nimmst bei Bedarf einen 3-Tage-Express-Kredit auf.","Öffne DEBT & Kredit.","debt"],
-   ["TradeX, Bitcoin & Insider-Tipps","Handele mit über 120 Aktien sowie Bitcoin, wechsle zwischen Linien- und Balkendiagrammen oder kaufe Insider-Tipps.","Öffne TradeX und markiere mindestens einen Titel mit ☆.","tradex"],
+   ["TradeX, Bitcoin & Insider-Tipps","Handele mit über 120 Aktien sowie Bitcoin, wechsle zwischen Linien- und Balkendiagrammen oder kaufe Insider-Tipps mit Prozent-Prognose.","Öffne TradeX und markiere mindestens einen Titel mit ☆.","tradex"],
    ["Diagramme vergleichen","Vergleiche bis zu drei Titel gleichzeitig.","Öffne das Diagrammfenster.","charts"],
    ["DailyWire Zeitung & TV","Verfolge die Live-Sendung und lies die Zeitungsartikel aufmerksam.","Öffne DailyWire.","news"],
    ["Gmail Postfach","Hier landen Bankbestätigungen, Insider-Tipps und Bonus-Gutschriften.","Öffne Gmail.","mail"],
@@ -2201,7 +2431,7 @@ function getAppContent(id){
    <h2>DEBTLINE Handbuch</h2>
    <p class="app-subtitle">Alle Funktionen der Ultimate Edition im Überblick.</p>
    <div class="editor-section"><h3>1. Schulden & Express-Kredit</h3><p>Grundschulden müssen bis Ende Tag 7 bezahlt sein. Unter „DEBT & Kredit“ kannst du zusätzlich einen Express-Kredit aufnehmen, der innerhalb von 3 Tagen in Raten abbezahlt werden muss – sonst Game Over!</p></div>
-   <div class="editor-section"><h3>2. TradeX, Bitcoin & Insider-Tipps</h3><p>Über 120 Aktien plus Bitcoin stehen bereit. Wechsle jederzeit zwischen Linien- und Balkendiagramm oder kaufe für 150 € einen garantierten Insider-Tipp.</p></div>
+   <div class="editor-section"><h3>2. TradeX, Bitcoin & Insider-Tipps</h3><p>Über 120 Aktien plus Bitcoin stehen bereit. Wechsle jederzeit zwischen Linien- und Balkendiagramm oder kaufe für 150 € einen garantierten Insider-Tipp mit exakter Prozent-Prognose.</p></div>
    <div class="editor-section"><h3>3. WorkHub & 10 Spezial-Minigames</h3><p>Jeden Tag warten zwei hochbezahlte Spezialaufträge auf dich. Gewinne eines der 10 verschiedenen Minigames für den vollen Bonus!</p></div>
    <div class="editor-section"><h3>4. Royal Casino (Blackjack)</h3><p>Im Royal Casino kannst du gegen den Dealer Blackjack spielen (2,5x Auszahlung bei Blackjack).</p></div>
    <div class="editor-section"><h3>5. Eigene Notizen</h3><textarea id="editorNotes" class="editor-notes" placeholder="Deine Strategie und Notizen ...">${esc(GAME.editorNotes)}</textarea></div>
@@ -2210,6 +2440,7 @@ function getAppContent(id){
 
  return "";
 }
+
 /* SPEICHERN UND LADEN (LOKALER SPEICHER) */
 function saveGame(){
  if(!GAME.started)return;
@@ -2277,10 +2508,7 @@ function loadGame(){
 
 window.addEventListener("load",()=>{
  const savedStartBg=localStorage.getItem("debtline_startbg");
- if(savedStartBg){
-  document.body.dataset.startbg=savedStartBg;
-  document.querySelectorAll(".start-bg-btn").forEach(b=>b.classList.toggle("selected",b.dataset.startbg===savedStartBg));
- }
+ if(savedStartBg)document.body.dataset.startbg=savedStartBg;
  const savedTheme=localStorage.getItem("debtline_theme");
  if(savedTheme)document.body.dataset.theme=savedTheme;
  if(localStorage.getItem("debtline_11inch")==="1"){GAME.mode11Inch=true;document.body.classList.add("mode-11inch");}
